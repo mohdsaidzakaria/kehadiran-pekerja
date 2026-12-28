@@ -229,7 +229,7 @@ Backup gagal. Semak folder dan talian internet.|Backup failed. Check the folder 
 Pautan dan PIN tidak berubah.|The link and PIN do not change.
 <h2>Padam ${|<h2>Delete ${
 Semua pekerja, gambar dan rekod kehadiran subcon ini akan dipadam. Ia tidak boleh dikembalikan dalam app.|All of this subcon's workers, photos and attendance records will be deleted. This cannot be undone in the app.
-Taip nama subcon untuk sahkan: |Type the subcon name to confirm: 
+pekerja</b> didaftarkan di bawah subcon ini.|workers</b> registered under this subcon.
 >Padam subcon<|>Delete subcon<
 Kalau subcon ini sudah habis kerja, guna Tutup akses. Rekod gajinya kekal.|If this subcon has finished work, use Close access. Their wage records stay.
 >Tukar nama<|>Rename<
