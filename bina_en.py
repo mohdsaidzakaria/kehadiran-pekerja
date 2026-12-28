@@ -224,6 +224,22 @@ Kebenaran folder diperlukan untuk backup.|Folder permission is needed for the ba
 Backup disimpan dalam folder.|Backup saved in the folder.
 Backup dimuat turun.|Backup downloaded.
 Backup gagal. Semak folder dan talian internet.|Backup failed. Check the folder and your internet connection.
+<h2>Tukar nama subcon<|<h2>Rename subcon<
+>Simpan nama<|>Save name<
+Pautan dan PIN tidak berubah.|The link and PIN do not change.
+<h2>Padam ${|<h2>Delete ${
+Semua pekerja, gambar dan rekod kehadiran subcon ini akan dipadam. Ia tidak boleh dikembalikan dalam app.|All of this subcon's workers, photos and attendance records will be deleted. This cannot be undone in the app.
+Taip nama subcon untuk sahkan: |Type the subcon name to confirm: 
+>Padam subcon<|>Delete subcon<
+Kalau subcon ini sudah habis kerja, guna Tutup akses. Rekod gajinya kekal.|If this subcon has finished work, use Close access. Their wage records stay.
+>Tukar nama<|>Rename<
+>Padam pekerja<|>Delete worker<
+Tekan sekali lagi untuk padam'|Press again to delete'
+'Pekerja dipadam'|'Worker deleted'
+'Nama ditukar'|'Name changed'
+'Subcon dipadam'|'Subcon deleted'
+Nama tidak sama. Subcon tidak dipadam.|The name does not match. The subcon was not deleted.
+Pekerja ini sudah ada rekod. Tukar status kepada Sudah berhenti.|This worker already has records. Change the status to Left.
 Sejarah perubahan|Change history
 Rekod ini tidak boleh dipadam dalam app.|These entries cannot be deleted in the app.
 ||'Semua')|||'All')
@@ -281,10 +297,11 @@ Pautan itu tidak lengkap. Salin semula seluruh pautan.|That link is incomplete. 
 Dua PIN itu tidak sama.|The two PINs do not match.
 Tiada sambungan. Cuba lagi.|No connection. Try again.
 '''
-TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Gambar pekerja':'Worker photo'};
+TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Nama subcon':'Subcon name','Padam subcon':'Delete subcon','Padam pekerja':'Delete worker','Gambar pekerja':'Worker photo'};
 const WORD={'Hari biasa':'Normal day','Hari rehat':'Rest day','Cuti umum':'Public holiday','asal':'default','Disahkan dan dikunci':'Verified and locked','Disahkan':'Verified','Dibuka semula':'Reopened','Dipadam':'Deleted','PIN ditukar':'PIN changed','Akses ditutup':'Access closed','Akses dibuka':'Access opened','Gambar dimuat naik':'Photo added','Gambar baru menunggu kelulusan':'New photo awaiting approval','Semua gambar dipadam':'All photos deleted','Mod: kira gaji':'Mode: calculate wages','Mod: kehadiran sahaja':'Mode: attendance only','Jurutera tapak':'Site engineer','kosong':'empty'};
 const tr=(t,k)=>{t=t||'';if(k==='what')return WHAT[t]||t;if(WORD[t])return WORD[t];
   if(k==='Sahkan hari')return t.replace(/^kiraan (\d+), rekod (\d+)$/,'counted $1, record $2').replace(/^Disahkan dan dikunci: /,'Verified and locked: ');
+  if(k==='Padam subcon')return t.replace(/^(\d+) pekerja, (\d+) rekod kehadiran$/,'$1 workers, $2 attendance records');
   if(k==='Kehadiran')return t.replace(/^(Hadir|½ hari|Cuti gaji|Tak hadir)/,m=>({Hadir:'Present','½ hari':'½ day','Cuti gaji':'Paid leave','Tak hadir':'Absent'})[m]).replace(/, OT ([\d.]+) jam/,', OT $1 hours');
   if(k==='Pendahuluan/potongan/elaun')return t.replace(/^(Pendahuluan|Potongan|Elaun|adv|cut|plus)/,m=>({Pendahuluan:'Advance',Potongan:'Deduction',Elaun:'Allowance',adv:'Advance',cut:'Deduction',plus:'Allowance'})[m]);
   if(/pekerja|permohonan/i.test(k||''))return t.replace(/(RM[\d.]+) dari (\d{4}-)/g,'$1 from $2').replace(/, kad /,', card ').replace(/, berhenti$/,', left');return t};'''
