@@ -236,7 +236,7 @@ const bkBox=()=>`<div class="bk"><b>Backup</b><p class="mut">${bkText()} ${canDi
 function bkFiles(j){const W=Object.fromEntries(j.worker.map(w=>[w.id,w])),N=Object.fromEntries(j.subcon.map(x=>[x.id,x.name])),V=new Set(j.ver.map(v=>v.sub_id+v.date)),q=x=>{x=String(x??'');if(/^[=+@\t]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'},M={};
   for(const a of j.att){if(!a.s)continue;const w=W[a.worker_id];(M[a.date.slice(0,7)]??=[]).push([a.date,N[w.sub_id],w.name,w.trade,ST[a.s],a.tin,a.tout,a.ot,a.note,V.has(w.sub_id+a.date)?'Yes':'No'])}
   const out=[[`Backup ${today()}.json`,JSON.stringify(j)]];for(const m in M)out.push([`Attendance ${m}.csv`,'\ufeff'+[['Date','Subcon','Worker','Trade','Status','In','Out','OT (hours)','Note','Verified'],...M[m]].map(r=>r.map(q).join(',')).join('\r\n')]);return out}
-async function bkWrite(files){const d=await bkDir.getDirectoryHandle('Kehadiran Pekerja',{create:true});for(const[n,t]of files){const f=await(await d.getFileHandle(n,{create:true})).createWritable();await f.write(t);await f.close()}}
+async function bkWrite(files){const d=bkDir.name==='Kehadiran Pekerja'?bkDir:await bkDir.getDirectoryHandle('Kehadiran Pekerja',{create:true});for(const[n,t]of files){const f=await(await d.getFileHandle(n,{create:true})).createWritable();await f.write(t);await f.close()}}
 async function runBk(click){if(bkBusy||!own)return;bkBusy=true;const t=token;try{
     if(canDir&&bkDir&&click&&await bkDir.requestPermission({mode:'readwrite'})!=='granted'){toast('Folder permission is needed for the backup.');return}
     const j=await rpc('kp_backup',{p_token:t}),F=bkFiles(j);if(t!==token)return;
