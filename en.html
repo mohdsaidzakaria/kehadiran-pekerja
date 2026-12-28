@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subcon worker attendance</title>
+<script>try{if(localStorage.getItem("kp-lang")==="en"&&!/en\.html$/.test(location.pathname))location.replace("en.html"+location.hash)}catch{}</script>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://kwdjvkhgcsqkoozjzdck.supabase.co; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16141d);--ink:light-dark(#1c1826,#f3f0fa);--mut:light-dark(#5f5a6b,#b0a9c0);--line:light-dark(#dcd8e4,#3a3546);--soft:light-dark(#f4f2f8,#211e2b);--pop:light-dark(#4a2bb0,#b9a4ff);--onpop:light-dark(#fff,#1a1230);--red:light-dark(#b3182d,#ff8d99);--card:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:28px}p{margin:0}.mut{color:var(--mut);font-size:14px}.red{color:var(--red)}
+.w{max-width:1100px;margin:auto;padding-inline:16px}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 12px;max-width:100%}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--pop);color:var(--onpop);border-color:var(--pop)}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>.grow{flex:1}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:var(--soft);padding:16px;border-radius:12px;margin-block:14px}
+.form .all{grid-column:1/-1}.form input,.form select,.form textarea{width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--card);color:#1c1826;padding-block:18px 0}
+#lang{display:inline-block;padding:8px 0;color:#1c1826;font-weight:600}header .grow{flex-basis:240px}header h1{font-size:clamp(32px,6vw,46px)}header p{font-size:15px}
+header select{background:#fff;color:#1c1826;border-color:#1c1826}
+nav{display:flex;gap:2px;margin-top:14px;overflow-x:auto}
+nav a{flex:1 0 auto;text-align:center;padding:12px 14px;color:#1c1826;text-decoration:none;font-weight:600;border-radius:10px 10px 0 0}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+header :focus-visible{outline-color:#1c1826;outline-offset:-3px}
+main{padding-block:20px 90px}
+@media(max-width:560px){nav a{padding-inline:8px;font-size:15px}}
+</style>
+<header><div class="w"><div class="row"><div class="grow"><h1>Worker attendance</h1><p>JPS Project Bukit Kemuning Batu 7 &amp; 8 <b id="who"></b></p><a id="lang" href="index.html" lang="ms">Bahasa Malaysia</a></div>
+<label id="subw" hidden>Subcon<select id="sub"><option value="">All subcons</option></select></label><button id="out" hidden style="background:none;border-color:#1c1826;align-self:end">Log out</button></div>
+<nav id="nav" hidden aria-label="Sections"><a href="#hari">Daily</a><a href="#kad">Monthly</a><a href="#gaji">Wages</a><a href="#pekerja">Workers</a><a href="#kadar">Rates</a><a href="#subcon" id="tsub">Subcon</a><a href="#sejarah" id="tlog">History</a></nav></div></header>
+<style>
+#note{background:var(--soft);padding:10px 0;font-size:15px}#note:empty{display:none}
+.stat{display:flex;flex-wrap:wrap;gap:8px 28px;margin-block:16px}.stat b{font:700 34px/1 "Barlow Condensed",sans-serif;display:block;color:var(--pop)}
+.man{border-top:1px solid var(--line);padding-block:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px 18px;align-items:center}
+.man strong{display:block;font-size:17px;overflow-wrap:anywhere}
+.seg{display:grid;grid-template-columns:repeat(4,1fr)}.seg button{border-radius:0;padding:6px 2px;font-size:14px;margin-left:-1px}
+.seg button:first-child{border-radius:8px 0 0 8px;margin:0}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg [aria-pressed=true]{background:var(--pop);color:var(--onpop)}.seg [aria-pressed=true].x{background:var(--red);color:var(--bg)}
+.tm{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr .7fr;gap:8px}.tm input{width:100%;padding-inline:8px;color:var(--pop);font-weight:600}
+.tm .nt{grid-column:1/-1}.tm .nt input{color:var(--ink);font-weight:400}
+@media(min-width:760px){.tm{grid-template-columns:130px 130px 90px 1fr}.tm .nt{grid-column:auto}}
+@media(max-width:560px){.man{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:right;vertical-align:top}
+th{font-size:14px;font-weight:600;color:var(--mut)}th:first-child,td:first-child{text-align:left}
+.grid th,.grid td{padding:4px 2px;text-align:center;min-width:34px}.grid .name{text-align:left;position:sticky;left:0;background:var(--bg);min-width:120px;max-width:150px;overflow-wrap:anywhere;font-size:14px;z-index:1}
+.grid td button{min-height:44px;width:100%;padding:0;border:0;background:none;color:var(--pop);line-height:1.05;font-size:15px}.grid small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.grid .off{background:var(--soft)}.grid .bad{color:var(--red)}
+.empty{padding:36px 0;max-width:52ch;display:grid;gap:14px;justify-items:start}
+.pay{background:var(--card);color:#1c1826;padding:18px;border-radius:12px;margin-block:16px}.pay .big{font-size:clamp(40px,9vw,64px)}
+.pay p{font-size:15px}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding-block:10px}.stack td{border:0;padding:3px 0;text-align:left}.stack td:first-child,.stack td:last-child{grid-column:1/-1}.stack td::before{content:attr(data-l);color:var(--mut);font-size:14px;margin-right:6px}.stack td:first-child::before{content:none}}
+[hidden]{display:none!important}.link{overflow-wrap:anywhere;font-size:14px}.chk{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px}.chk input{width:110px}.btn{display:inline-grid;place-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;font-weight:600}
+.list>div{border-top:1px solid var(--line);padding-block:10px}
+#toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:9}#toast[hidden]{display:none}#toast button{background:none;color:inherit;border-color:currentColor}
+</style>
+<div id="note" role="status"><div class="w">Loading records…</div></div>
+<main class="w" id="main"></main>
+<div id="toast" role="status" hidden></div>
+<script src="tetapan.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),main=$('main');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>iso(new Date()),add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const HARI=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],BLN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const long=s=>{const d=D(s);return HARI[d.getDay()]+', '+d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear()};
+const rm=n=>(n<0?"-":"")+"RM\u00a0"+Math.abs(Math.round(n*100)/100).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=(v,d=0)=>{const n=parseFloat(v);return isFinite(n)&&n>=0?n:d};
+const DEF={hours:8,start:'08:00',end:'17:00',ot:1.5,r:2,rOt:2,p:3,pOt:3};
+const ST={P:'Present',H:'½ day',C:'Paid leave',A:'Absent'},DT={b:'Normal day',r:'Rest day',p:'Public holiday'};
+let S={date:today(),month:today().slice(0,7),half:'a',sub:'',form:null};
+const {API,KEY}=window.TETAPAN;
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+let code=null,token=null,own=false,me='',ready=false,subs=[],N=0,seq=0,bad=false,saving=Promise.resolve();const canW=true,got={},last={};
+const dl={save:async o=>{const a=document.createElement('a');a.href=URL.createObjectURL(o.data);a.download=o.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
+let workers={},cfg={...DEF},days={},vers={},adjs={},heads={},logs=null,srv='';
+try{S.sub=localStorage.getItem('kp-sub')||''}catch{}
+
+/* ---- kiraan gaji ---- */
+const dtype=d=>days[d]?.type||(D(d).getDay()===0?'r':'b');
+const rateAt=(w,d)=>{const r=[...(w.rates||[])].sort((a,b)=>a.from<b.from?-1:1);let v=r[0]?.v||0;for(const x of r)if(x.from<=d)v=x.v;return v};
+const mins=t=>{const m=/^(\d\d):(\d\d)/.exec(t||'');return m?m[1]*60+ +m[2]:null};
+function autoOt(i,o){const a=mins(i);let b=mins(o);if(b==null)return 0;if(a!=null&&b<a)b+=1440;return Math.max(0,Math.floor((b-mins(cfg.end))/30)/2)}
+function payDay(w,d,r){
+  const t=dtype(d),rate=rateAt(w,d),f=r.s==='P'||r.s==='C'?1:r.s==='H'?.5:0;
+  const m=r.s==='C'?1:t==='r'?cfg.r:t==='p'?cfg.p:1,om=t==='r'?cfg.rOt:t==='p'?cfg.pOt:cfg.ot;
+  const ot=r.s==='P'||r.s==='H'?num(r.ot):0;
+  return{day:r.s==='C'?0:f,leave:r.s==='C'?1:0,ot,base:rate*f*m,otPay:rate/(cfg.hours||8)*ot*om}}
+const range=()=>{const[y,m]=S.month.split('-').map(Number),L=new Date(y,m,0).getDate();const a=S.half==='c'?16:1,b=S.half==='b'?15:L;const o=[];for(let i=a;i<=b;i++)o.push(S.month+'-'+p2(i));return o};
+const subOf=w=>w.sub||'—',inSub=w=>!S.sub||subOf(w)===S.sub;
+const sorted=()=>Object.values(workers).filter(inSub).sort((a,b)=>subOf(a).localeCompare(subOf(b))||a.name.localeCompare(b.name));
+const rec=(d,w)=>days[d]?.r?.[w]||null;
+function vstate(d,sub){const list=Object.values(workers).filter(w=>subOf(w)===sub&&rec(d,w.id));if(!list.length)return'none';const v=vers[d]?.subs?.[sub];if(!v)return'no';return list.some(w=>(rec(d,w.id).t||0)>v)||(days[d].tt||0)>v?'changed':'ok'}
+function payroll(){
+  const R=range(),all=sorted(),ws=all.filter(w=>w.ok),out=[];let gaps=0,miss=0;const wait=all.filter(w=>!w.ok&&R.some(d=>rec(d,w.id)?.s)).length;
+  for(const w of ws){const o={w,day:0,leave:0,ot:0,base:0,otPay:0,adj:0,n:0};
+    for(const d of R){const r=rec(d,w.id);if(r?.s){o.n++;const x=payDay(w,d,r);for(const k in x)o[k]+=x[k]}
+      else if(w.active!==false&&ws.some(q=>subOf(q)===subOf(w)&&rec(d,q.id)?.s))gaps++}
+    for(const a of Object.values(adjs))if(a.wid===w.id&&a.date>=R[0]&&a.date<=R.at(-1)){o.adj+=(a.kind==='plus'?1:-1)*a.amt;o.n++}
+    o.base=Math.round(o.base*100)/100;o.otPay=Math.round(o.otPay*100)/100;o.net=o.base+o.otPay+o.adj;if(o.n)out.push(o)}
+  const ss=[...new Set(all.map(subOf))];let unv=0;for(const d of R)for(const s of ss){const v=vstate(d,s);if(v==='no'||v==='changed')unv++}
+  if(own)for(const d of R)for(const x of subs)if((!S.sub||S.sub===x.name)&&heads[d]?.[x.id]!=null&&heads[d][x.id]!==here(d,x.name))miss++;
+  return{rows:out,gaps,unv,miss,wait,R}}
+
+/* ---- simpan ---- */
+let tt;function toast(m,undo){clearTimeout(tt);$('toast').textContent=m;if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{$('toast').hidden=true;undo()};$('toast').append(b)}$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,undo?8000:4000)}
+async function rpc(fn,args,tries=2){
+  let r;try{r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(args),signal:AbortSignal.timeout?.(20000)})}
+  catch(e){if(tries>1){await new Promise(f=>setTimeout(f,800));return rpc(fn,args,tries-1)}throw{net:1}}
+  const j=await r.json().catch(()=>null);if(!r.ok)throw{msg:j?.message||'',code:j?.code};return j}
+const fail=e=>{console.error(e);toast(e.net?'Not saved. Check your internet connection and try again.':e.msg==='locked'?'Not saved. This day is verified and locked.':e.msg==='olddate'?'Not saved. Only today and yesterday can be filled in.':e.msg==='changed'?'This request has just changed. Please check it again.':e.msg==='denied'?'Not saved. This account has no permission.':e.code==='23505'?'This name already exists.':'Not saved. Check the details and try again.')};
+function save1(op,p){N++;seq++;
+  const q=saving.then(()=>rpc('kp_save',{p_token:token,p_op:op,p},op==='sub'?1:2)).catch(e=>{if(e.msg==='auth'){out();return null}fail(e);return null}).then(r=>{seq++;if(!r&&token)bad=true;if(!--N){if(bad){bad=false;for(const m in last)apply(m,structuredClone(last[m]));paint()}refresh()}return r});
+  saving=q.then(()=>{});return q}
+function patchDay(d,patch,fill){days[d]??={r:{}};
+  if(patch.type!==undefined){days[d].type=patch.type;days[d].tt=patch.tt;return save1('type',{date:d,type:patch.type})}
+  days[d].r={...days[d].r,...patch.r};return save1('att',{date:d,fill:!!fill,items:Object.entries(patch.r).map(([w,r])=>({w,r}))})}
+const setRec=(d,w,r)=>patchDay(d,{r:{[w]:r&&{s:r.s,in:r.in||'',out:r.out||'',ot:num(r.ot),n:r.n||'',t:Date.now()}}});
+const blank=s=>({s,in:s==='P'||s==='H'?cfg.start:'',out:s==='P'?cfg.end:'',ot:0,n:''});
+
+/* ---- paparan ---- */
+const TABS=['hari','kad','gaji','pekerja','kadar','subcon','sejarah'];const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)&&(!['subcon','sejarah'].includes(h)||own)?h:'hari'};
+const locked=(d,sub)=>own?'':vers[d]?.subs?.[sub]?'This day is verified and locked. Contact the engineer for corrections.':d>(srv||today())||d<add(srv||today(),-1)?'Only today and yesterday can be filled in. Contact the engineer for other dates.':'';
+const dis=()=>locked(S.date,me&&subs[0]?.name)?' disabled':'';
+const noSub=()=>`<div class="empty"><h2>Add a subcon first</h2><p>Each subcon gets their own link and PIN, and sees only their own workers. After that, you or the subcon can enter worker names.</p><button class="go" data-a="tosub">Add subcon</button></div>`;
+const noWorker=()=>own&&!subs.length?noSub():`<div class="empty"><h2>Start with the worker list</h2><p>Enter worker names and daily rates. Attendance can then be filled in here every day.</p>${canW?'<button class="go" data-a="tonew">Add worker</button>':''}</div>`;
+function vHari(){
+  const ws=sorted().filter(w=>w.active!==false||rec(S.date,w.id));const t=dtype(S.date),lk=locked(S.date,subs[0]?.name);
+  let h=`<div class="row"><button data-a="day" data-v="-1" id="b-prev" aria-label="Previous day">‹</button><input type="date" id="i-date" value="${S.date}" aria-label="Date"><button data-a="day" data-v="1" id="b-next" aria-label="Next day">›</button>${S.date!==today()?'<button data-a="now">Today</button>':''}<select id="i-type" aria-label="Day type"${own?"":" disabled"}>${Object.entries(DT).map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${v}</option>`).join('')}</select></div><h2 style="margin-top:16px">${long(S.date)}</h2>`;
+  if(!ws.length)return h+noWorker();if(lk)h+=`<p class="red" style="margin-top:8px">${lk}</p>`;
+  const rs=ws.map(w=>rec(S.date,w.id)),c=s=>rs.filter(r=>r?.s===s).length,left=rs.filter(r=>!r?.s).length;
+  h+=`<div class="stat"><div><b>${c('P')+c('H')}/${ws.length}</b>present</div><div><b>${c('A')}</b>absent</div><div><b>${rs.reduce((a,r)=>a+(r&&'PH'.includes(r.s)?num(r.ot):0),0)}</b>OT hours</div><div><b>${left}</b>not filled in</div></div>
+  <div class="row">${!lk&&left?`<button class="go" id="b-all" data-a="all">Mark ${left} not filled in as present</button>`:''}</div>${verBtns(ws)}<div style="margin-top:16px">`;
+  let last=null;
+  for(const w of ws){const r=rec(S.date,w.id);if(!S.sub&&subOf(w)!==last){last=subOf(w);h+=`<h2 style="font-size:22px;margin:18px 0 8px">${esc(last)}</h2>`}
+    const late=r&&'PH'.includes(r.s)&&mins(r.in)>mins(cfg.start)?mins(r.in)-mins(cfg.start):0;
+    h+=`<div class="man"><div><strong>${esc(w.name)}</strong><span class="mut">${esc([w.trade,w.card&&'Card '+w.card].filter(Boolean).join(' · '))}${w.ok?'':' <span class="red">Not approved yet</span>'}${late?` <span class="red">${late} min late</span>`:''}</span></div><div class="seg" role="group" aria-label="Status ${esc(w.name)}">${Object.entries(ST).map(([k,v])=>`<button id="s-${k}-${w.id}" class="${k==='A'?'x':''}" data-a="st" data-w="${w.id}" data-v="${k}" aria-pressed="${r?.s===k}"${dis()}>${v}</button>`).join('')}</div>
+    ${r?.s?`<div class="tm">${'PH'.includes(r.s)?`<label>In<input type="time" id="in-${w.id}" data-w="${w.id}" data-f="in" value="${esc(r.in)}"${dis()}></label><label>Out<input type="time" id="out-${w.id}" data-w="${w.id}" data-f="out" value="${esc(r.out)}"${dis()}></label><label>OT (hours)<input type="number" inputmode="decimal" min="0" max="16" step="0.5" id="ot-${w.id}" data-w="${w.id}" data-f="ot" value="${num(r.ot)}"${dis()}></label>`:''}<label class="nt">Note<input id="n-${w.id}" data-w="${w.id}" data-f="n" maxlength="200" value="${esc(r.n)}"${dis()}></label></div>`:''}</div>`}
+  return h+'</div>'}
+const here=(d,sub)=>Object.values(workers).filter(w=>subOf(w)===sub&&'PH'.includes(rec(d,w.id)?.s||'?')).length;
+function verBtns(ws){return[...new Set(ws.map(subOf))].map(s=>{const v=vstate(S.date,s),n=esc(s);
+  if(!own)return v==='none'?'':`<p class="mut" style="margin-top:10px">${v==='ok'?'✓ Verified by engineer':v==='changed'?'Changed by engineer after verification':'Not verified by engineer yet'}</p>`;
+  const x=subs.find(q=>q.name===s),hd=heads[S.date]?.[x.id],c=here(S.date,s),bad=hd!=null&&hd!==c;
+  return`<div class="chk"><b class="grow">${n}</b><label>My headcount<input type="number" inputmode="numeric" min="0" max="2000" step="1" id="h-${x.id}" data-h="${x.id}" value="${hd??''}"></label><span class="${bad?'red':'mut'}">${hd==null?`Record: ${c} present`:bad?`Mismatch: record ${c}, you counted ${hd}`:`Match: ${c} present`}</span>${v==='none'?'':v==='ok'?`<span>✓ Verified</span>`:`<button class="go" id="v-${x.id}" data-a="ver" data-v="${n}">${v==='changed'?'Verify again':'Verify and lock'}</button>`}${vers[S.date]?.subs?.[s]?`<button data-a="unver" data-v="${n}">Unlock</button>`:''}</div>`}).join('')}
+const perPick=()=>`<div class="row"><label>Month<input type="month" id="i-month" value="${S.month}"></label><label>Period<select id="i-half"><option value="a">Full month</option><option value="b">1 to 15</option><option value="c">16 to month end</option></select></label></div>`;
+const perText=R=>`${D(R[0]).getDate()} to ${D(R.at(-1)).getDate()} ${BLN[D(R[0]).getMonth()]} ${R[0].slice(0,4)}`;
+function vKad(){
+  const R=range(),ws=sorted().filter(w=>w.active!==false||R.some(d=>rec(d,w.id)?.s));let h=perPick();if(!ws.length)return h+noWorker();
+  h+=`<p class="mut" style="margin-block:14px">1 = full day, ½ = half day, C = paid leave, X = absent. Small numbers are OT hours. Tap a box to open that day.</p><div class="scroll"><table class="grid"><thead><tr><th class="name">Worker</th>${R.map(d=>`<th class="${dtype(d)!=='b'?'off':''}">${D(d).getDate()}<small>${HARI[D(d).getDay()].slice(0,2)}</small></th>`).join('')}<th>Days</th><th>OT</th></tr></thead><tbody>`;
+  const M={P:'1',H:'½',C:'C',A:'X'};
+  for(const w of ws){let n=0,ot=0;h+=`<tr><td class="name">${esc(w.name)}</td>`;for(const d of R){const r=rec(d,w.id);if(r?.s){const x=payDay(w,d,r);n+=x.day;ot+=x.ot}
+    h+=`<td class="${dtype(d)!=='b'?'off':''}"><button class="${r?.s==='A'?'bad':''}" data-a="open" data-v="${d}" aria-label="${esc(w.name)}, ${long(d)}, ${r?.s?ST[r.s]:'not filled in'}">${r?.s?M[r.s]:'·'}${r&&'PH'.includes(r.s)&&num(r.ot)?`<small>${num(r.ot)}</small>`:''}</button></td>`}h+=`<td><b>${n}</b></td><td><b>${ot}</b></td></tr>`}
+  return h+'</tbody></table></div>'}
+function vGaji(){
+  const P=payroll(),T=k=>P.rows.reduce((a,o)=>a+o[k],0);let h=perPick();
+  if(!Object.keys(workers).length)return h+noWorker();
+  h+=`<div class="pay"><p>Total wages, ${S.sub?esc(S.sub):'all subcons'}, ${perText(P.R)}</p><div class="big">${rm(T('net'))}</div><p>${P.rows.length} workers, ${T('day')} days worked, ${T('ot')} OT hours</p></div>`;
+  const warn=[];if(P.gaps)warn.push(`${P.gaps} worker records not filled in, counted as no pay.`);if(P.unv)warn.push(`${P.unv} daily subcon records not verified by the engineer.`);if(P.wait)warn.push(`${P.wait} workers not approved and not counted.`);if(P.miss)warn.push(`${P.miss} days where the headcount does not match the record.`);if(P.rows.some(o=>o.day&&!o.base))warn.push('Some workers have no daily rate.');
+  if(warn.length)h+=`<p class="red" style="margin-bottom:14px"><b>Check before paying:</b> ${warn.join(' ')}</p>`;
+  if(P.rows.length)h+=`<div class="row">${dl?'<button class="go" id="b-pdf" data-a="pdf">Download PDF</button><button id="b-csv" data-a="csv">CSV for Excel</button>':''}<button id="b-wa" data-a="wa">Copy for WhatsApp</button></div>
+  <table class="stack" style="margin-top:14px"><thead><tr>${['Worker','Days','OT (hours)','Day pay','OT pay','Allowance/deduction','Net'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${P.rows.map(o=>`<tr><td><b>${esc(o.w.name)}</b><br><span class="mut">${esc(subOf(o.w))} · ${rm(rateAt(o.w,P.R.at(-1)))} per day</span></td><td data-l="Days">${o.day}${o.leave?` + ${o.leave} leave`:''}</td><td data-l="OT">${o.ot}</td><td data-l="Day pay">${rm(o.base)}</td><td data-l="OT pay">${rm(o.otPay)}</td><td data-l="Allowance/deduction">${rm(o.adj)}</td><td data-l="Net"><b>${rm(o.net)}</b></td></tr>`).join('')}</tbody></table>`;
+  else h+='<p>No attendance records in this period.</p>';
+  const ws=sorted(),L=Object.values(adjs).filter(a=>a.date>=P.R[0]&&a.date<=P.R.at(-1)&&workers[a.wid]&&inSub(workers[a.wid])).sort((a,b)=>a.date<b.date?1:-1);
+  h+=`<h2 style="margin-top:34px">Advances, deductions and allowances</h2>`;
+  if(own&&ws.length)h+=`<form class="form" id="fadj"><label>Worker<select id="f-aw">${ws.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></label><label>Type<select id="f-ak"><option value="adv">Advance</option><option value="cut">Deduction</option><option value="plus">Allowance</option></select></label><label>Date<input type="date" id="f-ad" required value="${P.R.includes(today())?today():P.R.at(-1)}"></label><label>Amount (RM)<input type="number" inputmode="decimal" id="f-aa" min="0.01" step="0.01" required></label><label>Note<input id="f-an" maxlength="120"></label><label>&nbsp;<button class="go">Add</button></label></form>`;
+  h+=`<div class="list">${L.map(a=>`<div class="row"><span class="grow"><b>${esc(workers[a.wid].name)}</b> ${{adv:'advance',cut:'deduction',plus:'allowance'}[a.kind]||''} ${rm(num(a.amt))}<br><span class="mut">${long(a.date)}${a.note?' · '+esc(a.note):''}</span></span>${own?`<button data-a="deladj" data-v="${a.id}">Delete</button>`:''}</div>`).join('')||'<p class="mut">None in this period.</p>'}</div>`;
+  return h}
+const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access'};
+const WORD={'Hari biasa':'Normal day','Hari rehat':'Rest day','Cuti umum':'Public holiday','asal':'default','Disahkan dan dikunci':'Verified and locked','Disahkan':'Verified','Dibuka semula':'Reopened','Dipadam':'Deleted','PIN ditukar':'PIN changed','Akses ditutup':'Access closed','Akses dibuka':'Access opened','Jurutera tapak':'Site engineer','kosong':'empty'};
+const tr=(t,k)=>{t=t||'';if(k==='what')return WHAT[t]||t;if(WORD[t])return WORD[t];
+  if(k==='Kehadiran')return t.replace(/^(Hadir|½ hari|Cuti gaji|Tak hadir)/,m=>({Hadir:'Present','½ hari':'½ day','Cuti gaji':'Paid leave','Tak hadir':'Absent'})[m]).replace(/, OT ([\d.]+) jam/,', OT $1 hours');
+  if(k==='Pendahuluan/potongan/elaun')return t.replace(/^(Pendahuluan|Potongan|Elaun|adv|cut|plus)/,m=>({Pendahuluan:'Advance',Potongan:'Deduction',Elaun:'Allowance',adv:'Advance',cut:'Deduction',plus:'Allowance'})[m]);
+  if(/pekerja|permohonan/i.test(k||''))return t.replace(/(RM[\d.]+) dari (\d{4}-)/g,'$1 from $2').replace(/, kad /,', card ').replace(/, berhenti$/,', left');return t};
+const nd=t=>(t||'').replaceAll(' dari 2000-01-01','');
+const waiting=w=>+(!!w.pending||(!w.ok&&w.active!==false));
+function vPekerja(){
+  const ws=sorted(),e=S.form&&workers[S.form],subSel=(id,v)=>own?`<label>Subcon<select id="${id}">${subs.filter(x=>x.active||x.id===v).map(x=>`<option value="${x.id}"${x.id===v?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:'',cur=subs.find(x=>x.name===S.sub)?.id;if(own&&!subs.length)return noSub();
+  let h=`<h2>${e?'Edit worker':S.form==='bulk'?'Paste worker list':'Workers'}</h2>`;
+  if(canW&&S.form==='bulk')h+=`<form class="form" id="fbulk"><label class="all">One worker per line: name, trade, daily rate<textarea id="f-b" rows="7" required placeholder="Worker name, Bar bender, 100"></textarea></label>${subSel('f-bs',cur)}<label>&nbsp;<button class="go">Add all</button></label><label>&nbsp;<button type="button" data-a="form" data-v="">Cancel</button></label></form>`;
+  else if(canW)h+=`<form class="form" id="fw"><label>Name<input id="f-n" required maxlength="80" value="${esc(e?.name)}"></label>${subSel('f-s',e?e.sid:cur)}<label>Trade<input id="f-t" maxlength="60" value="${esc(e?.trade)}"></label><label>Card no.<input id="f-c" maxlength="20" value="${esc(e?.card)}"></label><label>Daily rate (RM)<input type="number" inputmode="decimal" id="f-r" min="0" step="0.01" required value="${e?rateAt(e,'9999'):''}"></label>${e?`<label>New rate starts<input type="date" id="f-f" required value="${today()}"></label><label>Status<select id="f-act"><option value="1">Still working</option><option value="0"${e.active===false?' selected':''}>Left</option></select></label>`:''}<label>&nbsp;<button class="go">${e?'Save':'Add worker'}</button></label>${e?'<label>&nbsp;<button type="button" data-a="form" data-v="">Cancel</button></label><p class="mut all">The new rate applies from the start date. Wages before that date do not change.</p>':'<label>&nbsp;<button type="button" data-a="form" data-v="bulk">Paste a list</button></label>'}</form>`;
+  h+=`${own?'':'<p class="mut">New workers and changes to details or rates need the engineer to approve them first.</p>'}<div class="list">${ws.sort((a,b)=>waiting(b)-waiting(a)).map(w=>`<div class="row"><span class="grow"><b>${esc(w.name)}</b>${w.active===false?' <span class="red">left</span>':''}<br><span class="mut">${esc([subOf(w),w.trade,w.card&&'Card '+w.card].filter(Boolean).join(' · '))} · ${rm(rateAt(w,today()))} per day</span>${w.pending?`<br><span class="red">Requested change to: ${esc(tr(nd(w.ptxt),'pekerja'))}</span>`:waiting(w)?'<br><span class="red">New worker, not approved yet</span>':''}</span>${own&&waiting(w)?`<button class="go" data-a="appr" data-v="${w.id}" data-y="1">Approve</button><button data-a="appr" data-v="${w.id}">Reject</button>`:''}<button data-a="form" data-v="${w.id}">Edit</button></div>`).join('')||'<p class="mut">No workers yet.</p>'}</div>`;
+  return h}
+function vKadar(){const f=(k,l,t='number')=>`<label>${l}<input type="${t}" id="c-${k}" ${t==='number'?'min="0" step="0.1" inputmode="decimal"':''} required value="${esc(cfg[k])}"${own?'':' disabled'}></label>`;
+  return`<h2>Working hours and pay multipliers</h2><form class="form" id="fc">${f('start','Work starts','time')}${f('end','Work ends','time')}${f('hours','Normal hours per day')}${f('ot','OT, normal day (x)')}${f('r','Work, rest day (x)')}${f('rOt','OT, rest day (x)')}${f('p','Work, public holiday (x)')}${f('pOt','OT, public holiday (x)')}${own?'<label>&nbsp;<button class="go">Save rates</button></label>':'<p class="mut all">Only the engineer can change these rates.</p>'}</form>
+  <p>Hourly pay = daily rate ÷ ${esc(cfg.hours)} hours. OT is counted automatically after ${esc(cfg.end)}, rounded down to 30 minutes, and can be changed on each record.</p><p style="margin-top:10px">Sunday counts as a rest day. Public holidays must be set on the date itself under Daily. Lateness is only flagged; pay is not cut automatically. Subcons can only fill in today and yesterday, and cannot change verified days. Changing a multiplier here changes the calculation for every month, including past ones.</p>`}
+const linkOf=x=>location.origin+location.pathname.replace(/(index|en)\.html$/,'')+'#k-'+x.code;
+const rpin=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0');
+function vSubcon(){const e=subs.find(x=>x.id===S.form);
+  return`<h2>${e?'New PIN for '+esc(e.name):'Subcon'}</h2><form class="form" id="fsub">${e?'':'<label>Subcon name<input id="f-sn" required maxlength="60"></label>'}<label>PIN (6 digits)<input id="f-sp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" value="${rpin()}"></label><label>&nbsp;<button class="go">${e?'Change PIN':'Add subcon'}</button></label>${e?'<label>&nbsp;<button type="button" data-a="form" data-v="">Cancel</button></label>':''}<p class="mut all">Write down the PIN before you press the button. It cannot be shown again, only changed.</p></form>
+  <div class="list">${subs.map(x=>`<div><b>${esc(x.name)}</b>${x.active?'':' <span class="red">access closed</span>'}<p class="link mut">${esc(linkOf(x))}</p><div class="row" style="margin-top:8px"><button data-a="cplink" data-v="${x.id}">Copy link</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent('Worker attendance '+x.name+'\n'+linkOf(x)+'\nThe PIN will be sent separately.')}">Send on WhatsApp</a><button data-a="form" data-v="${x.id}">Change PIN</button><button data-a="subact" data-v="${x.id}">${x.active?'Close access':'Reopen access'}</button></div></div>`).join('')||'<p class="mut">No subcons yet.</p>'}</div>`}
+const tm=t=>{const d=new Date(t);return d.getDate()+' '+BLN[d.getMonth()].slice(0,3)+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
+async function pullLog(more){const t=token;try{const j=await rpc('kp_log',{p_token:t,p_before:more?logs.at(-1).id:null});if(t!==token)return;logs=more?logs.concat(j):j;logs.end=j.length<200;if(tab()==='sejarah')paint()}catch(e){if(e.msg==='auth')return out();toast('History could not be loaded.')}}
+function vSejarah(){if(!logs){pullLog();return'<p class="mut">Loading history…</p>'}
+  const nm=Object.fromEntries(subs.map(x=>[x.id,x.name])),L=logs.filter(x=>!S.sub||nm[x.sid]===S.sub);
+  return`<h2>Change history</h2><p class="mut" style="margin-block:6px 14px">These entries cannot be deleted in the app.</p><div class="list">${L.map(x=>`<div><b>${esc(x.w||nm[x.sid]||'All')}</b> <span class="mut">${esc(tr(x.what,'what'))}${x.date?' · '+long(x.date):''}</span><br>${x.old?`<span class="mut">${esc(tr(nd(x.old),x.what))}</span> → `:''}${esc(tr(nd(x.new),x.what)||'empty')}<br><span class="mut">${tm(x.t)}, by <span class="${x.role==='sub'?'red':''}">${esc(tr(x.by))}</span></span></div>`).join('')||'<p class="mut">No changes.</p>'}</div>${logs.end?'':'<button data-a="morelog">Show more</button>'}`}
+const V={sejarah:vSejarah,subcon:vSubcon,hari:vHari,kad:vKad,gaji:vGaji,pekerja:vPekerja,kadar:vKadar};
+let dirty=false,shown='';
+const busy=()=>{const a=document.activeElement;if(a&&main.contains(a)&&a.matches('input,select,textarea'))return true;return tab()===shown&&[...main.querySelectorAll('.form input,.form textarea')].some(e=>e.value!==e.defaultValue)};
+function paint(force){
+  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+tab()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  $('nav').hidden=!token;$('subw').hidden=!own;$('tsub').hidden=$('tlog').hidden=!own;$('out').hidden=!token;if(!token)return;const names=subs.map(x=>x.name);if(ready&&S.sub&&!names.includes(S.sub))S.sub='';
+  const so='<option value="">All subcons</option>'+names.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');if($('sub')._h!==so){$('sub').innerHTML=so;$('sub')._h=so}$('sub').value=S.sub;
+  if(!ready)return;const mo=tab()==='hari'?S.date.slice(0,7):['kad','gaji'].includes(tab())?S.month:null;if(mo&&!got[mo]){main.innerHTML='<p class="mut">Loading records…</p>';shown='';return}if(!force&&busy()){dirty=true;return}dirty=false;
+  const id=document.activeElement?.id,sx=main.querySelector('.scroll')?.scrollLeft,same=shown===tab();
+  main.innerHTML=V[tab()]();shown=tab();if($('i-half'))$('i-half').value=S.half;
+  if(same&&sx)main.querySelector('.scroll')&&(main.querySelector('.scroll').scrollLeft=sx);
+  if(id&&!document.activeElement?.id)$(id)?.focus({preventScroll:true})}
+main.addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!busy())paint()},0));
+function go(t){if(tab()===t)paint(true);else location.hash=t}
+addEventListener('hashchange',()=>{if(fromHash())return;S.form=null;logs=null;if(!token)return;need();paint(true)});
+
+/* ---- tindakan ---- */
+$('sub').onchange=e=>{S.sub=e.target.value;try{localStorage.setItem('kp-sub',S.sub)}catch{}paint(true)};
+main.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,w=b.dataset.w;
+  if(a==='day'){S.date=add(S.date,+v);need();paint(true)}
+  if(a==='now'){S.date=today();need();paint(true)}
+  if(a==='open'){S.date=v;need();go('hari')}
+  if(a==='tonew')go('pekerja');if(a==='tosub')go('subcon');
+  if(a==='cplink')navigator.clipboard.writeText(linkOf(subs.find(x=>x.id===v))).then(()=>toast('Link copied.'),()=>toast('Could not copy. Press and hold the link.'));
+  if(a==='subact'){const x=subs.find(x=>x.id===v);b.disabled=true;await save1('sub',{id:v,active:!x.active})}
+  if(a==='form'){S.form=v||null;paint(true);scrollTo(0,0)}
+  if(a==='st'){const o=rec(S.date,w);setRec(S.date,w,o?.s===v?null:{...blank(v),n:o?.n||'',...(o&&o.s===v?o:{})});paint(true)}
+  if(a==='all'){const d=S.date,ids=sorted().filter(x=>x.active!==false&&!rec(d,x.id)?.s).map(x=>x.id);const r={};for(const i of ids)r[i]={...blank('P'),t:Date.now()};patchDay(d,{r},true);paint(true);toast(ids.length+' workers marked present',()=>{patchDay(d,{r:Object.fromEntries(ids.map(i=>[i,null]))});paint(true)})}
+  if(a==='morelog'){b.disabled=true;pullLog(true)}
+  if(a==='appr'){b.disabled=true;await save1('approve',{id:v,yes:!!b.dataset.y,seen:workers[v].pending||null})}
+  if(a==='unver'){b.disabled=true;await save1('unver',{sid:subs.find(x=>x.name===v).id,date:S.date})}
+  if(a==='ver'){b.disabled=true;await save1('ver',{sid:subs.find(x=>x.name===v).id,date:S.date})}
+  if(a==='deladj'){const o={...adjs[v]};b.disabled=true;if(await save1('deladj',{id:v}))toast('Deleted',()=>save1('adj',o))}
+  if(a==='wa'){const P=payroll();const t=`*Wages ${S.sub||'all subcons'}*\n${perText(P.R)}\n\n`+P.rows.map((o,i)=>`${i+1}. ${o.w.name}: ${o.day} days, OT ${o.ot} hours = ${rm(o.net)}`).join('\n')+`\n\n*Total: ${rm(P.rows.reduce((a,o)=>a+o.net,0))}*`;navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it into WhatsApp.'),()=>toast('Could not copy on this device.'))}
+  if(a==='csv'){const P=payroll(),q=x=>{x=String(x);if(typeof x==='string'&&/^[=+@\t]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};const L=[['Subcon','Worker','Trade','Card no.','Daily rate','Days worked','Paid leave','OT hours','Day pay','OT pay','Allowance/deduction','Net pay'],...P.rows.map(o=>[subOf(o.w),o.w.name,o.w.trade||'',o.w.card||'',rateAt(o.w,P.R.at(-1)),o.day,o.leave,o.ot,o.base.toFixed(2),o.otPay.toFixed(2),o.adj.toFixed(2),o.net.toFixed(2)])];save(fname('csv'),new Blob(['\ufeff'+L.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}))}
+  if(a==='pdf'){b.disabled=true;b.textContent='Preparing PDF…';try{await pdf()}catch(e){console.error(e);toast('The PDF could not be made. Try again.')}if($('b-pdf')){$('b-pdf').disabled=false;$('b-pdf').textContent='Download PDF'}}
+});
+const fname=x=>`Wages ${(S.sub||'all subcons').replace(/[^\p{L}\d ._-]/gu,'')} ${S.month}${{a:'',b:' 01-15',c:' 16-end'}[S.half]}.${x}`;
+const save=(filename,data)=>dl.save({filename,data}).catch(e=>{console.error(e);toast('The download was not made.')});
+const load=(u,h)=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.integrity=h;s.crossOrigin='anonymous';s.onload=r;s.onerror=j;document.head.append(s)});
+async function pdf(){
+  if(!window.jspdf)await load('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk');
+  if(!window.jspdf.jsPDF.API.autoTable)await load('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js','sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3');
+  const P=payroll(),d=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),T=k=>P.rows.reduce((a,o)=>a+o[k],0),m=n=>rm(n).replace("RM\u00a0","");
+  d.setFont('helvetica','bold').setFontSize(15).text('WORKER ATTENDANCE AND WAGES SUMMARY',14,16);
+  d.setFont('helvetica','normal').setFontSize(10).text(['JPS Project Bukit Kemuning Batu 7 & 8','Subcon: '+(S.sub||'All'),'Period: '+perText(P.R)+(P.unv||P.gaps||P.miss||P.wait?'     DRAFT: some records need checking':'')],14,23);
+  d.autoTable({startY:40,theme:'grid',styles:{fontSize:9,cellPadding:2,textColor:20,lineColor:150},headStyles:{fillColor:[255,210,63],textColor:20},footStyles:{fillColor:240,textColor:20},showFoot:'lastPage',
+    head:[['No.','Worker','Card no.','Rate (RM)','Days','Leave','OT (hours)','Day pay (RM)','OT pay (RM)','Allowance/ deduction (RM)','Net (RM)','Signature']],
+    body:P.rows.map((o,i)=>[i+1,o.w.name+(S.sub?'':'\n'+subOf(o.w)),o.w.card||'',m(rateAt(o.w,P.R.at(-1))),o.day,o.leave,o.ot,m(o.base),m(o.otPay),m(o.adj),m(o.net),'']),
+    foot:[['','Total','','',T('day'),T('leave'),T('ot'),m(T('base')),m(T('otPay')),m(T('adj')),m(T('net')),'']],
+    columnStyles:{0:{cellWidth:10},1:{cellWidth:50},11:{cellWidth:36},...Object.fromEntries([3,4,5,6,7,8,9,10].map(i=>[i,{halign:'right'}]))},bodyStyles:{minCellHeight:10}});
+  let y=d.lastAutoTable.finalY+14;if(y>175){d.addPage();y=25}
+  ['Prepared by (Subcon)','Checked by (Site Engineer)','Approved by'].forEach((t,i)=>{const x=14+i*92;d.text(t,x,y);d.line(x,y+16,x+70,y+16);d.text(['Name:','Date:'],x,y+21)});
+  await save(fname('pdf'),d.output('blob'))}
+main.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='i-date'&&t.value){S.date=t.value;need();paint(true)}
+  if(t.id==='i-type'){patchDay(S.date,{type:t.value,tt:Date.now()});paint(true)}
+  if(t.id==='i-month'&&t.value){S.month=t.value;need();paint(true)}
+  if(t.id==='i-half'){S.half=t.value;paint(true)}
+  if(t.dataset.h){const n=t.value===''?null:Math.round(num(t.value));heads[S.date]={...heads[S.date],[t.dataset.h]:n};dirty=true;save1('head',{sid:t.dataset.h,date:S.date,n})}
+  const f=t.dataset.f;if(f){const o={...rec(S.date,t.dataset.w)};if(!o.s)return;o[f]=f==='ot'?Math.min(16,num(t.value)):t.value;if(f==='in'||f==='out'){o.ot=o.s==='H'?0:autoOt(o.in,o.out);const x=$('ot-'+t.dataset.w);if(x)x.value=o.ot}setRec(S.date,t.dataset.w,o);dirty=true}});
+const nid=()=>crypto.randomUUID();
+main.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(f.id==='flog')return login(f);const g=i=>$(i).value.trim(),btn=f.querySelector('.go');if(btn.disabled)return;btn.disabled=true;let ok=false,msg='Saved';
+  if(f.id==='fw'){const o=S.form&&workers[S.form],id=o?.id||nid(),v=num(g('f-r'));let rates=[...(o?.rates||[])];if(!o)rates=[{from:'2000-01-01',v}];else if(v!==rateAt(o,'9999')){const from=g('f-f');rates=rates.filter(r=>r.from!==from);rates.push({from,v})}
+    const sid=own?g('f-s'):me,x={id,sid,name:g('f-n'),trade:g('f-t'),card:g('f-c'),rates,active:o?$('f-act').value==='1':true};ok=!!await save1('worker',{items:[x]});if(!own)msg='Sent to the engineer for approval';const nm=subs.find(q=>q.id===sid)?.name;if(ok&&S.sub&&S.sub!==nm)S.sub=nm}
+  if(f.id==='fbulk'){const sid=own?g('f-bs'):me,L=g('f-b').split('\n').map(l=>l.split(/[,\t;]/).map(s=>s.trim())).filter(l=>l[0]);const bad=L.filter(l=>!(parseFloat((l[2]||'').replace(/rm/i,''))>=0));
+    if(bad.length){btn.disabled=false;return toast('No daily rate for: '+bad.slice(0,3).map(l=>l[0]).join(', '))}
+    const items=L.map(l=>({id:nid(),sid,name:l[0].slice(0,80),trade:(l[1]||'').slice(0,60),card:'',rates:[{from:'2000-01-01',v:num(l[2].replace(/rm/i,''))}],active:true}));ok=!!await save1('worker',{items});msg=items.length+' workers added'}
+  if(f.id==='fsub'){const id=S.form||null;ok=!!await save1('sub',id?{id,pin:g('f-sp')}:{name:g('f-sn'),pin:g('f-sp')});msg=id?'PIN changed':'Subcon added. Send them the link and PIN.'}
+  if(f.id==='fadj'){ok=!!await save1('adj',{id:nid(),wid:g('f-aw'),kind:g('f-ak'),date:g('f-ad'),amt:num(g('f-aa')),note:g('f-an')})}
+  if(f.id==='fc'){const x={};for(const k in DEF)x[k]=typeof DEF[k]==='number'?num(g('c-'+k),DEF[k]):g('c-'+k);if(!x.hours)x.hours=8;ok=!!await save1('cfg',x)}
+  btn.disabled=false;if(ok){await refresh();S.form=null;document.activeElement?.blur?.();paint(true);toast(msg)}});
+
+/* ---- sambungan ---- */
+const note=t=>{$('note').innerHTML=t?`<div class="w">${esc(t)}</div>`:''};
+function apply(m,j){own=j.role==='admin';subs=j.subs;me=own?'':subs[0]?.id;cfg={...DEF,...j.cfg};const nm=Object.fromEntries(subs.map(x=>[x.id,x.name]));
+  workers=Object.fromEntries(j.workers.map(w=>[w.id,{...w,sub:nm[w.sid]}]));
+  srv=j.today;for(const o of[days,vers,heads])for(const d in o)if(d.startsWith(m))delete o[d];for(const k in adjs)if(adjs[k].date.startsWith(m))delete adjs[k];
+  for(const x of j.days)days[x.date]={type:x.type,tt:x.tt,r:{}};
+  for(const x of j.att){days[x.date]??={r:{}};days[x.date].r[x.w]=x}
+  for(const x of j.ver){vers[x.date]??={subs:{}};vers[x.date].subs[nm[x.sid]]=x.t}
+  for(const x of j.head)(heads[x.date]??={})[x.sid]=x.n;for(const x of j.adj)adjs[x.id]=x;got[m]=1;ready=true;$('who').textContent=own?'':j.name}
+async function pull(m){if(!token)return;const q=seq,t=token;
+  try{const j=await rpc('kp_load',{p_token:t,p_month:m});if(t!==token)return;if(N||q!==seq){if(!N)return pull(m);return}last[m]=structuredClone(j);apply(m,j);note('');paint()}
+  catch(e){if(t!==token)return;if(e.msg==='auth')return out();console.error(e);note('The latest records could not be reached. Check your internet connection.')}}
+const months=()=>[...new Set([S.date.slice(0,7),S.month])];
+const refresh=()=>Promise.all(months().map(pull));
+function need(){for(const m of months())if(!got[m])pull(m)}
+setInterval(()=>{if(token&&!document.hidden&&!N)refresh()},30000);
+document.addEventListener('visibilitychange',()=>{if(token&&!document.hidden&&!N)refresh()});
+function wipe(){workers={};days={};vers={};adjs={};heads={};logs=null;subs=[];ready=false;own=false;for(const k in got)delete got[k];for(const k in last)delete last[k];seq++;S.form=null;$('who').textContent=''}
+function out(){token=null;if(code)ls.set('kp-t-'+code,null);wipe();paint();gate()}
+$('lang').onclick=e=>{e.preventDefault();ls.set('kp-lang',e.target.lang);location.href=e.target.getAttribute('href')+location.hash};
+$('out').onclick=()=>{const t=token;out();rpc('kp_save',{p_token:t,p_op:'logout',p:{}}).catch(()=>{})};
+const ERR={link:'This link is not valid or its access has been closed. Ask the engineer for a new link.',pin:'Wrong PIN. Try again.',locked:'Too many attempts. Try again after 15 minutes.',short:'The engineer PIN must be at least 6 characters.'};
+const askLink=m=>{main.innerHTML=`<form class="empty" id="flog" data-k="link"><h2>Open with your link</h2><p>${esc(m||'Paste the link you received from the project engineer.')}</p><label>Link<input id="l-u" required autocomplete="off"></label><button class="go">Continue</button></form>`};
+async function gate(){ready=false;note('');if(!code)return askLink();main.innerHTML='<p class="mut">Loading…</p>';
+  try{const r=await rpc('kp_login',{p_code:code});if(r.error)return askLink(ERR[r.error]);if(r.need==='nopin')return askLink(ERR.link);
+    const s=r.need==='setup';main.innerHTML=`<form class="empty" id="flog" data-k="${s?'setup':'pin'}"><h2>${s?'Create the engineer PIN':esc(tr(r.name))}</h2><p>${s?'Choose a PIN or password for yourself, at least 6 characters. Do not give it to subcons.':'Enter your PIN to open the attendance records.'}</p><label>${s?'New PIN':'PIN'}<input type="password" id="l-p" required maxlength="60" ${s?'minlength="6" autocomplete="new-password"':'autocomplete="current-password"'}${r.role==='sub'?' inputmode="numeric"':''}></label>${s?'<label>Repeat PIN<input type="password" id="l-p2" required maxlength="60" autocomplete="new-password"></label>':''}<button class="go">Log in</button><p class="red" id="l-e" role="alert"></p></form>`;$('l-p').focus()}
+  catch(e){main.innerHTML='<div class="empty"><h2>No connection</h2><p>Check your internet connection.</p><button class="go" id="again">Try again</button></div>';$('again').onclick=gate}}
+async function login(f){const k=f.dataset.k;if(k==='link'){const m=/k-([0-9a-f]{32})/.exec($('l-u').value);if(!m)return askLink('That link is incomplete. Copy the whole link again.');use(m[1]);return}
+  const p=$('l-p').value,b=f.querySelector('button'),er=t=>{$('l-e').textContent=t;b.disabled=false};if(k==='setup'&&p!==$('l-p2').value)return er('The two PINs do not match.');b.disabled=true;
+  try{const r=await rpc('kp_login',k==='setup'?{p_code:code,p_new:p}:{p_code:code,p_pin:p},1);if(!r.token)return r.error?er(ERR[r.error]):gate();token=r.token;ls.set('kp-t-'+code,token);enter()}catch(e){er('No connection. Try again.')}}
+function enter(){wipe();main.innerHTML='<p class="mut">Loading records…</p>';paint();need()}
+function use(c){code=c;ls.set('kp-code',c);token=ls.get('kp-t-'+c);token?enter():(wipe(),paint(),gate())}
+function fromHash(){const m=/^#k-([0-9a-f]{32})$/.exec(location.hash);if(!m)return false;history.replaceState(null,'','#hari');use(m[1]);return true}
+if(!fromHash()){const c=ls.get('kp-code');c?use(c):gate()}
+}
+</script></body></html>

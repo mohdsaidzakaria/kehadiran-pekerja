@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Bina en.html daripada index.html. Ubah index.html dahulu, kemudian jalankan: python3 bina_en.py"""
+P = r'''
+<html lang="ms">|<html lang="en">
+<title>Kehadiran pekerja subcon</title>|<title>Subcon worker attendance</title>
+<h1>Kehadiran pekerja</h1>|<h1>Worker attendance</h1>
+<p>Projek JPS|<p>JPS Project
+<a id="lang" href="en.html" lang="en">English</a>|<a id="lang" href="index.html" lang="ms">Bahasa Malaysia</a>
+<option value="">Semua subcon</option>|<option value="">All subcons</option>
+>Keluar</button>|>Log out</button>
+aria-label="Bahagian"|aria-label="Sections"
+#hari">Harian<|#hari">Daily<
+#kad">Bulanan<|#kad">Monthly<
+#gaji">Gaji<|#gaji">Wages<
+#pekerja">Pekerja<|#pekerja">Workers<
+#kadar">Kadar<|#kadar">Rates<
+id="tlog">Sejarah<|id="tlog">History<
+Memuatkan rekod…|Loading records…
+Memuatkan sejarah…|Loading history…
+'<p class="mut">Memuatkan…|'<p class="mut">Loading…
+['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu']|['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
+['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember']|['January','February','March','April','May','June','July','August','September','October','November','December']
+{P:'Hadir',H:'½ hari',C:'Cuti gaji',A:'Tak hadir'}|{P:'Present',H:'½ day',C:'Paid leave',A:'Absent'}
+{b:'Hari biasa',r:'Hari rehat',p:'Cuti umum'}|{b:'Normal day',r:'Rest day',p:'Public holiday'}
+textContent='Urungkan'|textContent='Undo'
+Tidak disimpan. Semak talian internet dan cuba lagi.|Not saved. Check your internet connection and try again.
+Tidak disimpan. Hari ini sudah disahkan dan dikunci.|Not saved. This day is verified and locked.
+Tidak disimpan. Hanya hari ini dan semalam boleh diisi.|Not saved. Only today and yesterday can be filled in.
+Permohonan ini baru berubah. Semak semula.|This request has just changed. Please check it again.
+Tidak disimpan. Akaun ini tiada kebenaran.|Not saved. This account has no permission.
+Nama ini sudah ada.|This name already exists.
+Tidak disimpan. Semak maklumat dan cuba lagi.|Not saved. Check the details and try again.
+Hari ini sudah disahkan dan dikunci. Hubungi jurutera untuk pembetulan.|This day is verified and locked. Contact the engineer for corrections.
+Hanya rekod hari ini dan semalam boleh diisi. Hubungi jurutera untuk tarikh lain.|Only today and yesterday can be filled in. Contact the engineer for other dates.
+Tambah subcon dahulu|Add a subcon first
+Setiap subcon dapat pautan dan PIN sendiri, dan nampak pekerja dia sahaja. Selepas itu kau atau subcon boleh masukkan nama pekerja.|Each subcon gets their own link and PIN, and sees only their own workers. After that, you or the subcon can enter worker names.
+data-a="tosub">Tambah subcon<|data-a="tosub">Add subcon<
+Mula dengan senarai pekerja|Start with the worker list
+Masukkan nama pekerja dan kadar gaji sehari. Selepas itu kehadiran boleh diisi setiap hari di sini.|Enter worker names and daily rates. Attendance can then be filled in here every day.
+data-a="tonew">Tambah pekerja<|data-a="tonew">Add worker<
+aria-label="Hari sebelum"|aria-label="Previous day"
+aria-label="Hari berikut"|aria-label="Next day"
+aria-label="Tarikh"|aria-label="Date"
+data-a="now">Hari ini<|data-a="now">Today<
+aria-label="Jenis hari"|aria-label="Day type"
+</b>hadir<|</b>present<
+</b>tak hadir<|</b>absent<
+</b>jam OT<|</b>OT hours<
+</b>belum diisi<|</b>not filled in<
+Tanda ${left} yang belum diisi sebagai hadir|Mark ${left} not filled in as present
+'Kad '+w.card|'Card '+w.card
+Belum diluluskan</span>|Not approved yet</span>
+Lewat ${late} min|${late} min late
+<label>Masuk<input type="time"|<label>In<input type="time"
+<label>Keluar<input type="time"|<label>Out<input type="time"
+<label>OT (jam)|<label>OT (hours)
+<label class="nt">Catatan|<label class="nt">Note
+✓ Disahkan jurutera|✓ Verified by engineer
+Diubah jurutera selepas disahkan|Changed by engineer after verification
+Belum disahkan jurutera|Not verified by engineer yet
+Kiraan kepala aku|My headcount
+Rekod: ${c} hadir|Record: ${c} present
+Tak sama: rekod ${c}, kau kira ${hd}|Mismatch: record ${c}, you counted ${hd}
+Sama: ${c} hadir|Match: ${c} present
+<span>✓ Disahkan</span>|<span>✓ Verified</span>
+'Sahkan semula':'Sahkan dan kunci'|'Verify again':'Verify and lock'
+>Buka kunci<|>Unlock<
+<label>Bulan<|<label>Month<
+<label>Tempoh<|<label>Period<
+>Sebulan penuh<|>Full month<
+>1 hingga 15<|>1 to 15<
+>16 hingga akhir bulan<|>16 to month end<
+.getDate()} hingga ${D|.getDate()} to ${D
+1 = sehari, ½ = separuh hari, C = cuti bergaji, X = tak hadir. Angka kecil ialah jam OT. Tekan petak untuk buka hari itu.|1 = full day, ½ = half day, C = paid leave, X = absent. Small numbers are OT hours. Tap a box to open that day.
+<th class="name">Pekerja</th>|<th class="name">Worker</th>
+<th>Hari</th>|<th>Days</th>
+ST[r.s]:'belum diisi'|ST[r.s]:'not filled in'
+<p>Jumlah gaji ${S.sub?esc(S.sub):'semua subcon'}|<p>Total wages, ${S.sub?esc(S.sub):'all subcons'}
+${P.rows.length} pekerja, ${T('day')} hari kerja, ${T('ot')} jam OT|${P.rows.length} workers, ${T('day')} days worked, ${T('ot')} OT hours
+${P.gaps} rekod pekerja belum diisi dan dikira tiada gaji.|${P.gaps} worker records not filled in, counted as no pay.
+${P.unv} rekod harian subcon belum disahkan jurutera.|${P.unv} daily subcon records not verified by the engineer.
+${P.wait} pekerja belum diluluskan dan tidak dikira.|${P.wait} workers not approved and not counted.
+${P.miss} hari kiraan kepala tidak sama dengan rekod.|${P.miss} days where the headcount does not match the record.
+Ada pekerja tanpa kadar gaji.|Some workers have no daily rate.
+Semak sebelum bayar:|Check before paying:
+Muat turun PDF|Download PDF
+CSV untuk Excel|CSV for Excel
+Salin untuk WhatsApp|Copy for WhatsApp
+['Pekerja','Hari','OT (jam)','Gaji hari','Gaji OT','Elaun/tolakan','Bersih']|['Worker','Days','OT (hours)','Day pay','OT pay','Allowance/deduction','Net']
+))} sehari</span>|))} per day</span>
+${o.leave} cuti`|${o.leave} leave`
+data-l="Hari"|data-l="Days"
+data-l="Gaji hari"|data-l="Day pay"
+data-l="Gaji OT"|data-l="OT pay"
+data-l="Elaun/tolakan"|data-l="Allowance/deduction"
+data-l="Bersih"|data-l="Net"
+Tiada rekod kehadiran dalam tempoh ini.|No attendance records in this period.
+Pendahuluan, potongan dan elaun|Advances, deductions and allowances
+<label>Pekerja<select|<label>Worker<select
+<label>Jenis<|<label>Type<
+>Pendahuluan</option>|>Advance</option>
+>Potongan</option>|>Deduction</option>
+>Elaun</option>|>Allowance</option>
+<label>Tarikh<|<label>Date<
+<label>Jumlah (RM)|<label>Amount (RM)
+<label>Catatan<input id="f-an"|<label>Note<input id="f-an"
+<button class="go">Tambah</button>|<button class="go">Add</button>
+{adv:'pendahuluan',cut:'potongan',plus:'elaun'}|{adv:'advance',cut:'deduction',plus:'allowance'}
+>Padam<|>Delete<
+Tiada dalam tempoh ini.|None in this period.
+'Ubah maklumat pekerja'|'Edit worker'
+'Tampal senarai pekerja':'Pekerja'|'Paste worker list':'Workers'
+Satu pekerja satu baris: nama, jawatan, kadar sehari|One worker per line: name, trade, daily rate
+Nama pekerja, Tukang besi, 100|Worker name, Bar bender, 100
+>Tambah semua<|>Add all<
+>Batal<|>Cancel<
+<label>Nama<|<label>Name<
+<label>Jawatan<|<label>Trade<
+<label>No. kad<|<label>Card no.<
+<label>Kadar sehari (RM)|<label>Daily rate (RM)
+<label>Kadar baru bermula|<label>New rate starts
+>Masih kerja<|>Still working<
+>Sudah berhenti<|>Left<
+'Simpan':'Tambah pekerja'|'Save':'Add worker'
+Kadar baru dikira dari tarikh bermula. Gaji sebelum tarikh itu tidak berubah.|The new rate applies from the start date. Wages before that date do not change.
+>Tampal senarai<|>Paste a list<
+Pekerja baru dan perubahan maklumat atau kadar perlu diluluskan jurutera dahulu.|New workers and changes to details or rates need the engineer to approve them first.
+ <span class="red">berhenti</span>| <span class="red">left</span>
+Mohon ubah kepada:|Requested change to:
+Pekerja baru, belum diluluskan|New worker, not approved yet
+>Luluskan<|>Approve<
+>Tolak<|>Reject<
+>Ubah</button>|>Edit</button>
+Belum ada pekerja.|No workers yet.
+Waktu kerja dan kadar gandaan|Working hours and pay multipliers
+'Mula kerja'|'Work starts'
+'Tamat kerja'|'Work ends'
+'Jam kerja biasa sehari'|'Normal hours per day'
+'OT hari biasa (x)'|'OT, normal day (x)'
+'Kerja hari rehat (x)'|'Work, rest day (x)'
+'OT hari rehat (x)'|'OT, rest day (x)'
+'Kerja cuti umum (x)'|'Work, public holiday (x)'
+'OT cuti umum (x)'|'OT, public holiday (x)'
+>Simpan kadar<|>Save rates<
+Hanya jurutera boleh ubah kadar ini.|Only the engineer can change these rates.
+Gaji sejam = kadar sehari ÷ ${esc(cfg.hours)} jam. OT dikira automatik selepas ${esc(cfg.end)}, dibundarkan turun kepada setiap 30 minit, dan boleh diubah pada setiap rekod.|Hourly pay = daily rate ÷ ${esc(cfg.hours)} hours. OT is counted automatically after ${esc(cfg.end)}, rounded down to 30 minutes, and can be changed on each record.
+Ahad dikira hari rehat. Cuti umum perlu dipilih pada tarikh berkenaan di bahagian Harian. Lewat hanya ditanda, gaji tidak dipotong automatik. Subcon hanya boleh isi hari ini dan semalam, dan tidak boleh ubah hari yang sudah disahkan. Menukar gandaan di sini mengubah kiraan semua bulan, termasuk yang lepas.|Sunday counts as a rest day. Public holidays must be set on the date itself under Daily. Lateness is only flagged; pay is not cut automatically. Subcons can only fill in today and yesterday, and cannot change verified days. Changing a multiplier here changes the calculation for every month, including past ones.
+'PIN baharu untuk '|'New PIN for '
+<label>Nama subcon|<label>Subcon name
+PIN (6 angka)|PIN (6 digits)
+'Tukar PIN':'Tambah subcon'|'Change PIN':'Add subcon'
+Catat PIN sebelum tekan butang. PIN tidak boleh dilihat semula, hanya boleh ditukar.|Write down the PIN before you press the button. It cannot be shown again, only changed.
+akses ditutup|access closed
+>Salin pautan<|>Copy link<
+'Kehadiran pekerja '+x.name|'Worker attendance '+x.name
+PIN akan dihantar berasingan.|The PIN will be sent separately.
+>Hantar di WhatsApp<|>Send on WhatsApp<
+>Tukar PIN</button>|>Change PIN</button>
+'Tutup akses':'Buka semula akses'|'Close access':'Reopen access'
+Belum ada subcon.|No subcons yet.
+Sejarah tidak dapat dimuatkan.|History could not be loaded.
+Sejarah perubahan|Change history
+Rekod ini tidak boleh dipadam dalam app.|These entries cannot be deleted in the app.
+||'Semua')|||'All')
+||'kosong')|||'empty')
+, oleh <span|, by <span
+Tiada perubahan.|No changes.
+>Papar lagi<|>Show more<
+Pautan disalin.|Link copied.
+Tidak dapat disalin. Tekan lama pada pautan.|Could not copy. Press and hold the link.
+' pekerja ditanda hadir'|' workers marked present'
+toast('Dipadam'|toast('Deleted'
+`*Gaji ${S.sub\|\|'semua subcon'}*|`*Wages ${S.sub\|\|'all subcons'}*
+${o.day} hari, OT ${o.ot} jam = |${o.day} days, OT ${o.ot} hours = 
+*Jumlah: |*Total: 
+Disalin. Tampal dalam WhatsApp.|Copied. Paste it into WhatsApp.
+Tidak dapat disalin pada peranti ini.|Could not copy on this device.
+['Subcon','Pekerja','Jawatan','No. kad','Kadar sehari','Hari kerja','Cuti bergaji','OT jam','Gaji hari','Gaji OT','Elaun/tolakan','Gaji bersih']|['Subcon','Worker','Trade','Card no.','Daily rate','Days worked','Paid leave','OT hours','Day pay','OT pay','Allowance/deduction','Net pay']
+Menyediakan PDF…|Preparing PDF…
+PDF tidak dapat dibuat. Cuba lagi.|The PDF could not be made. Try again.
+`Gaji ${(S.sub\|\|'semua subcon')|`Wages ${(S.sub\|\|'all subcons')
+c:' 16-akhir'|c:' 16-end'
+Muat turun tidak dibuat.|The download was not made.
+RINGKASAN KEHADIRAN DAN GAJI PEKERJA|WORKER ATTENDANCE AND WAGES SUMMARY
+'Projek JPS Bukit|'JPS Project Bukit
+(S.sub\|\|'Semua')|(S.sub\|\|'All')
+'Tempoh: '|'Period: '
+DRAF: ada rekod yang perlu disemak|DRAFT: some records need checking
+['Bil','Pekerja','No. kad','Kadar (RM)','Hari','Cuti','OT (jam)','Gaji hari (RM)','Gaji OT (RM)','Elaun/ tolakan (RM)','Bersih (RM)','Tandatangan']|['No.','Worker','Card no.','Rate (RM)','Days','Leave','OT (hours)','Day pay (RM)','OT pay (RM)','Allowance/ deduction (RM)','Net (RM)','Signature']
+['','Jumlah'|['','Total'
+'Disediakan oleh (Subcon)','Disemak oleh (Site Engineer)','Diluluskan oleh'|'Prepared by (Subcon)','Checked by (Site Engineer)','Approved by'
+['Nama:','Tarikh:']|['Name:','Date:']
+msg='Disimpan'|msg='Saved'
+Dihantar untuk kelulusan jurutera|Sent to the engineer for approval
+Tiada kadar sehari untuk: |No daily rate for: 
+' pekerja ditambah'|' workers added'
+'PIN ditukar':'Subcon ditambah. Hantar pautan dan PIN kepada dia.'|'PIN changed':'Subcon added. Send them the link and PIN.'
+Rekod terkini belum dapat dicapai. Semak talian internet.|The latest records could not be reached. Check your internet connection.
+Pautan ini tidak sah atau aksesnya sudah ditutup. Minta pautan baharu daripada jurutera.|This link is not valid or its access has been closed. Ask the engineer for a new link.
+PIN salah. Cuba lagi.|Wrong PIN. Try again.
+Terlalu banyak cubaan. Cuba semula selepas 15 minit.|Too many attempts. Try again after 15 minutes.
+PIN jurutera mesti sekurang-kurangnya 6 aksara.|The engineer PIN must be at least 6 characters.
+Buka dengan pautan kau|Open with your link
+Tampal pautan yang kau terima daripada jurutera projek.|Paste the link you received from the project engineer.
+<label>Pautan<|<label>Link<
+>Teruskan<|>Continue<
+'Cipta PIN jurutera'|'Create the engineer PIN'
+Pilih PIN atau kata laluan untuk kau sendiri, sekurang-kurangnya 6 aksara. Jangan beri kepada subcon.|Choose a PIN or password for yourself, at least 6 characters. Do not give it to subcons.
+Masukkan PIN untuk buka rekod kehadiran.|Enter your PIN to open the attendance records.
+'PIN baharu':'PIN'|'New PIN':'PIN'
+<label>Ulang PIN|<label>Repeat PIN
+<button class="go">Masuk</button>|<button class="go">Log in</button>
+Tiada sambungan</h2><p>Semak talian internet kau.|No connection</h2><p>Check your internet connection.
+>Cuba lagi<|>Try again<
+Pautan itu tidak lengkap. Salin semula seluruh pautan.|That link is incomplete. Copy the whole link again.
+Dua PIN itu tidak sama.|The two PINs do not match.
+Tiada sambungan. Cuba lagi.|No connection. Try again.
+'''
+TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access'};
+const WORD={'Hari biasa':'Normal day','Hari rehat':'Rest day','Cuti umum':'Public holiday','asal':'default','Disahkan dan dikunci':'Verified and locked','Disahkan':'Verified','Dibuka semula':'Reopened','Dipadam':'Deleted','PIN ditukar':'PIN changed','Akses ditutup':'Access closed','Akses dibuka':'Access opened','Jurutera tapak':'Site engineer','kosong':'empty'};
+const tr=(t,k)=>{t=t||'';if(k==='what')return WHAT[t]||t;if(WORD[t])return WORD[t];
+  if(k==='Kehadiran')return t.replace(/^(Hadir|½ hari|Cuti gaji|Tak hadir)/,m=>({Hadir:'Present','½ hari':'½ day','Cuti gaji':'Paid leave','Tak hadir':'Absent'})[m]).replace(/, OT ([\d.]+) jam/,', OT $1 hours');
+  if(k==='Pendahuluan/potongan/elaun')return t.replace(/^(Pendahuluan|Potongan|Elaun|adv|cut|plus)/,m=>({Pendahuluan:'Advance',Potongan:'Deduction',Elaun:'Allowance',adv:'Advance',cut:'Deduction',plus:'Allowance'})[m]);
+  if(/pekerja|permohonan/i.test(k||''))return t.replace(/(RM[\d.]+) dari (\d{4}-)/g,'$1 from $2').replace(/, kad /,', card ').replace(/, berhenti$/,', left');return t};'''
+s = open('index.html', encoding='utf-8').read()
+pairs = []
+for line in P.strip('\n').split('\n'):
+    # "|||'" ialah '||' asal diikuti pemisah; "\|" ialah '|' biasa
+    if line.startswith("||'"):
+        a, b = line.split("|||", 1); b = '||' + b
+    else:
+        a, b = [x.replace('\0', '|') for x in line.replace('\\|', '\0').split('|', 1)]
+    pairs.append((a, b))
+miss = [a for a, _ in pairs if a not in s]
+if miss: raise SystemExit('Teks tiada dalam index.html:\n' + '\n'.join(miss))
+hook = "const tr=t=>t||'';"
+assert s.count(hook) == 1
+s = s.replace(hook, '\0TR\0')
+for n, (a, b) in enumerate(sorted(pairs, key=lambda x: -len(x[0]))): s = s.replace(a, f'\1{n}\1')
+for n, (a, b) in enumerate(sorted(pairs, key=lambda x: -len(x[0]))): s = s.replace(f'\1{n}\1', b)
+open('en.html', 'w', encoding='utf-8').write(s.replace('\0TR\0', TR))
+print('en.html siap,', len(pairs), 'teks')
