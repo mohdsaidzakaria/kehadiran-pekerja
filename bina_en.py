@@ -159,6 +159,8 @@ PIN akan dihantar berasingan.|The PIN will be sent separately.
 'Tutup akses':'Buka semula akses'|'Close access':'Reopen access'
 Belum ada subcon.|No subcons yet.
 Sejarah tidak dapat dimuatkan.|History could not be loaded.
+{start:'Mula',end:'Tamat',hours:'Jam sehari',ot:'OT biasa',r:'Kerja rehat',rOt:'OT rehat',p:'Kerja cuti umum',pOt:'OT cuti umum'}|{start:'Start',end:'End',hours:'Hours per day',ot:'OT normal',r:'Rest day work',rOt:'Rest day OT',p:'Holiday work',pOt:'Holiday OT'}
+Tiada perubahan nilai|No values changed
 Sejarah perubahan|Change history
 Rekod ini tidak boleh dipadam dalam app.|These entries cannot be deleted in the app.
 ||'Semua')|||'All')

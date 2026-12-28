@@ -25,7 +25,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:500}
 </style></head><body>
 <style>
 header{background:var(--card);color:#1c1826;padding-block:18px 0}
-#lang{display:inline-block;padding:8px 0;color:#1c1826;font-weight:600}header .grow{flex-basis:240px}header h1{font-size:clamp(32px,6vw,46px)}header p{font-size:15px}
+#lang{display:inline-block;padding:8px 0;color:#1c1826;font-weight:600}header .row>.grow{flex:1 1 250px}header h1{font-size:clamp(32px,6vw,46px)}header p{font-size:15px}
 header select{background:#fff;color:#1c1826;border-color:#1c1826}
 nav{display:flex;gap:2px;margin-top:14px;overflow-x:auto}
 nav a{flex:1 0 auto;text-align:center;padding:12px 14px;color:#1c1826;text-decoration:none;font-weight:600;border-radius:10px 10px 0 0}
@@ -201,8 +201,10 @@ function vSubcon(){const e=subs.find(x=>x.id===S.form);
   <div class="list">${subs.map(x=>`<div><b>${esc(x.name)}</b>${x.active?'':' <span class="red">access closed</span>'}<p class="link mut">${esc(linkOf(x))}</p><div class="row" style="margin-top:8px"><button data-a="cplink" data-v="${x.id}">Copy link</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent('Worker attendance '+x.name+'\n'+linkOf(x)+'\nThe PIN will be sent separately.')}">Send on WhatsApp</a><button data-a="form" data-v="${x.id}">Change PIN</button><button data-a="subact" data-v="${x.id}">${x.active?'Close access':'Reopen access'}</button></div></div>`).join('')||'<p class="mut">No subcons yet.</p>'}</div>`}
 const tm=t=>{const d=new Date(t);return d.getDate()+' '+BLN[d.getMonth()].slice(0,3)+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
 async function pullLog(more){const t=token;try{const j=await rpc('kp_log',{p_token:t,p_before:more?logs.at(-1).id:null});if(t!==token)return;logs=more?logs.concat(j):j;logs.end=j.length<200;if(tab()==='sejarah')paint()}catch(e){if(e.msg==='auth')return out();toast('History could not be loaded.')}}
+const KN={start:'Start',end:'End',hours:'Hours per day',ot:'OT normal',r:'Rest day work',rOt:'Rest day OT',p:'Holiday work',pOt:'Holiday OT'};
+const beza=x=>{if(x.what!=='Kadar gandaan')return x;try{const a=JSON.parse(x.old),b=JSON.parse(x.new),k=Object.keys(KN).filter(k=>a[k]!==b[k]),f=o=>k.map(q=>KN[q]+' '+o[q]).join(', ');return{...x,old:f(a),new:f(b)||'No values changed'}}catch{return x}};
 function vSejarah(){if(!logs){pullLog();return'<p class="mut">Loading history…</p>'}
-  const nm=Object.fromEntries(subs.map(x=>[x.id,x.name])),L=logs.filter(x=>!S.sub||nm[x.sid]===S.sub);
+  const nm=Object.fromEntries(subs.map(x=>[x.id,x.name])),L=logs.filter(x=>!S.sub||nm[x.sid]===S.sub).map(beza);
   return`<h2>Change history</h2><p class="mut" style="margin-block:6px 14px">These entries cannot be deleted in the app.</p><div class="list">${L.map(x=>`<div><b>${esc(x.w||nm[x.sid]||'All')}</b> <span class="mut">${esc(tr(x.what,'what'))}${x.date?' · '+long(x.date):''}</span><br>${x.old?`<span class="mut">${esc(tr(nd(x.old),x.what))}</span> → `:''}${esc(tr(nd(x.new),x.what)||'empty')}<br><span class="mut">${tm(x.t)}, by <span class="${x.role==='sub'?'red':''}">${esc(tr(x.by))}</span></span></div>`).join('')||'<p class="mut">No changes.</p>'}</div>${logs.end?'':'<button data-a="morelog">Show more</button>'}`}
 const V={sejarah:vSejarah,subcon:vSubcon,hari:vHari,kad:vKad,gaji:vGaji,pekerja:vPekerja,kadar:vKadar};
 let dirty=false,shown='';
