@@ -3,7 +3,7 @@
 <title>Kehadiran pekerja subcon</title>
 <script>try{if(localStorage.getItem("kp-lang")==="en"&&!/en\.html$/.test(location.pathname))location.replace("en.html"+location.hash)}catch{}</script>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://kwdjvkhgcsqkoozjzdck.supabase.co; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://kwdjvkhgcsqkoozjzdck.supabase.co; img-src data: blob:; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16141d);--ink:light-dark(#1c1826,#f3f0fa);--mut:light-dark(#5f5a6b,#b0a9c0);--line:light-dark(#dcd8e4,#3a3546);--soft:light-dark(#f4f2f8,#211e2b);--pop:light-dark(#4a2bb0,#b9a4ff);--onpop:light-dark(#fff,#1a1230);--red:light-dark(#b3182d,#ff8d99);--card:#ffd23f}
@@ -36,7 +36,7 @@ main{padding-block:20px 90px}
 </style>
 <header><div class="w"><div class="row"><div class="grow"><h1>Kehadiran pekerja</h1><p>Projek JPS Bukit Kemuning Batu 7 &amp; 8 <b id="who"></b></p><a id="lang" href="en.html" lang="en">English</a></div>
 <label id="subw" hidden>Subcon<select id="sub"><option value="">Semua subcon</option></select></label><button id="out" hidden style="background:none;border-color:#1c1826;align-self:end">Keluar</button></div>
-<nav id="nav" hidden aria-label="Bahagian"><a href="#hari">Harian</a><a href="#kad">Bulanan</a><a href="#gaji">Gaji</a><a href="#pekerja">Pekerja</a><a href="#kadar">Kadar</a><a href="#subcon" id="tsub">Subcon</a><a href="#sejarah" id="tlog">Sejarah</a></nav></div></header>
+<nav id="nav" hidden aria-label="Bahagian"><a href="#hari">Harian</a><a href="#kad">Bulanan</a><a href="#gaji" id="tgaji">Gaji</a><a href="#pekerja">Pekerja</a><a href="#kadar">Kadar</a><a href="#subcon" id="tsub">Subcon</a><a href="#sejarah" id="tlog">Sejarah</a></nav></div></header>
 <style>
 #note{background:var(--soft);padding:10px 0;font-size:15px}#note:empty{display:none}
 .stat{display:flex;flex-wrap:wrap;gap:8px 28px;margin-block:16px}.stat b{font:700 34px/1 "Barlow Condensed",sans-serif;display:block;color:var(--pop)}
@@ -58,12 +58,13 @@ th{font-size:14px;font-weight:600;color:var(--mut)}th:first-child,td:first-child
 .pay{background:var(--card);color:#1c1826;padding:18px;border-radius:12px;margin-block:16px}.pay .big{font-size:clamp(40px,9vw,64px)}
 .pay p{font-size:15px}
 @media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding-block:10px}.stack td{border:0;padding:3px 0;text-align:left}.stack td:first-child,.stack td:last-child{grid-column:1/-1}.stack td::before{content:attr(data-l);color:var(--mut);font-size:14px;margin-right:6px}.stack td:first-child::before{content:none}}
-[hidden]{display:none!important}.link{overflow-wrap:anywhere;font-size:14px}.chk{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px}.chk input{width:110px}.btn{display:inline-grid;place-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;font-weight:600}
+[hidden]{display:none!important}.link{overflow-wrap:anywhere;font-size:14px}.chk{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px}.chk input{width:110px}.ph{width:48px;height:48px;min-height:48px;padding:0;border-radius:8px;overflow:hidden;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--mut);font-size:15px}.ph img{width:100%;height:100%;object-fit:cover;display:block}.who{display:flex;gap:10px;align-items:center}#big{border:0;border-radius:12px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,420px)}#big::backdrop{background:#000a}#big img{width:100%;border-radius:8px;display:block;margin-bottom:10px}.list .row>.grow{flex:1 1 190px}.cam{position:relative;grid-column:1/-1}.cam>span{display:grid;place-items:center;min-height:56px;border:2px dashed var(--pop);border-radius:10px;color:var(--pop);font-size:17px;font-weight:600}.cam input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.cam:focus-within>span{outline:3px solid var(--pop);outline-offset:2px}#shot{width:120px;height:120px;object-fit:cover;border-radius:8px}.tick{display:flex;gap:10px;align-items:center}.form .tick input{width:24px;min-height:24px;flex:none}.bk{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:16px}.btn{display:inline-grid;place-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;font-weight:600}
 .list>div{border-top:1px solid var(--line);padding-block:10px}
 #toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:9}#toast[hidden]{display:none}#toast button{background:none;color:inherit;border-color:currentColor}
 </style>
 <div id="note" role="status"><div class="w">Memuatkan rekod…</div></div>
 <main class="w" id="main"></main>
+<dialog id="big"></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="tetapan.js"></script>
 <script>
@@ -84,7 +85,7 @@ const {API,KEY}=window.TETAPAN;
 const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
 let code=null,token=null,own=false,me='',ready=false,subs=[],N=0,seq=0,bad=false,saving=Promise.resolve();const canW=true,got={},last={};
 const dl={save:async o=>{const a=document.createElement('a');a.href=URL.createObjectURL(o.data);a.download=o.filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
-let workers={},cfg={...DEF},days={},vers={},adjs={},heads={},logs=null,srv='';
+let workers={},cfg={...DEF},days={},vers={},adjs={},heads={},claims={},logs=null,srv='',bk=null,imgs={},why={},shot=null;
 try{S.sub=localStorage.getItem('kp-sub')||''}catch{}
 
 /* ---- kiraan gaji ---- */
@@ -97,6 +98,8 @@ function payDay(w,d,r){
   const m=r.s==='C'?1:t==='r'?cfg.r:t==='p'?cfg.p:1,om=t==='r'?cfg.rOt:t==='p'?cfg.pOt:cfg.ot;
   const ot=r.s==='P'||r.s==='H'?num(r.ot):0;
   return{day:r.s==='C'?0:f,leave:r.s==='C'?1:0,ot,base:rate*f*m,otPay:rate/(cfg.hours||8)*ot*om}}
+const payOf=w=>subs.find(x=>x.id===w.sid)?.pay!==false;
+const anyPay=()=>{const L=own?subs.filter(x=>!S.sub||x.name===S.sub):subs;return!L.length||L.some(x=>x.pay!==false)};
 const range=()=>{const[y,m]=S.month.split('-').map(Number),L=new Date(y,m,0).getDate();const a=S.half==='c'?16:1,b=S.half==='b'?15:L;const o=[];for(let i=a;i<=b;i++)o.push(S.month+'-'+p2(i));return o};
 const subOf=w=>w.sub||'—',inSub=w=>!S.sub||subOf(w)===S.sub;
 const sorted=()=>Object.values(workers).filter(inSub).sort((a,b)=>subOf(a).localeCompare(subOf(b))||a.name.localeCompare(b.name));
@@ -104,13 +107,13 @@ const rec=(d,w)=>days[d]?.r?.[w]||null;
 function vstate(d,sub){const list=Object.values(workers).filter(w=>subOf(w)===sub&&rec(d,w.id));if(!list.length)return'none';const v=vers[d]?.subs?.[sub];if(!v)return'no';return list.some(w=>(rec(d,w.id).t||0)>v)||(days[d].tt||0)>v?'changed':'ok'}
 function payroll(){
   const R=range(),all=sorted(),ws=all.filter(w=>w.ok),out=[];let gaps=0,miss=0;const wait=all.filter(w=>!w.ok&&R.some(d=>rec(d,w.id)?.s)).length;
-  for(const w of ws){const o={w,day:0,leave:0,ot:0,base:0,otPay:0,adj:0,n:0};
+  for(const w of ws){const o={w,pay:payOf(w),day:0,leave:0,ot:0,base:0,otPay:0,adj:0,n:0};
     for(const d of R){const r=rec(d,w.id);if(r?.s){o.n++;const x=payDay(w,d,r);for(const k in x)o[k]+=x[k]}
       else if(w.active!==false&&ws.some(q=>subOf(q)===subOf(w)&&rec(d,q.id)?.s))gaps++}
-    for(const a of Object.values(adjs))if(a.wid===w.id&&a.date>=R[0]&&a.date<=R.at(-1)){o.adj+=(a.kind==='plus'?1:-1)*a.amt;o.n++}
-    o.base=Math.round(o.base*100)/100;o.otPay=Math.round(o.otPay*100)/100;o.net=o.base+o.otPay+o.adj;if(o.n)out.push(o)}
+    for(const a of Object.values(adjs))if(o.pay&&a.wid===w.id&&a.date>=R[0]&&a.date<=R.at(-1)){o.adj+=(a.kind==='plus'?1:-1)*a.amt;o.n++}
+    if(!o.pay)o.base=o.otPay=0;o.base=Math.round(o.base*100)/100;o.otPay=Math.round(o.otPay*100)/100;o.net=o.base+o.otPay+o.adj;if(o.n)out.push(o)}
   const ss=[...new Set(all.map(subOf))];let unv=0;for(const d of R)for(const s of ss){const v=vstate(d,s);if(v==='no'||v==='changed')unv++}
-  if(own)for(const d of R)for(const x of subs)if((!S.sub||S.sub===x.name)&&heads[d]?.[x.id]!=null&&heads[d][x.id]!==here(d,x.name))miss++;
+  if(own)for(const d of R)for(const x of subs)if((!S.sub||S.sub===x.name)&&heads[d]?.[x.id]!=null&&heads[d][x.id]!==here(d,x.name)&&!vers[d]?.why?.[x.name])miss++;
   return{rows:out,gaps,unv,miss,wait,R}}
 
 /* ---- simpan ---- */
@@ -119,7 +122,7 @@ async function rpc(fn,args,tries=2){
   let r;try{r=await fetch(API+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(args),signal:AbortSignal.timeout?.(20000)})}
   catch(e){if(tries>1){await new Promise(f=>setTimeout(f,800));return rpc(fn,args,tries-1)}throw{net:1}}
   const j=await r.json().catch(()=>null);if(!r.ok)throw{msg:j?.message||'',code:j?.code};return j}
-const fail=e=>{console.error(e);toast(e.net?'Tidak disimpan. Semak talian internet dan cuba lagi.':e.msg==='locked'?'Tidak disimpan. Hari ini sudah disahkan dan dikunci.':e.msg==='olddate'?'Tidak disimpan. Hanya hari ini dan semalam boleh diisi.':e.msg==='changed'?'Permohonan ini baru berubah. Semak semula.':e.msg==='denied'?'Tidak disimpan. Akaun ini tiada kebenaran.':e.code==='23505'?'Nama ini sudah ada.':'Tidak disimpan. Semak maklumat dan cuba lagi.')};
+const fail=e=>{console.error(e);toast(e.net?'Tidak disimpan. Semak talian internet dan cuba lagi.':e.msg==='nohead'?'Isi kiraan kepala dahulu.':e.msg==='mismatch'?'Kiraan tidak sama. Betulkan rekod atau tulis sebab.':e.msg==='nophoto'?'Perlu gambar muka sebelum diluluskan.':e.msg==='locked'?'Tidak disimpan. Hari ini sudah disahkan dan dikunci.':e.msg==='olddate'?'Tidak disimpan. Hanya hari ini dan semalam boleh diisi.':e.msg==='changed'?'Permohonan ini baru berubah. Semak semula.':e.msg==='denied'?'Tidak disimpan. Akaun ini tiada kebenaran.':e.code==='23505'?'Nama ini sudah ada.':'Tidak disimpan. Semak maklumat dan cuba lagi.')};
 function save1(op,p){N++;seq++;
   const q=saving.then(()=>rpc('kp_save',{p_token:token,p_op:op,p},op==='sub'?1:2)).catch(e=>{if(e.msg==='auth'){out();return null}fail(e);return null}).then(r=>{seq++;if(!r&&token)bad=true;if(!--N){if(bad){bad=false;for(const m in last)apply(m,structuredClone(last[m]));paint()}refresh()}return r});
   saving=q.then(()=>{});return q}
@@ -135,9 +138,15 @@ const locked=(d,sub)=>own?'':vers[d]?.subs?.[sub]?'Hari ini sudah disahkan dan d
 const dis=()=>locked(S.date,me&&subs[0]?.name)?' disabled':'';
 const noSub=()=>`<div class="empty"><h2>Tambah subcon dahulu</h2><p>Setiap subcon dapat pautan dan PIN sendiri, dan nampak pekerja dia sahaja. Selepas itu kau atau subcon boleh masukkan nama pekerja.</p><button class="go" data-a="tosub">Tambah subcon</button></div>`;
 const noWorker=()=>own&&!subs.length?noSub():`<div class="empty"><h2>Mula dengan senarai pekerja</h2><p>Masukkan nama pekerja dan kadar gaji sehari. Selepas itu kehadiran boleh diisi setiap hari di sini.</p>${canW?'<button class="go" data-a="tonew">Tambah pekerja</button>':''}</div>`;
+const pic=(w,pend)=>{const c=imgs[w.id],u=pend?c?.pimg:c?.img,has=pend?w.ppv:w.pv;return`<button type="button" class="ph" data-ph="${w.id}" data-pend="${pend?1:''}" data-a="pic" data-v="${w.id}" aria-label="Gambar ${esc(w.name)}"${has?'':' disabled'}>${has&&u?`<img alt="" src="${esc(u)}">`:has?'…':'?'}</button>`};
+let picking=false;
+async function pics(){if(picking||!token)return;const ids=[...new Set([...main.querySelectorAll('[data-ph]')].map(e=>e.dataset.ph))].filter(i=>{const w=workers[i],c=imgs[i];return w&&(w.pv||w.ppv)&&(!c||c.t!==w.pv||c.pt!==w.ppv)}).slice(0,20);if(!ids.length)return;
+  picking=true;const t=token;let ok=false;try{const j=await rpc('kp_photo',{p_token:t,p_ids:ids});if(t!==token)return;for(const x of j)imgs[x.id]={img:x.img,t:x.img?x.t:null,pimg:x.pimg,pt:x.pimg?x.pt:null};
+    for(const e of main.querySelectorAll('[data-ph]')){const c=imgs[e.dataset.ph],u=e.dataset.pend?c?.pimg:c?.img;if(u&&ids.includes(e.dataset.ph)){const im=new Image();im.alt='';im.src=u;e.replaceChildren(im)}}ok=true}catch(e){console.error(e)}finally{picking=false}if(ok&&ids.length===20)pics()}
+async function shrink(file){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();const z=360,k=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=z;c.getContext('2d').drawImage(im,(im.naturalWidth-k)/2,(im.naturalHeight-k)/2,k,k,0,0,z,z);let q=.8,o;do{o=c.toDataURL('image/jpeg',q);q-=.15}while(o.length>85000&&q>.2);return o}finally{URL.revokeObjectURL(u)}}
 function vHari(){
   const ws=sorted().filter(w=>w.active!==false||rec(S.date,w.id));const t=dtype(S.date),lk=locked(S.date,subs[0]?.name);
-  let h=`<div class="row"><button data-a="day" data-v="-1" id="b-prev" aria-label="Hari sebelum">‹</button><input type="date" id="i-date" value="${S.date}" aria-label="Tarikh"><button data-a="day" data-v="1" id="b-next" aria-label="Hari berikut">›</button>${S.date!==today()?'<button data-a="now">Hari ini</button>':''}<select id="i-type" aria-label="Jenis hari"${own?"":" disabled"}>${Object.entries(DT).map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${v}</option>`).join('')}</select></div><h2 style="margin-top:16px">${long(S.date)}</h2>`;
+  let h=bkBar()+`<div class="row"><button data-a="day" data-v="-1" id="b-prev" aria-label="Hari sebelum">‹</button><input type="date" id="i-date" value="${S.date}" aria-label="Tarikh"><button data-a="day" data-v="1" id="b-next" aria-label="Hari berikut">›</button>${S.date!==today()?'<button data-a="now">Hari ini</button>':''}<select id="i-type" aria-label="Jenis hari"${own?"":" disabled"}>${Object.entries(DT).map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${v}</option>`).join('')}</select></div><h2 style="margin-top:16px">${long(S.date)}</h2>`;
   if(!ws.length)return h+noWorker();if(lk)h+=`<p class="red" style="margin-top:8px">${lk}</p>`;
   const rs=ws.map(w=>rec(S.date,w.id)),c=s=>rs.filter(r=>r?.s===s).length,left=rs.filter(r=>!r?.s).length;
   h+=`<div class="stat"><div><b>${c('P')+c('H')}/${ws.length}</b>hadir</div><div><b>${c('A')}</b>tak hadir</div><div><b>${rs.reduce((a,r)=>a+(r&&'PH'.includes(r.s)?num(r.ot):0),0)}</b>jam OT</div><div><b>${left}</b>belum diisi</div></div>
@@ -145,14 +154,14 @@ function vHari(){
   let last=null;
   for(const w of ws){const r=rec(S.date,w.id);if(!S.sub&&subOf(w)!==last){last=subOf(w);h+=`<h2 style="font-size:22px;margin:18px 0 8px">${esc(last)}</h2>`}
     const late=r&&'PH'.includes(r.s)&&mins(r.in)>mins(cfg.start)?mins(r.in)-mins(cfg.start):0;
-    h+=`<div class="man"><div><strong>${esc(w.name)}</strong><span class="mut">${esc([w.trade,w.card&&'Kad '+w.card].filter(Boolean).join(' · '))}${w.ok?'':' <span class="red">Belum diluluskan</span>'}${late?` <span class="red">Lewat ${late} min</span>`:''}</span></div><div class="seg" role="group" aria-label="Status ${esc(w.name)}">${Object.entries(ST).map(([k,v])=>`<button id="s-${k}-${w.id}" class="${k==='A'?'x':''}" data-a="st" data-w="${w.id}" data-v="${k}" aria-pressed="${r?.s===k}"${dis()}>${v}</button>`).join('')}</div>
+    h+=`<div class="man"><div class="who">${pic(w)}<div><strong>${esc(w.name)}</strong><span class="mut">${esc([w.trade,w.card&&'Kad '+w.card].filter(Boolean).join(' · '))}${w.ok?'':' <span class="red">Belum diluluskan</span>'}${late?` <span class="red">Lewat ${late} min</span>`:''}</span></div></div><div class="seg" role="group" aria-label="Status ${esc(w.name)}">${Object.entries(ST).map(([k,v])=>`<button id="s-${k}-${w.id}" class="${k==='A'?'x':''}" data-a="st" data-w="${w.id}" data-v="${k}" aria-pressed="${r?.s===k}"${dis()}>${v}</button>`).join('')}</div>
     ${r?.s?`<div class="tm">${'PH'.includes(r.s)?`<label>Masuk<input type="time" id="in-${w.id}" data-w="${w.id}" data-f="in" value="${esc(r.in)}"${dis()}></label><label>Keluar<input type="time" id="out-${w.id}" data-w="${w.id}" data-f="out" value="${esc(r.out)}"${dis()}></label><label>OT (jam)<input type="number" inputmode="decimal" min="0" max="16" step="0.5" id="ot-${w.id}" data-w="${w.id}" data-f="ot" value="${num(r.ot)}"${dis()}></label>`:''}<label class="nt">Catatan<input id="n-${w.id}" data-w="${w.id}" data-f="n" maxlength="200" value="${esc(r.n)}"${dis()}></label></div>`:''}</div>`}
   return h+'</div>'}
 const here=(d,sub)=>Object.values(workers).filter(w=>subOf(w)===sub&&'PH'.includes(rec(d,w.id)?.s||'?')).length;
 function verBtns(ws){return[...new Set(ws.map(subOf))].map(s=>{const v=vstate(S.date,s),n=esc(s);
   if(!own)return v==='none'?'':`<p class="mut" style="margin-top:10px">${v==='ok'?'✓ Disahkan jurutera':v==='changed'?'Diubah jurutera selepas disahkan':'Belum disahkan jurutera'}</p>`;
   const x=subs.find(q=>q.name===s),hd=heads[S.date]?.[x.id],c=here(S.date,s),bad=hd!=null&&hd!==c;
-  return`<div class="chk"><b class="grow">${n}</b><label>Kiraan kepala aku<input type="number" inputmode="numeric" min="0" max="2000" step="1" id="h-${x.id}" data-h="${x.id}" value="${hd??''}"></label><span class="${bad?'red':'mut'}">${hd==null?`Rekod: ${c} hadir`:bad?`Tak sama: rekod ${c}, kau kira ${hd}`:`Sama: ${c} hadir`}</span>${v==='none'?'':v==='ok'?`<span>✓ Disahkan</span>`:`<button class="go" id="v-${x.id}" data-a="ver" data-v="${n}">${v==='changed'?'Sahkan semula':'Sahkan dan kunci'}</button>`}${vers[S.date]?.subs?.[s]?`<button data-a="unver" data-v="${n}">Buka kunci</button>`:''}</div>`}).join('')}
+  return`<div class="chk"><b class="grow">${n}</b><label>Kiraan kepala aku<input type="number" inputmode="numeric" min="0" max="2000" step="1" id="h-${x.id}" data-h="${x.id}" value="${hd??''}"></label><span class="${bad?'red':'mut'}">${hd==null?`Rekod: ${c} hadir`:bad?`Tak sama: rekod ${c}, kau kira ${hd}`:`Sama: ${c} hadir`}</span>${v==='none'?'':v==='ok'?`<span>✓ Disahkan${vers[S.date].why?.[s]?': '+esc(vers[S.date].why[s]):''}</span>`:hd==null?'<span class="mut">Isi kiraan kepala untuk sahkan.</span>':`${bad?`<label>Betulkan rekod, atau tulis sebab<input id="w-${x.id}" data-why="${S.date+x.id}" maxlength="200" style="width:min(260px,100%)" value="${esc(why[S.date+x.id])}"></label>`:''}<button class="go" id="v-${x.id}" data-a="ver" data-v="${n}">${bad?'Sahkan dengan sebab':v==='changed'?'Sahkan semula':'Sahkan dan kunci'}</button>`}${vers[S.date]?.subs?.[s]?`<button data-a="unver" data-v="${n}">Buka kunci</button>`:''}</div>`}).join('')}
 const perPick=()=>`<div class="row"><label>Bulan<input type="month" id="i-month" value="${S.month}"></label><label>Tempoh<select id="i-half"><option value="a">Sebulan penuh</option><option value="b">1 hingga 15</option><option value="c">16 hingga akhir bulan</option></select></label></div>`;
 const perText=R=>`${D(R[0]).getDate()} hingga ${D(R.at(-1)).getDate()} ${BLN[D(R[0]).getMonth()]} ${R[0].slice(0,4)}`;
 function vKad(){
@@ -165,26 +174,33 @@ function vKad(){
 function vGaji(){
   const P=payroll(),T=k=>P.rows.reduce((a,o)=>a+o[k],0);let h=perPick();
   if(!Object.keys(workers).length)return h+noWorker();
-  h+=`<div class="pay"><p>Jumlah gaji ${S.sub?esc(S.sub):'semua subcon'}, ${perText(P.R)}</p><div class="big">${rm(T('net'))}</div><p>${P.rows.length} pekerja, ${T('day')} hari kerja, ${T('ot')} jam OT</p></div>`;
-  const warn=[];if(P.gaps)warn.push(`${P.gaps} rekod pekerja belum diisi dan dikira tiada gaji.`);if(P.unv)warn.push(`${P.unv} rekod harian subcon belum disahkan jurutera.`);if(P.wait)warn.push(`${P.wait} pekerja belum diluluskan dan tidak dikira.`);if(P.miss)warn.push(`${P.miss} hari kiraan kepala tidak sama dengan rekod.`);if(P.rows.some(o=>o.day&&!o.base))warn.push('Ada pekerja tanpa kadar gaji.');
+  const pay=anyPay(),m=(o,n)=>o.pay?rm(n):'—';
+  if(!pay)h+=`<div class="pay"><p>Jumlah kehadiran ${S.sub?esc(S.sub):subs.length===1?esc(subs[0].name):'semua subcon'}, ${perText(P.R)}</p><div class="big">${T('day')} hari kerja</div><p>${P.rows.length} pekerja, ${T('ot')} jam OT</p></div>`;
+  else h+=`<div class="pay"><p>Jumlah gaji ${S.sub?esc(S.sub):'semua subcon'}, ${perText(P.R)}</p><div class="big">${rm(T('net'))}</div><p>${P.rows.length} pekerja, ${T('day')} hari kerja, ${T('ot')} jam OT</p></div>`;
+  const warn=[];if(P.gaps)warn.push(`${P.gaps} rekod pekerja belum diisi dan dikira tiada gaji.`);if(P.unv)warn.push(`${P.unv} rekod harian subcon belum disahkan jurutera.`);if(P.wait)warn.push(`${P.wait} pekerja belum diluluskan dan tidak dikira.`);if(P.miss)warn.push(`${P.miss} hari kiraan kepala tidak sama dengan rekod.`);if(P.rows.some(o=>o.pay&&o.day&&!o.base))warn.push('Ada pekerja tanpa kadar gaji.');
   if(warn.length)h+=`<p class="red" style="margin-bottom:14px"><b>Semak sebelum bayar:</b> ${warn.join(' ')}</p>`;
   if(P.rows.length)h+=`<div class="row">${dl?'<button class="go" id="b-pdf" data-a="pdf">Muat turun PDF</button><button id="b-csv" data-a="csv">CSV untuk Excel</button>':''}<button id="b-wa" data-a="wa">Salin untuk WhatsApp</button></div>
-  <table class="stack" style="margin-top:14px"><thead><tr>${['Pekerja','Hari','OT (jam)','Gaji hari','Gaji OT','Elaun/tolakan','Bersih'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${P.rows.map(o=>`<tr><td><b>${esc(o.w.name)}</b><br><span class="mut">${esc(subOf(o.w))} · ${rm(rateAt(o.w,P.R.at(-1)))} sehari</span></td><td data-l="Hari">${o.day}${o.leave?` + ${o.leave} cuti`:''}</td><td data-l="OT">${o.ot}</td><td data-l="Gaji hari">${rm(o.base)}</td><td data-l="Gaji OT">${rm(o.otPay)}</td><td data-l="Elaun/tolakan">${rm(o.adj)}</td><td data-l="Bersih"><b>${rm(o.net)}</b></td></tr>`).join('')}</tbody></table>`;
+  <table class="stack" style="margin-top:14px"><thead><tr>${(pay?['Pekerja','Hari','OT (jam)','Gaji hari','Gaji OT','Elaun/tolakan','Bersih']:['Pekerja','Hari','OT (jam)']).map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${P.rows.map(o=>`<tr><td><b>${esc(o.w.name)}</b><br><span class="mut">${esc(subOf(o.w))}${o.pay?` · ${rm(rateAt(o.w,P.R.at(-1)))} sehari`:''}</span></td><td data-l="Hari">${o.day}${o.leave?` + ${o.leave} cuti`:''}</td><td data-l="OT">${o.ot}</td>${pay?`<td data-l="Gaji hari">${m(o,o.base)}</td><td data-l="Gaji OT">${m(o,o.otPay)}</td><td data-l="Elaun/tolakan">${m(o,o.adj)}</td><td data-l="Bersih"><b>${m(o,o.net)}</b></td>`:''}</tr>`).join('')}</tbody></table>`;
   else h+='<p>Tiada rekod kehadiran dalam tempoh ini.</p>';
-  const ws=sorted(),L=Object.values(adjs).filter(a=>a.date>=P.R[0]&&a.date<=P.R.at(-1)&&workers[a.wid]&&inSub(workers[a.wid])).sort((a,b)=>a.date<b.date?1:-1);
+  if(own){const O=subs.filter(x=>!S.sub||x.name===S.sub).map(x=>{let v=0,n=0,e=0;for(const d of P.R){if(!vers[d]?.subs?.[x.name])continue;v++;const k=(claims[d]?.[x.id]||0)-here(d,x.name);if(k>0){n++;e+=k}}return{x,v,n,e}}).filter(o=>o.v);
+    h+=`<h2 style="margin-top:34px">Semakan tuntutan subcon</h2><p class="mut" style="margin-block:6px">Bandingkan rekod terakhir yang subcon isi dengan rekod selepas kau sahkan.</p>${O.map(o=>`<div class="row" style="border-top:1px solid var(--line);padding-block:10px"><b class="grow" style="flex:1 1 200px">${esc(o.x.name)}</b><span class="${o.n?'red':'mut'}">${o.n?`Lebih tuntut ${o.n} daripada ${o.v} hari, ${o.e} orang-hari`:`Tiada lebihan dalam ${o.v} hari disahkan`}</span></div>`).join('')||'<p>Belum ada hari disahkan dalam tempoh ini.</p>'}`}
+  if(!pay)return h;
+  const ws=sorted().filter(payOf),L=Object.values(adjs).filter(a=>a.date>=P.R[0]&&a.date<=P.R.at(-1)&&workers[a.wid]&&inSub(workers[a.wid])).sort((a,b)=>a.date<b.date?1:-1);
   h+=`<h2 style="margin-top:34px">Pendahuluan, potongan dan elaun</h2>`;
   if(own&&ws.length)h+=`<form class="form" id="fadj"><label>Pekerja<select id="f-aw">${ws.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></label><label>Jenis<select id="f-ak"><option value="adv">Pendahuluan</option><option value="cut">Potongan</option><option value="plus">Elaun</option></select></label><label>Tarikh<input type="date" id="f-ad" required value="${P.R.includes(today())?today():P.R.at(-1)}"></label><label>Jumlah (RM)<input type="number" inputmode="decimal" id="f-aa" min="0.01" step="0.01" required></label><label>Catatan<input id="f-an" maxlength="120"></label><label>&nbsp;<button class="go">Tambah</button></label></form>`;
   h+=`<div class="list">${L.map(a=>`<div class="row"><span class="grow"><b>${esc(workers[a.wid].name)}</b> ${{adv:'pendahuluan',cut:'potongan',plus:'elaun'}[a.kind]||''} ${rm(num(a.amt))}<br><span class="mut">${long(a.date)}${a.note?' · '+esc(a.note):''}</span></span>${own?`<button data-a="deladj" data-v="${a.id}">Padam</button>`:''}</div>`).join('')||'<p class="mut">Tiada dalam tempoh ini.</p>'}</div>`;
   return h}
 const tr=t=>t||'';
 const nd=t=>(t||'').replaceAll(' dari 2000-01-01','');
-const waiting=w=>+(!!w.pending||(!w.ok&&w.active!==false));
+const waiting=w=>+(!!w.pending||!!w.ppv||(!w.ok&&w.active!==false));
+const formPay=()=>{const i=$('f-s')||$('f-bs'),id=own?i?.value:me;return subs.find(x=>x.id===id)?.pay!==false};
+function rateVis(){const p=formPay();for(const i of['f-rl','f-fl'])if($(i))$(i).hidden=!p;if($('f-r'))$('f-r').required=p;if($('f-f'))$('f-f').required=p}
 function vPekerja(){
   const ws=sorted(),e=S.form&&workers[S.form],subSel=(id,v)=>own?`<label>Subcon<select id="${id}">${subs.filter(x=>x.active||x.id===v).map(x=>`<option value="${x.id}"${x.id===v?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:'',cur=subs.find(x=>x.name===S.sub)?.id;if(own&&!subs.length)return noSub();
   let h=`<h2>${e?'Ubah maklumat pekerja':S.form==='bulk'?'Tampal senarai pekerja':'Pekerja'}</h2>`;
   if(canW&&S.form==='bulk')h+=`<form class="form" id="fbulk"><label class="all">Satu pekerja satu baris: nama, jawatan, kadar sehari<textarea id="f-b" rows="7" required placeholder="Nama pekerja, Tukang besi, 100"></textarea></label>${subSel('f-bs',cur)}<label>&nbsp;<button class="go">Tambah semua</button></label><label>&nbsp;<button type="button" data-a="form" data-v="">Batal</button></label></form>`;
-  else if(canW)h+=`<form class="form" id="fw"><label>Nama<input id="f-n" required maxlength="80" value="${esc(e?.name)}"></label>${subSel('f-s',e?e.sid:cur)}<label>Jawatan<input id="f-t" maxlength="60" value="${esc(e?.trade)}"></label><label>No. kad<input id="f-c" maxlength="20" value="${esc(e?.card)}"></label><label>Kadar sehari (RM)<input type="number" inputmode="decimal" id="f-r" min="0" step="0.01" required value="${e?rateAt(e,'9999'):''}"></label>${e?`<label>Kadar baru bermula<input type="date" id="f-f" required value="${today()}"></label><label>Status<select id="f-act"><option value="1">Masih kerja</option><option value="0"${e.active===false?' selected':''}>Sudah berhenti</option></select></label>`:''}<label>&nbsp;<button class="go">${e?'Simpan':'Tambah pekerja'}</button></label>${e?'<label>&nbsp;<button type="button" data-a="form" data-v="">Batal</button></label><p class="mut all">Kadar baru dikira dari tarikh bermula. Gaji sebelum tarikh itu tidak berubah.</p>':'<label>&nbsp;<button type="button" data-a="form" data-v="bulk">Tampal senarai</button></label>'}</form>`;
-  h+=`${own?'':'<p class="mut">Pekerja baru dan perubahan maklumat atau kadar perlu diluluskan jurutera dahulu.</p>'}<div class="list">${ws.sort((a,b)=>waiting(b)-waiting(a)).map(w=>`<div class="row"><span class="grow"><b>${esc(w.name)}</b>${w.active===false?' <span class="red">berhenti</span>':''}<br><span class="mut">${esc([subOf(w),w.trade,w.card&&'Kad '+w.card].filter(Boolean).join(' · '))} · ${rm(rateAt(w,today()))} sehari</span>${w.pending?`<br><span class="red">Mohon ubah kepada: ${esc(tr(nd(w.ptxt),'pekerja'))}</span>`:waiting(w)?'<br><span class="red">Pekerja baru, belum diluluskan</span>':''}</span>${own&&waiting(w)?`<button class="go" data-a="appr" data-v="${w.id}" data-y="1">Luluskan</button><button data-a="appr" data-v="${w.id}">Tolak</button>`:''}<button data-a="form" data-v="${w.id}">Ubah</button></div>`).join('')||'<p class="mut">Belum ada pekerja.</p>'}</div>`;
+  else if(canW)h+=`<form class="form" id="fw"><label>Nama<input id="f-n" required maxlength="80" value="${esc(e?.name)}"></label>${subSel('f-s',e?e.sid:cur)}<label>Jawatan<input id="f-t" maxlength="60" value="${esc(e?.trade)}"></label><label>No. kad<input id="f-c" maxlength="20" value="${esc(e?.card)}"></label><label id="f-rl">Kadar sehari (RM)<input type="number" inputmode="decimal" id="f-r" min="0" step="0.01" required value="${e?rateAt(e,'9999'):''}"></label>${e?`<label id="f-fl">Kadar baru bermula<input type="date" id="f-f" required value="${today()}"></label><label>Status<select id="f-act"><option value="1">Masih kerja</option><option value="0"${e.active===false?' selected':''}>Sudah berhenti</option></select></label>`:''}<label class="cam">Gambar muka<span id="camt">Buka kamera</span><input type="file" id="f-ph" accept="image/*" capture="environment"></label><img id="shot" alt="Gambar yang baru diambil" hidden><label id="f-okl" class="all tick" hidden><input type="checkbox" id="f-ok"> Pekerja setuju gambarnya diambil dan disimpan untuk semakan kehadiran</label><label>&nbsp;<button class="go">${e?'Simpan':'Tambah pekerja'}</button></label>${e?'<label>&nbsp;<button type="button" data-a="form" data-v="">Batal</button></label><p class="mut all">Kadar baru dikira dari tarikh bermula. Gaji sebelum tarikh itu tidak berubah.</p>':'<label>&nbsp;<button type="button" data-a="form" data-v="bulk">Tampal senarai</button></label>'}</form>`;
+  h+=`${own?'':'<p class="mut">Pekerja baru perlu gambar muka. Pekerja baru dan semua perubahan perlu diluluskan jurutera dahulu.</p>'}<div class="list">${ws.sort((a,b)=>waiting(b)-waiting(a)).map(w=>`<div class="row">${pic(w)}<span class="grow"><b>${esc(w.name)}</b>${w.active===false?' <span class="red">berhenti</span>':''}<br><span class="mut">${esc([subOf(w),w.trade,w.card&&'Kad '+w.card].filter(Boolean).join(' · '))}${payOf(w)?` · ${rm(rateAt(w,today()))} sehari`:''}</span>${w.pending?`<br><span class="red">Mohon ubah kepada: ${esc(tr(nd(w.ptxt),'pekerja'))}</span>`:!w.ok&&w.active!==false?'<br><span class="red">Pekerja baru, belum diluluskan</span>':''}${w.ppv?'<br><span class="red">Mohon tukar gambar</span>':''}${!w.ok&&w.active!==false&&!w.pv?'<br><span class="red">Tiada gambar muka. Tekan Ubah untuk ambil gambar.</span>':''}</span>${w.ppv?pic(w,true):''}${own&&waiting(w)?`<button class="go" data-a="appr" data-v="${w.id}" data-y="1"${!w.ok&&!w.pv?' disabled':''}>Luluskan</button><button data-a="appr" data-v="${w.id}">Tolak</button>`:''}<button data-a="form" data-v="${w.id}">Ubah</button></div>`).join('')||'<p class="mut">Belum ada pekerja.</p>'}</div>`;
   return h}
 function vKadar(){const f=(k,l,t='number')=>`<label>${l}<input type="${t}" id="c-${k}" ${t==='number'?'min="0" step="0.1" inputmode="decimal"':''} required value="${esc(cfg[k])}"${own?'':' disabled'}></label>`;
   return`<h2>Waktu kerja dan kadar gandaan</h2><form class="form" id="fc">${f('start','Mula kerja','time')}${f('end','Tamat kerja','time')}${f('hours','Jam kerja biasa sehari')}${f('ot','OT hari biasa (x)')}${f('r','Kerja hari rehat (x)')}${f('rOt','OT hari rehat (x)')}${f('p','Kerja cuti umum (x)')}${f('pOt','OT cuti umum (x)')}${own?'<label>&nbsp;<button class="go">Simpan kadar</button></label>':'<p class="mut all">Hanya jurutera boleh ubah kadar ini.</p>'}</form>
@@ -195,25 +211,46 @@ async function tukarPin(f){const b=f.querySelector('.go'),o=$('p-o').value,n=$('
 const linkOf=x=>location.origin+location.pathname.replace(/(index|en)\.html$/,'')+'#k-'+x.code;
 const rpin=()=>String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0');
 function vSubcon(){const e=subs.find(x=>x.id===S.form);
-  return`<h2>${e?'PIN baharu untuk '+esc(e.name):'Subcon'}</h2><form class="form" id="fsub">${e?'':'<label>Nama subcon<input id="f-sn" required maxlength="60"></label>'}<label>PIN (6 angka)<input id="f-sp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" value="${rpin()}"></label><label>&nbsp;<button class="go">${e?'Tukar PIN':'Tambah subcon'}</button></label>${e?'<label>&nbsp;<button type="button" data-a="form" data-v="">Batal</button></label>':''}<p class="mut all">Catat PIN sebelum tekan butang. PIN tidak boleh dilihat semula, hanya boleh ditukar.</p></form>
-  <div class="list">${subs.map(x=>`<div><b>${esc(x.name)}</b>${x.active?'':' <span class="red">akses ditutup</span>'}<p class="link mut">${esc(linkOf(x))}</p><div class="row" style="margin-top:8px"><button data-a="cplink" data-v="${x.id}">Salin pautan</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent('Kehadiran pekerja '+x.name+'\n'+linkOf(x)+'\nPIN akan dihantar berasingan.')}">Hantar di WhatsApp</a><button data-a="form" data-v="${x.id}">Tukar PIN</button><button data-a="subact" data-v="${x.id}">${x.active?'Tutup akses':'Buka semula akses'}</button></div></div>`).join('')||'<p class="mut">Belum ada subcon.</p>'}</div>`}
+  return`<h2>${e?'PIN baharu untuk '+esc(e.name):'Subcon'}</h2><form class="form" id="fsub">${e?'':'<label>Nama subcon<input id="f-sn" required maxlength="60"></label><label>Mod<select id="f-sm"><option value="1">Kira gaji</option><option value="0">Kehadiran sahaja</option></select></label>'}<label>PIN (6 angka)<input id="f-sp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" value="${rpin()}"></label><label>&nbsp;<button class="go">${e?'Tukar PIN':'Tambah subcon'}</button></label>${e?'<label>&nbsp;<button type="button" data-a="form" data-v="">Batal</button></label>':''}<p class="mut all">Catat PIN sebelum tekan butang. PIN tidak boleh dilihat semula, hanya boleh ditukar.</p></form>
+  <div class="list">${subs.map(x=>`<div><b>${esc(x.name)}</b>${x.active?'':' <span class="red">akses ditutup</span>'} <span class="mut">${x.pay===false?'Kehadiran sahaja':'Kira gaji'}</span><p class="link mut">${esc(linkOf(x))}</p><div class="row" style="margin-top:8px"><button data-a="cplink" data-v="${x.id}">Salin pautan</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent('Kehadiran pekerja '+x.name+'\n'+linkOf(x)+'\nPIN akan dihantar berasingan.')}">Hantar di WhatsApp</a><button data-a="form" data-v="${x.id}">Tukar PIN</button><button data-a="subact" data-v="${x.id}">${x.active?'Tutup akses':'Buka semula akses'}</button><button data-a="mode" data-v="${x.id}">${x.pay===false?'Tukar ke kira gaji':'Tukar ke kehadiran sahaja'}</button><button data-a="delph" data-v="${x.id}">Padam gambar pekerja</button></div></div>`).join('')||'<p class="mut">Belum ada subcon.</p>'}</div>`}
 const tm=t=>{const d=new Date(t);return d.getDate()+' '+BLN[d.getMonth()].slice(0,3)+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
 async function pullLog(more){const t=token;try{const j=await rpc('kp_log',{p_token:t,p_before:more?logs.at(-1).id:null});if(t!==token)return;logs=more?logs.concat(j):j;logs.end=j.length<200;if(tab()==='sejarah')paint()}catch(e){if(e.msg==='auth')return out();toast('Sejarah tidak dapat dimuatkan.')}}
 const KN={start:'Mula',end:'Tamat',hours:'Jam sehari',ot:'OT biasa',r:'Kerja rehat',rOt:'OT rehat',p:'Kerja cuti umum',pOt:'OT cuti umum'};
 const beza=x=>{if(x.what!=='Kadar gandaan')return x;try{const a=JSON.parse(x.old),b=JSON.parse(x.new),k=Object.keys(KN).filter(k=>a[k]!==b[k]),f=o=>k.map(q=>KN[q]+' '+o[q]).join(', ');return{...x,old:f(a),new:f(b)||'Tiada perubahan nilai'}}catch{return x}};
 function vSejarah(){if(!logs){pullLog();return'<p class="mut">Memuatkan sejarah…</p>'}
   const nm=Object.fromEntries(subs.map(x=>[x.id,x.name])),L=logs.filter(x=>!S.sub||nm[x.sid]===S.sub).map(beza);
-  return`<h2>Sejarah perubahan</h2><p class="mut" style="margin-block:6px 14px">Rekod ini tidak boleh dipadam dalam app.</p><div class="list">${L.map(x=>`<div><b>${esc(x.w||nm[x.sid]||'Semua')}</b> <span class="mut">${esc(tr(x.what,'what'))}${x.date?' · '+long(x.date):''}</span><br>${x.old?`<span class="mut">${esc(tr(nd(x.old),x.what))}</span> → `:''}${esc(tr(nd(x.new),x.what)||'kosong')}<br><span class="mut">${tm(x.t)}, oleh <span class="${x.role==='sub'?'red':''}">${esc(tr(x.by))}</span></span></div>`).join('')||'<p class="mut">Tiada perubahan.</p>'}</div>${logs.end?'':'<button data-a="morelog">Papar lagi</button>'}`}
+  return bkBox()+`<h2>Sejarah perubahan</h2><p class="mut" style="margin-block:6px 14px">Rekod ini tidak boleh dipadam dalam app.</p><div class="list">${L.map(x=>`<div><b>${esc(x.w||nm[x.sid]||'Semua')}</b> <span class="mut">${esc(tr(x.what,'what'))}${x.date?' · '+long(x.date):''}</span><br>${x.old?`<span class="mut">${esc(tr(nd(x.old),x.what))}</span> → `:''}${esc(tr(nd(x.new),x.what)||'kosong')}<br><span class="mut">${tm(x.t)}, oleh <span class="${x.role==='sub'?'red':''}">${esc(tr(x.by))}</span></span></div>`).join('')||'<p class="mut">Tiada perubahan.</p>'}</div>${logs.end?'':'<button data-a="morelog">Papar lagi</button>'}`}
+const idb=(mode,fn)=>new Promise((r,j)=>{const o=indexedDB.open('kp',1);o.onupgradeneeded=()=>o.result.createObjectStore('h');o.onerror=()=>j(o.error);o.onsuccess=()=>{const t=o.result.transaction('h',mode),q=fn(t.objectStore('h'));t.oncomplete=()=>{o.result.close();r(q.result)};t.onerror=()=>j(t.error)}});
+let bkDir,bkState='none',bkBusy=false;const canDir=!!window.showDirectoryPicker;
+const bkAge=()=>bk?Math.floor((Date.now()-bk)/864e5):null;
+const bkText=()=>bk?(bkAge()?`Backup terakhir ${bkAge()} hari lalu.`:'Backup terakhir hari ini.'):'Belum pernah backup.';
+const bkBtn=()=>canDir?(bkState==='none'?'<button class="go" data-a="bkpick">Pilih folder backup</button>':'<button class="go" data-a="bknow">Backup sekarang</button><button data-a="bkpick">Tukar folder</button>'):'<button class="go" data-a="bknow">Muat turun backup</button>';
+const bkBar=()=>own&&Object.keys(workers).length&&(!bk||bkAge()>=3)?`<div class="bk"><p class="red">${bkText()}</p><div class="row" style="margin-top:8px">${bkBtn()}</div></div>`:'';
+const bkBox=()=>`<div class="bk"><b>Backup</b><p class="mut">${bkText()} ${canDir?'Pilih folder sekali di laptop. Selepas itu backup dibuat sendiri sekali sehari bila app dibuka di laptop itu.':'Backup automatik ke folder perlu Chrome atau Edge di laptop. Di sini, backup dimuat turun sebagai fail.'} Gambar dan PIN tidak termasuk.</p><div class="row" style="margin-top:8px">${bkBtn()}</div></div>`;
+function bkFiles(j){const W=Object.fromEntries(j.worker.map(w=>[w.id,w])),N=Object.fromEntries(j.subcon.map(x=>[x.id,x.name])),V=new Set(j.ver.map(v=>v.sub_id+v.date)),q=x=>{x=String(x??'');if(/^[=+@\t]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'},M={};
+  for(const a of j.att){if(!a.s)continue;const w=W[a.worker_id];(M[a.date.slice(0,7)]??=[]).push([a.date,N[w.sub_id],w.name,w.trade,ST[a.s],a.tin,a.tout,a.ot,a.note,V.has(w.sub_id+a.date)?'Ya':'Tidak'])}
+  const out=[[`Backup ${today()}.json`,JSON.stringify(j)]];for(const m in M)out.push([`Kehadiran ${m}.csv`,'\ufeff'+[['Tarikh','Subcon','Pekerja','Jawatan','Status','Masuk','Keluar','OT (jam)','Catatan','Disahkan'],...M[m]].map(r=>r.map(q).join(',')).join('\r\n')]);return out}
+async function bkWrite(files){const d=await bkDir.getDirectoryHandle('Kehadiran Pekerja',{create:true});for(const[n,t]of files){const f=await(await d.getFileHandle(n,{create:true})).createWritable();await f.write(t);await f.close()}}
+async function runBk(click){if(bkBusy||!own)return;bkBusy=true;const t=token;try{
+    if(canDir&&bkDir&&click&&await bkDir.requestPermission({mode:'readwrite'})!=='granted'){toast('Kebenaran folder diperlukan untuk backup.');return}
+    const j=await rpc('kp_backup',{p_token:t}),F=bkFiles(j);if(t!==token)return;
+    if(canDir&&bkDir){await bkWrite(F);bkState='granted'}else if(click)dl.save({filename:'Kehadiran '+F[0][0],data:new Blob([F[0][1]],{type:'application/json'})});else return;
+    ls.set('kp-bk',today());await save1('backed',{});if(click)toast(bkDir&&canDir?'Backup disimpan dalam folder.':'Backup dimuat turun.')}
+  catch(e){console.error(e);if(e.msg==='auth')return out();if(click)toast('Backup gagal. Semak folder dan talian internet.')}finally{bkBusy=false}}
+async function pickBk(){try{bkDir=await window.showDirectoryPicker({id:'kehadiran',mode:'readwrite'})}catch(e){return}try{await idb('readwrite',o=>o.put(bkDir,'dir'))}catch(e){console.error(e)}bkState='granted';await runBk(true);paint(true)}
+let bkInit;async function autoBk(){if(!own||!canDir)return;
+  if(!bkInit)bkInit=idb('readonly',o=>o.get('dir')).then(d=>{if(d&&!bkDir)bkDir=d}).catch(()=>{});await bkInit;if(!bkDir)return;
+  const o=bkState;bkState=await bkDir.queryPermission({mode:'readwrite'}).catch(()=>'prompt');if(o!==bkState)paint();if(bkState==='granted'&&ls.get('kp-bk')!==today())runBk(false)}
 const V={sejarah:vSejarah,subcon:vSubcon,hari:vHari,kad:vKad,gaji:vGaji,pekerja:vPekerja,kadar:vKadar};
 let dirty=false,shown='';
-const busy=()=>{const a=document.activeElement;if(a&&main.contains(a)&&a.matches('input,select,textarea'))return true;return tab()===shown&&[...main.querySelectorAll('.form input,.form textarea')].some(e=>e.value!==e.defaultValue)};
+const busy=()=>{const a=document.activeElement;if(a&&main.contains(a)&&a.matches('input,select,textarea'))return true;return tab()===shown&&[...main.querySelectorAll('.form input,.form textarea')].some(e=>e.type==='checkbox'?e.checked:e.value!==e.defaultValue)};
 function paint(force){
   for(const a of document.querySelectorAll('nav a'))a.hash==='#'+tab()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  $('nav').hidden=!token;$('subw').hidden=!own;$('tsub').hidden=$('tlog').hidden=!own;$('out').hidden=!token;if(!token)return;const names=subs.map(x=>x.name);if(ready&&S.sub&&!names.includes(S.sub))S.sub='';
+  $('nav').hidden=!token;$('subw').hidden=!own;$('tsub').hidden=$('tlog').hidden=!own;$('out').hidden=!token;if(!token)return;$('tgaji').textContent=anyPay()?'Gaji':'Laporan';const names=subs.map(x=>x.name);if(ready&&S.sub&&!names.includes(S.sub))S.sub='';
   const so='<option value="">Semua subcon</option>'+names.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');if($('sub')._h!==so){$('sub').innerHTML=so;$('sub')._h=so}$('sub').value=S.sub;
   if(!ready)return;const mo=tab()==='hari'?S.date.slice(0,7):['kad','gaji'].includes(tab())?S.month:null;if(mo&&!got[mo]){main.innerHTML='<p class="mut">Memuatkan rekod…</p>';shown='';return}if(!force&&busy()){dirty=true;return}dirty=false;
   const id=document.activeElement?.id,sx=main.querySelector('.scroll')?.scrollLeft,same=shown===tab();
-  main.innerHTML=V[tab()]();shown=tab();if($('i-half'))$('i-half').value=S.half;
+  main.innerHTML=V[tab()]();shown=tab();if(shown==='pekerja'){shot=null;rateVis()}pics();if($('i-half'))$('i-half').value=S.half;
   if(same&&sx)main.querySelector('.scroll')&&(main.querySelector('.scroll').scrollLeft=sx);
   if(id&&!document.activeElement?.id)$(id)?.focus({preventScroll:true})}
 main.addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!busy())paint()},0));
@@ -233,32 +270,40 @@ main.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');i
   if(a==='st'){const o=rec(S.date,w);setRec(S.date,w,o?.s===v?null:{...blank(v),n:o?.n||'',...(o&&o.s===v?o:{})});paint(true)}
   if(a==='all'){const d=S.date,ids=sorted().filter(x=>x.active!==false&&!rec(d,x.id)?.s).map(x=>x.id);const r={};for(const i of ids)r[i]={...blank('P'),t:Date.now()};patchDay(d,{r},true);paint(true);toast(ids.length+' pekerja ditanda hadir',()=>{patchDay(d,{r:Object.fromEntries(ids.map(i=>[i,null]))});paint(true)})}
   if(a==='morelog'){b.disabled=true;pullLog(true)}
-  if(a==='appr'){b.disabled=true;await save1('approve',{id:v,yes:!!b.dataset.y,seen:workers[v].pending||null})}
+  if(a==='appr'){b.disabled=true;await save1('approve',{id:v,yes:!!b.dataset.y,seen:workers[v].pending||null,seenp:workers[v].ppv||null})}
   if(a==='unver'){b.disabled=true;await save1('unver',{sid:subs.find(x=>x.name===v).id,date:S.date})}
-  if(a==='ver'){b.disabled=true;await save1('ver',{sid:subs.find(x=>x.name===v).id,date:S.date})}
+  if(a==='ver'){const x=subs.find(x=>x.name===v),k=S.date+x.id,hd=heads[S.date]?.[x.id],r=(why[k]||'').trim();if(hd!==here(S.date,v)&&r.length<3){toast('Kiraan tidak sama. Betulkan rekod atau tulis sebab.');$('w-'+x.id)?.focus();return}b.disabled=true;if(await save1('ver',{sid:x.id,date:S.date,reason:r}))delete why[k]}
+  if(a==='pic'){const w=workers[v],u=b.dataset.pend?imgs[v]?.pimg:imgs[v]?.img;if(u){$('big').innerHTML=`<img alt="" src="${esc(u)}"><b>${esc(w.name)}</b><br><span class="mut">${esc([subOf(w),w.trade].filter(Boolean).join(' · '))}</span><br><button data-close style="margin-top:12px">Tutup</button>`;$('big').showModal()}}
+  if(a==='mode'){const x=subs.find(x=>x.id===v);b.disabled=true;await save1('sub',{id:v,pay:x.pay===false})}
+  if(a==='delph'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tekan sekali lagi untuk padam semua gambar';return}b.disabled=true;if(await save1('delphotos',{sid:v})){imgs={};toast('Gambar dipadam')}}
+  if(a==='bkpick')pickBk();if(a==='bknow')runBk(true);
   if(a==='deladj'){const o={...adjs[v]};b.disabled=true;if(await save1('deladj',{id:v}))toast('Dipadam',()=>save1('adj',o))}
-  if(a==='wa'){const P=payroll();const t=`*Gaji ${S.sub||'semua subcon'}*\n${perText(P.R)}\n\n`+P.rows.map((o,i)=>`${i+1}. ${o.w.name}: ${o.day} hari, OT ${o.ot} jam = ${rm(o.net)}`).join('\n')+`\n\n*Jumlah: ${rm(P.rows.reduce((a,o)=>a+o.net,0))}*`;navigator.clipboard.writeText(t).then(()=>toast('Disalin. Tampal dalam WhatsApp.'),()=>toast('Tidak dapat disalin pada peranti ini.'))}
-  if(a==='csv'){const P=payroll(),q=x=>{x=String(x);if(typeof x==='string'&&/^[=+@\t]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};const L=[['Subcon','Pekerja','Jawatan','No. kad','Kadar sehari','Hari kerja','Cuti bergaji','OT jam','Gaji hari','Gaji OT','Elaun/tolakan','Gaji bersih'],...P.rows.map(o=>[subOf(o.w),o.w.name,o.w.trade||'',o.w.card||'',rateAt(o.w,P.R.at(-1)),o.day,o.leave,o.ot,o.base.toFixed(2),o.otPay.toFixed(2),o.adj.toFixed(2),o.net.toFixed(2)])];save(fname('csv'),new Blob(['\ufeff'+L.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}))}
+  if(a==='wa'){const P=payroll();const t=`*${anyPay()?'Gaji':'Kehadiran'} ${S.sub||'semua subcon'}*\n${perText(P.R)}\n\n`+P.rows.map((o,i)=>`${i+1}. ${o.w.name}: ${o.day} hari, OT ${o.ot} jam${o.pay?' = '+rm(o.net):''}`).join('\n')+(anyPay()?`\n\n*Jumlah: ${rm(P.rows.reduce((a,o)=>a+o.net,0))}*`:'');navigator.clipboard.writeText(t).then(()=>toast('Disalin. Tampal dalam WhatsApp.'),()=>toast('Tidak dapat disalin pada peranti ini.'))}
+  if(a==='csv'){const P=payroll(),q=x=>{x=String(x);if(typeof x==='string'&&/^[=+@\t]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};const L=[['Subcon','Pekerja','Jawatan','No. kad','Kadar sehari','Hari kerja','Cuti bergaji','OT jam','Gaji hari','Gaji OT','Elaun/tolakan','Gaji bersih'],...P.rows.map(o=>[subOf(o.w),o.w.name,o.w.trade||'',o.w.card||'',o.pay?rateAt(o.w,P.R.at(-1)):'',o.day,o.leave,o.ot,...[o.base,o.otPay,o.adj,o.net].map(n=>o.pay?n.toFixed(2):'')])];save(fname('csv'),new Blob(['\ufeff'+L.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}))}
   if(a==='pdf'){b.disabled=true;b.textContent='Menyediakan PDF…';try{await pdf()}catch(e){console.error(e);toast('PDF tidak dapat dibuat. Cuba lagi.')}if($('b-pdf')){$('b-pdf').disabled=false;$('b-pdf').textContent='Muat turun PDF'}}
 });
-const fname=x=>`Gaji ${(S.sub||'semua subcon').replace(/[^\p{L}\d ._-]/gu,'')} ${S.month}${{a:'',b:' 01-15',c:' 16-akhir'}[S.half]}.${x}`;
+const fname=x=>`${anyPay()?'Gaji':'Kehadiran'} ${(S.sub||'semua subcon').replace(/[^\p{L}\d ._-]/gu,'')} ${S.month}${{a:'',b:' 01-15',c:' 16-akhir'}[S.half]}.${x}`;
 const save=(filename,data)=>dl.save({filename,data}).catch(e=>{console.error(e);toast('Muat turun tidak dibuat.')});
 const load=(u,h)=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.integrity=h;s.crossOrigin='anonymous';s.onload=r;s.onerror=j;document.head.append(s)});
 async function pdf(){
   if(!window.jspdf)await load('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk');
   if(!window.jspdf.jsPDF.API.autoTable)await load('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js','sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3');
-  const P=payroll(),d=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),T=k=>P.rows.reduce((a,o)=>a+o[k],0),m=n=>rm(n).replace("RM\u00a0","");
-  d.setFont('helvetica','bold').setFontSize(15).text('RINGKASAN KEHADIRAN DAN GAJI PEKERJA',14,16);
+  const P=payroll(),d=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),T=k=>P.rows.reduce((a,o)=>a+o[k],0),m=n=>rm(n).replace("RM\u00a0",""),py=anyPay(),cut=r=>py?r:r.filter((_,i)=>![3,7,8,9,10].includes(i));
+  d.setFont('helvetica','bold').setFontSize(15).text(py?'RINGKASAN KEHADIRAN DAN GAJI PEKERJA':'LAPORAN KEHADIRAN PEKERJA',14,16);
   d.setFont('helvetica','normal').setFontSize(10).text(['Projek JPS Bukit Kemuning Batu 7 & 8','Subcon: '+(S.sub||'Semua'),'Tempoh: '+perText(P.R)+(P.unv||P.gaps||P.miss||P.wait?'     DRAF: ada rekod yang perlu disemak':'')],14,23);
   d.autoTable({startY:40,theme:'grid',styles:{fontSize:9,cellPadding:2,textColor:20,lineColor:150},headStyles:{fillColor:[255,210,63],textColor:20},footStyles:{fillColor:240,textColor:20},showFoot:'lastPage',
-    head:[['Bil','Pekerja','No. kad','Kadar (RM)','Hari','Cuti','OT (jam)','Gaji hari (RM)','Gaji OT (RM)','Elaun/ tolakan (RM)','Bersih (RM)','Tandatangan']],
-    body:P.rows.map((o,i)=>[i+1,o.w.name+(S.sub?'':'\n'+subOf(o.w)),o.w.card||'',m(rateAt(o.w,P.R.at(-1))),o.day,o.leave,o.ot,m(o.base),m(o.otPay),m(o.adj),m(o.net),'']),
-    foot:[['','Jumlah','','',T('day'),T('leave'),T('ot'),m(T('base')),m(T('otPay')),m(T('adj')),m(T('net')),'']],
-    columnStyles:{0:{cellWidth:10},1:{cellWidth:50},11:{cellWidth:36},...Object.fromEntries([3,4,5,6,7,8,9,10].map(i=>[i,{halign:'right'}]))},bodyStyles:{minCellHeight:10}});
+    head:[cut(['Bil','Pekerja','No. kad','Kadar (RM)','Hari','Cuti','OT (jam)','Gaji hari (RM)','Gaji OT (RM)','Elaun/ tolakan (RM)','Bersih (RM)','Tandatangan'])],
+    body:P.rows.map((o,i)=>cut([i+1,o.w.name+(S.sub?'':'\n'+subOf(o.w)),o.w.card||'',o.pay?m(rateAt(o.w,P.R.at(-1))):'-',o.day,o.leave,o.ot,...[o.base,o.otPay,o.adj,o.net].map(n=>o.pay?m(n):'-'),''])),
+    foot:[cut(['','Jumlah','','',T('day'),T('leave'),T('ot'),m(T('base')),m(T('otPay')),m(T('adj')),m(T('net')),''])],
+    columnStyles:{0:{cellWidth:10},1:{cellWidth:50},[py?11:6]:{cellWidth:py?36:60},...Object.fromEntries((py?[3,4,5,6,7,8,9,10]:[3,4,5]).map(i=>[i,{halign:'right'}]))},bodyStyles:{minCellHeight:10}});
   let y=d.lastAutoTable.finalY+14;if(y>175){d.addPage();y=25}
   ['Disediakan oleh (Subcon)','Disemak oleh (Site Engineer)','Diluluskan oleh'].forEach((t,i)=>{const x=14+i*92;d.text(t,x,y);d.line(x,y+16,x+70,y+16);d.text(['Nama:','Tarikh:'],x,y+21)});
   await save(fname('pdf'),d.output('blob'))}
-main.addEventListener('change',e=>{const t=e.target;
+$('big').addEventListener('click',e=>{if(e.target===$('big')||e.target.closest('[data-close]'))$('big').close()});
+main.addEventListener('input',e=>{const k=e.target.dataset.why;if(k)why[k]=e.target.value});
+main.addEventListener('change',async e=>{const t=e.target;
+  if(t.id==='f-s'||t.id==='f-bs')rateVis();
+  if(t.id==='f-ph'){shot=null;const x=t.files[0];if(!x)return;try{shot=await shrink(x);const m=$('shot');if(m){m.src=shot;m.hidden=false;$('f-okl').hidden=false;$('camt').textContent='Ambil semula'}}catch(e){console.error(e);t.value='';toast('Gambar tidak dapat dibaca. Cuba ambil semula.')}return}
   if(t.id==='i-date'&&t.value){S.date=t.value;need();paint(true)}
   if(t.id==='i-type'){patchDay(S.date,{type:t.value,tt:Date.now()});paint(true)}
   if(t.id==='i-month'&&t.value){S.month=t.value;need();paint(true)}
@@ -267,12 +312,12 @@ main.addEventListener('change',e=>{const t=e.target;
   const f=t.dataset.f;if(f){const o={...rec(S.date,t.dataset.w)};if(!o.s)return;o[f]=f==='ot'?Math.min(16,num(t.value)):t.value;if(f==='in'||f==='out'){o.ot=o.s==='H'?0:autoOt(o.in,o.out);const x=$('ot-'+t.dataset.w);if(x)x.value=o.ot}setRec(S.date,t.dataset.w,o);dirty=true}});
 const nid=()=>crypto.randomUUID();
 main.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(f.id==='flog')return login(f);if(f.id==='fpin')return tukarPin(f);const g=i=>$(i).value.trim(),btn=f.querySelector('.go');if(btn.disabled)return;btn.disabled=true;let ok=false,msg='Disimpan';
-  if(f.id==='fw'){const o=S.form&&workers[S.form],id=o?.id||nid(),v=num(g('f-r'));let rates=[...(o?.rates||[])];if(!o)rates=[{from:'2000-01-01',v}];else if(v!==rateAt(o,'9999')){const from=g('f-f');rates=rates.filter(r=>r.from!==from);rates.push({from,v})}
-    const sid=own?g('f-s'):me,x={id,sid,name:g('f-n'),trade:g('f-t'),card:g('f-c'),rates,active:o?$('f-act').value==='1':true};ok=!!await save1('worker',{items:[x]});if(!own)msg='Dihantar untuk kelulusan jurutera';const nm=subs.find(q=>q.id===sid)?.name;if(ok&&S.sub&&S.sub!==nm)S.sub=nm}
-  if(f.id==='fbulk'){const sid=own?g('f-bs'):me,L=g('f-b').split('\n').map(l=>l.split(/[,\t;]/).map(s=>s.trim())).filter(l=>l[0]);const bad=L.filter(l=>!(parseFloat((l[2]||'').replace(/rm/i,''))>=0));
+  if(f.id==='fw'){const o=S.form&&workers[S.form],id=o?.id||nid(),v=$('f-rl').hidden?(o?rateAt(o,'9999'):0):num(g('f-r')),pg=shot;if(pg&&!$('f-ok').checked){btn.disabled=false;return toast('Tandakan persetujuan pekerja dahulu.')}let rates=[...(o?.rates||[])];if(!o)rates=[{from:'2000-01-01',v}];else if(v!==rateAt(o,'9999')){const from=g('f-f');rates=rates.filter(r=>r.from!==from);rates.push({from,v})}
+    const sid=own?g('f-s'):me,x={id,sid,name:g('f-n'),trade:g('f-t'),card:g('f-c'),rates,active:o?$('f-act').value==='1':true};const same=o&&['name','trade','card'].every(k=>(o[k]||'')===x[k])&&o.sid===sid&&(o.active!==false)===x.active&&rates.length===(o.rates||[]).length&&v===rateAt(o,'9999');ok=same||!!await save1('worker',{items:[x]});if(ok&&pg){ok=!!await save1('photo',{id,img:pg});if(ok)shot=null;else{S.form=id;await refresh();paint(true);return toast('Maklumat disimpan, tetapi gambar gagal dihantar. Ambil gambar semula.')}}if(!own)msg='Dihantar untuk kelulusan jurutera';const nm=subs.find(q=>q.id===sid)?.name;if(ok&&S.sub&&S.sub!==nm)S.sub=nm}
+  if(f.id==='fbulk'){const sid=own?g('f-bs'):me,L=g('f-b').split('\n').map(l=>l.split(/[,\t;]/).map(s=>s.trim())).filter(l=>l[0]);const np=subs.find(x=>x.id===sid)?.pay===false,bad=np?[]:L.filter(l=>!(parseFloat((l[2]||'').replace(/rm/i,''))>=0));
     if(bad.length){btn.disabled=false;return toast('Tiada kadar sehari untuk: '+bad.slice(0,3).map(l=>l[0]).join(', '))}
-    const items=L.map(l=>({id:nid(),sid,name:l[0].slice(0,80),trade:(l[1]||'').slice(0,60),card:'',rates:[{from:'2000-01-01',v:num(l[2].replace(/rm/i,''))}],active:true}));ok=!!await save1('worker',{items});msg=items.length+' pekerja ditambah'}
-  if(f.id==='fsub'){const id=S.form||null;ok=!!await save1('sub',id?{id,pin:g('f-sp')}:{name:g('f-sn'),pin:g('f-sp')});msg=id?'PIN ditukar':'Subcon ditambah. Hantar pautan dan PIN kepada dia.'}
+    const items=L.map(l=>({id:nid(),sid,name:l[0].slice(0,80),trade:(l[1]||'').slice(0,60),card:'',rates:[{from:'2000-01-01',v:np?0:num(l[2].replace(/rm/i,''))}],active:true}));ok=!!await save1('worker',{items});msg=items.length+' pekerja ditambah'}
+  if(f.id==='fsub'){const id=S.form||null;ok=!!await save1('sub',id?{id,pin:g('f-sp')}:{name:g('f-sn'),pin:g('f-sp'),pay:$('f-sm').value==='1'});msg=id?'PIN ditukar':'Subcon ditambah. Hantar pautan dan PIN kepada dia.'}
   if(f.id==='fadj'){ok=!!await save1('adj',{id:nid(),wid:g('f-aw'),kind:g('f-ak'),date:g('f-ad'),amt:num(g('f-aa')),note:g('f-an')})}
   if(f.id==='fc'){const x={};for(const k in DEF)x[k]=typeof DEF[k]==='number'?num(g('c-'+k),DEF[k]):g('c-'+k);if(!x.hours)x.hours=8;ok=!!await save1('cfg',x)}
   btn.disabled=false;if(ok){await refresh();S.form=null;document.activeElement?.blur?.();paint(true);toast(msg)}});
@@ -281,20 +326,20 @@ main.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(
 const note=t=>{$('note').innerHTML=t?`<div class="w">${esc(t)}</div>`:''};
 function apply(m,j){own=j.role==='admin';subs=j.subs;me=own?'':subs[0]?.id;cfg={...DEF,...j.cfg};const nm=Object.fromEntries(subs.map(x=>[x.id,x.name]));
   workers=Object.fromEntries(j.workers.map(w=>[w.id,{...w,sub:nm[w.sid]}]));
-  srv=j.today;for(const o of[days,vers,heads])for(const d in o)if(d.startsWith(m))delete o[d];for(const k in adjs)if(adjs[k].date.startsWith(m))delete adjs[k];
+  srv=j.today;if(own)bk=j.bk;for(const o of[days,vers,heads,claims])for(const d in o)if(d.startsWith(m))delete o[d];for(const k in adjs)if(adjs[k].date.startsWith(m))delete adjs[k];
   for(const x of j.days)days[x.date]={type:x.type,tt:x.tt,r:{}};
   for(const x of j.att){days[x.date]??={r:{}};days[x.date].r[x.w]=x}
-  for(const x of j.ver){vers[x.date]??={subs:{}};vers[x.date].subs[nm[x.sid]]=x.t}
-  for(const x of j.head)(heads[x.date]??={})[x.sid]=x.n;for(const x of j.adj)adjs[x.id]=x;got[m]=1;ready=true;$('who').textContent=own?'':j.name}
+  for(const x of j.ver){vers[x.date]??={subs:{}};vers[x.date].subs[nm[x.sid]]=x.t;(vers[x.date].why??={})[nm[x.sid]]=x.reason||''}
+  for(const x of j.claim)(claims[x.date]??={})[x.sid]=x.n;for(const x of j.head)(heads[x.date]??={})[x.sid]=x.n;for(const x of j.adj)adjs[x.id]=x;got[m]=1;ready=true;$('who').textContent=own?'':j.name}
 async function pull(m){if(!token)return;const q=seq,t=token;
-  try{const j=await rpc('kp_load',{p_token:t,p_month:m});if(t!==token)return;if(N||q!==seq){if(!N)return pull(m);return}last[m]=structuredClone(j);apply(m,j);note('');paint()}
+  try{const j=await rpc('kp_load',{p_token:t,p_month:m});if(t!==token)return;if(N||q!==seq){if(!N)return pull(m);return}last[m]=structuredClone(j);apply(m,j);note('');paint();autoBk()}
   catch(e){if(t!==token)return;if(e.msg==='auth')return out();console.error(e);note('Rekod terkini belum dapat dicapai. Semak talian internet.')}}
 const months=()=>[...new Set([S.date.slice(0,7),S.month])];
 const refresh=()=>Promise.all(months().map(pull));
 function need(){for(const m of months())if(!got[m])pull(m)}
 setInterval(()=>{if(token&&!document.hidden&&!N)refresh()},30000);
 document.addEventListener('visibilitychange',()=>{if(token&&!document.hidden&&!N)refresh()});
-function wipe(){workers={};days={};vers={};adjs={};heads={};logs=null;subs=[];ready=false;own=false;for(const k in got)delete got[k];for(const k in last)delete last[k];seq++;S.form=null;$('who').textContent=''}
+function wipe(){workers={};days={};vers={};adjs={};heads={};claims={};imgs={};why={};shot=null;bk=null;logs=null;subs=[];ready=false;own=false;for(const k in got)delete got[k];for(const k in last)delete last[k];seq++;S.form=null;$('who').textContent=''}
 function out(){token=null;if(code)ls.set('kp-t-'+code,null);wipe();paint();gate()}
 $('lang').onclick=e=>{e.preventDefault();ls.set('kp-lang',e.target.lang);location.href=e.target.getAttribute('href')+location.hash};
 $('out').onclick=()=>{const t=token;out();rpc('kp_save',{p_token:t,p_op:'logout',p:{}}).catch(()=>{})};
