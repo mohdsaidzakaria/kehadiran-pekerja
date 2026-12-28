@@ -161,6 +161,16 @@ Belum ada subcon.|No subcons yet.
 Sejarah tidak dapat dimuatkan.|History could not be loaded.
 {start:'Mula',end:'Tamat',hours:'Jam sehari',ot:'OT biasa',r:'Kerja rehat',rOt:'OT rehat',p:'Kerja cuti umum',pOt:'OT cuti umum'}|{start:'Start',end:'End',hours:'Hours per day',ot:'OT normal',r:'Rest day work',rOt:'Rest day OT',p:'Holiday work',pOt:'Holiday OT'}
 Tiada perubahan nilai|No values changed
+Tukar PIN jurutera|Change engineer PIN
+<label>PIN sekarang|<label>Current PIN
+<label>PIN baru|<label>New PIN
+<label>Ulang PIN baru|<label>Repeat new PIN
+>Tukar PIN aku<|>Change my PIN<
+Sekurang-kurangnya 6 aksara. Phone atau laptop lain yang sedang log masuk akan dikeluarkan.|At least 6 characters. Other phones or laptops that are logged in will be logged out.
+Dua PIN baru itu tidak sama.|The two new PINs do not match.
+PIN sekarang salah.|The current PIN is wrong.
+PIN jurutera sudah ditukar.|The engineer PIN has been changed.
+PIN mungkin belum ditukar. Semak talian internet dan cuba lagi.|The PIN may not have changed. Check your internet connection and try again.
 Sejarah perubahan|Change history
 Rekod ini tidak boleh dipadam dalam app.|These entries cannot be deleted in the app.
 ||'Semua')|||'All')
@@ -218,7 +228,7 @@ Pautan itu tidak lengkap. Salin semula seluruh pautan.|That link is incomplete. 
 Dua PIN itu tidak sama.|The two PINs do not match.
 Tiada sambungan. Cuba lagi.|No connection. Try again.
 '''
-TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access'};
+TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN'};
 const WORD={'Hari biasa':'Normal day','Hari rehat':'Rest day','Cuti umum':'Public holiday','asal':'default','Disahkan dan dikunci':'Verified and locked','Disahkan':'Verified','Dibuka semula':'Reopened','Dipadam':'Deleted','PIN ditukar':'PIN changed','Akses ditutup':'Access closed','Akses dibuka':'Access opened','Jurutera tapak':'Site engineer','kosong':'empty'};
 const tr=(t,k)=>{t=t||'';if(k==='what')return WHAT[t]||t;if(WORD[t])return WORD[t];
   if(k==='Kehadiran')return t.replace(/^(Hadir|½ hari|Cuti gaji|Tak hadir)/,m=>({Hadir:'Present','½ hari':'½ day','Cuti gaji':'Paid leave','Tak hadir':'Absent'})[m]).replace(/, OT ([\d.]+) jam/,', OT $1 hours');
