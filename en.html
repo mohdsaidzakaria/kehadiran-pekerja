@@ -3,7 +3,8 @@
 <title>Subcon worker attendance</title>
 <script>try{if(localStorage.getItem("kp-lang")==="en"&&!/en\.html$/.test(location.pathname))location.replace("en.html"+location.hash)}catch{}</script>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://kwdjvkhgcsqkoozjzdck.supabase.co; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://kwdjvkhgcsqkoozjzdck.supabase.co; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="ikon.svg"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd23f"><meta name="apple-mobile-web-app-title" content="Kehadiran">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16141d);--ink:light-dark(#1c1826,#f3f0fa);--mut:light-dark(#5f5a6b,#b0a9c0);--line:light-dark(#dcd8e4,#3a3546);--soft:light-dark(#f4f2f8,#211e2b);--pop:light-dark(#4a2bb0,#b9a4ff);--onpop:light-dark(#fff,#1a1230);--red:light-dark(#b3182d,#ff8d99);--card:#ffd23f}
@@ -25,7 +26,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:500}
 </style></head><body>
 <style>
 header{background:var(--card);color:#1c1826;padding-block:18px 0}
-#lang{display:inline-block;padding:8px 0;color:#1c1826;font-weight:600}header .row>.grow{flex:1 1 250px}header h1{font-size:clamp(32px,6vw,46px)}header p{font-size:15px}
+#logo{border-radius:14px;flex:none}header .row>.grow{flex:1 1 220px}#lang{display:inline-block;padding:8px 0;color:#1c1826;font-weight:600}header h1{font-size:clamp(32px,6vw,46px)}header p{font-size:15px}
 header select{background:#fff;color:#1c1826;border-color:#1c1826}
 nav{display:flex;gap:2px;margin-top:14px;overflow-x:auto}
 nav a{flex:1 0 auto;text-align:center;padding:12px 14px;color:#1c1826;text-decoration:none;font-weight:600;border-radius:10px 10px 0 0}
@@ -34,7 +35,7 @@ header :focus-visible{outline-color:#1c1826;outline-offset:-3px}
 main{padding-block:20px 90px}
 @media(max-width:560px){nav a{padding-inline:8px;font-size:15px}}
 </style>
-<header><div class="w"><div class="row"><div class="grow"><h1>Worker attendance</h1><p>JPS Project Bukit Kemuning Batu 7 &amp; 8 <b id="who"></b></p><a id="lang" href="index.html" lang="ms">Bahasa Malaysia</a></div>
+<header><div class="w"><div class="row"><img id="logo" src="ikon.svg" alt="" width="64" height="64"><div class="grow"><h1>Worker attendance</h1><p>JPS Project Bukit Kemuning Batu 7 &amp; 8 <b id="who"></b></p><a id="lang" href="index.html" lang="ms">Bahasa Malaysia</a></div>
 <label id="subw" hidden>Subcon<select id="sub"><option value="">All subcons</option></select></label><button id="out" hidden style="background:none;border-color:#1c1826;align-self:end">Log out</button></div>
 <nav id="nav" hidden aria-label="Sections"><a href="#hari">Daily</a><a href="#kad">Monthly</a><a href="#gaji" id="tgaji">Wages</a><a href="#pekerja">Workers</a><a href="#kadar">Rates</a><a href="#subcon" id="tsub">Subcon</a><a href="#sejarah" id="tlog">History</a></nav></div></header>
 <style>
