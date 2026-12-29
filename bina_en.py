@@ -144,7 +144,7 @@ Waktu kerja dan kadar gandaan|Working hours and pay multipliers
 >Simpan kadar<|>Save rates<
 Hanya jurutera boleh ubah kadar ini.|Only the engineer can change these rates.
 Gaji sejam = kadar sehari ÷ ${esc(cfg.hours)} jam. OT dikira automatik selepas ${esc(cfg.end)}, dibundarkan turun kepada setiap 30 minit, dan boleh diubah pada setiap rekod.|Hourly pay = daily rate ÷ ${esc(cfg.hours)} hours. OT is counted automatically after ${esc(cfg.end)}, rounded down to 30 minutes, and can be changed on each record.
-Ahad dikira hari rehat. Cuti umum perlu dipilih pada tarikh berkenaan di bahagian Harian. Lewat hanya ditanda, gaji tidak dipotong automatik. Subcon hanya boleh isi hari ini dan semalam, dan tidak boleh ubah hari yang sudah disahkan. Menukar gandaan di sini mengubah kiraan semua bulan, termasuk yang lepas.|Sunday counts as a rest day. Public holidays must be set on the date itself under Daily. Lateness is only flagged; pay is not cut automatically. Subcons can only fill in today and yesterday, and cannot change verified days. Changing a multiplier here changes the calculation for every month, including past ones.
+Ahad dikira hari rehat. Cuti umum ikut senarai cuti Selangor di bawah, dan boleh diubah untuk sesuatu hari di bahagian Harian. Pekerja yang tidak kerja pada cuti umum perlu ditanda Cuti gaji untuk dibayar. Lewat hanya ditanda, gaji tidak dipotong automatik. Subcon hanya boleh isi hari ini dan semalam, dan tidak boleh ubah hari yang sudah disahkan. Menukar gandaan di sini mengubah kiraan semua bulan, termasuk yang lepas.|Sunday counts as a rest day. Public holidays follow the Selangor list below, and a single day can be changed under Daily. Workers who do not work on a public holiday must be marked Paid leave to be paid. Lateness is only flagged; pay is not cut automatically. Subcons can only fill in today and yesterday, and cannot change verified days. Changing a multiplier here changes the calculation for every month, including past ones.
 'PIN baharu untuk '|'New PIN for '
 <label>Nama subcon|<label>Subcon name
 PIN (6 angka)|PIN (6 digits)
@@ -240,6 +240,29 @@ Tekan sekali lagi untuk padam'|Press again to delete'
 'Subcon dipadam'|'Subcon deleted'
 Nama tidak sama. Subcon tidak dipadam.|The name does not match. The subcon was not deleted.
 Pekerja ini sudah ada rekod. Tukar status kepada Sudah berhenti.|This worker already has records. Change the status to Left.
+const hn=h=>h.name;|const hn=h=>h.en\|\|h.name;
+?'Cuti umum':'Cuti diganti'|?'Public holiday':'Holiday moved to another day'
+Tanda ${left} sebagai cuti gaji|Mark ${left} as paid leave
+' pekerja ditanda cuti gaji'|' workers marked as paid leave'
+Cuti umum dalam tempoh ini|Public holidays in this period
+(jatuh hari Ahad, diganti hari lain)|(falls on Sunday, replaced by another day)
+Cuti umum Selangor|Selangor public holidays
+Cuti seterusnya: |Next holiday: 
+Tiada cuti akan datang dalam senarai. Tambah cuti tahun baru.|No upcoming holidays in the list. Add the holidays for the new year.
+Semua hari ini dikira cuti umum secara automatik dalam gaji. Cuti yang jatuh Ahad diganti hari lain. Yang bertanda "boleh berubah" bergantung pada pengumuman rasmi.|These days are counted as public holidays automatically in wages. Holidays that fall on Sunday are replaced by another day. Those marked "may change" depend on the official announcement.
+<label>Tarikh cuti<|<label>Holiday date<
+<label>Nama cuti<|<label>Holiday name<
+>Tambah cuti<|>Add holiday<
+>boleh berubah<|>may change<
+>diganti<|>replaced<
+aria-label="Tarikh baru"|aria-label="New date"
+>Simpan tarikh<|>Save date<
+textContent='Tekan sekali lagi'|textContent='Press again'
+'Cuti dipadam'|'Holiday deleted'
+'Cuti ditambah'|'Holiday added'
+Cuti jatuh Ahad. Tambah juga cuti gantinya.|This falls on a Sunday. Add its replacement holiday too.
+Tarikh cuti ditukar. Semak juga hari kedua atau cuti gantinya.|Holiday date changed. Check its second day or replacement too.
+Tarikh itu sudah ada cuti lain.|That date already has another holiday.
 Sejarah perubahan|Change history
 Siapa ubah, bila, dan apa yang berubah. Rekod ini tidak boleh dipadam dalam app.|Who changed what, and when. These entries cannot be deleted in the app.
 ?'kosong':'')|?'empty':'')
@@ -327,7 +350,7 @@ Pautan itu tidak lengkap. Salin semula seluruh pautan.|That link is incomplete. 
 Dua PIN itu tidak sama.|The two PINs do not match.
 Tiada sambungan. Cuba lagi.|No connection. Try again.
 '''
-TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Nama subcon':'Subcon name','Padam subcon':'Delete subcon','Padam pekerja':'Delete worker','Gambar pekerja':'Worker photo'};
+TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Cuti umum':'Public holiday','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Nama subcon':'Subcon name','Padam subcon':'Delete subcon','Padam pekerja':'Delete worker','Gambar pekerja':'Worker photo'};
 const WORD={'Hari biasa':'Normal day','Hari rehat':'Rest day','Cuti umum':'Public holiday','asal':'default','Disahkan dan dikunci':'Verified and locked','Disahkan':'Verified','Dibuka semula':'Reopened','Dipadam':'Deleted','PIN ditukar':'PIN changed','Akses ditutup':'Access closed','Akses dibuka':'Access opened','Gambar dimuat naik':'Photo added','Gambar baru menunggu kelulusan':'New photo awaiting approval','Semua gambar dipadam':'All photos deleted','Mod: kira gaji':'Mode: calculate wages','Mod: kehadiran sahaja':'Mode: attendance only','Jurutera tapak':'Site engineer','kosong':'empty'};
 const tr=(t,k)=>{t=t||'';if(k==='what')return WHAT[t]||t;if(WORD[t])return WORD[t];
   if(k==='Sahkan hari')return t.replace(/^kiraan (\d+), rekod (\d+)$/,'counted $1, record $2').replace(/^Disahkan dan dikunci: /,'Verified and locked: ');
