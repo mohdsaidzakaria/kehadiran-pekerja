@@ -58,7 +58,13 @@ th{font-size:14px;font-weight:600;color:var(--mut)}th:first-child,td:first-child
 .pay{background:var(--card);color:#1c1826;padding:18px;border-radius:12px;margin-block:16px}.pay .big{font-size:clamp(40px,9vw,64px)}
 .pay p{font-size:15px}
 @media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding-block:10px}.stack td{border:0;padding:3px 0;text-align:left}.stack td:first-child,.stack td:last-child{grid-column:1/-1}.stack td::before{content:attr(data-l);color:var(--mut);font-size:14px;margin-right:6px}.stack td:first-child::before{content:none}}
-[hidden]{display:none!important}.link{overflow-wrap:anywhere;font-size:14px}.chk{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px}.chk input{width:110px}.ph{width:48px;height:48px;min-height:48px;padding:0;border-radius:8px;overflow:hidden;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--mut);font-size:15px}.ph img{width:100%;height:100%;object-fit:cover;display:block}.who{display:flex;gap:10px;align-items:center}#big{border:0;border-radius:12px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,420px)}#big::backdrop{background:#000a}#big img{width:100%;border-radius:8px;display:block;margin-bottom:10px}.list .row>.grow{flex:1 1 190px}.cam{position:relative;grid-column:1/-1}.cam>span{display:grid;place-items:center;min-height:56px;border:2px dashed var(--pop);border-radius:10px;color:var(--pop);font-size:17px;font-weight:600}.cam input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.cam:focus-within>span{outline:3px solid var(--pop);outline-offset:2px}#shot{width:120px;height:120px;object-fit:cover;border-radius:8px}.tick{display:flex;gap:10px;align-items:center}.form .tick input{width:24px;min-height:24px;flex:none}.bk{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:16px}.btn{display:inline-grid;place-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;font-weight:600}
+[hidden]{display:none!important}.link{overflow-wrap:anywhere;font-size:14px}.chk{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px;margin-top:10px}.chk input{width:110px}.ph{width:48px;height:48px;min-height:48px;padding:0;border-radius:8px;overflow:hidden;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--mut);font-size:15px}.ph img{width:100%;height:100%;object-fit:cover;display:block}.who{display:flex;gap:10px;align-items:center}#big{border:0;border-radius:12px;padding:16px;background:var(--bg);color:var(--ink);max-width:min(92vw,420px)}#big::backdrop{background:#000a}#big img{width:100%;border-radius:8px;display:block;margin-bottom:10px}.list .row>.grow{flex:1 1 190px}.cam{position:relative;grid-column:1/-1}.cam>span{display:grid;place-items:center;min-height:56px;border:2px dashed var(--pop);border-radius:10px;color:var(--pop);font-size:17px;font-weight:600}.cam input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.cam:focus-within>span{outline:3px solid var(--pop);outline-offset:2px}.hf{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-block:14px}.hf select,.hf input{width:100%}
+.hd{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:22px 0 0;padding:8px 0;border-bottom:2px solid var(--ink)}
+.ev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 12px;padding-block:12px;border-bottom:1px solid var(--line)}.ev time{color:var(--mut);font-weight:600}
+.ev p{overflow-wrap:anywhere}.ev dl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 10px;margin:6px 0 0;overflow-wrap:anywhere}.ev dt{color:var(--mut);font-size:14px;line-height:1.7}.ev dd{margin:0}
+.by{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin-left:6px;vertical-align:1px}.by.s{background:var(--card);color:#1c1826;border-color:var(--card)}
+.ev summary{cursor:pointer;color:var(--pop);font-size:15px;font-weight:600;padding:10px 0 4px}.ev li{font-size:15px;margin-block:3px}.ev ul{margin:0;padding-left:18px}
+#shot{width:120px;height:120px;object-fit:cover;border-radius:8px}.tick{display:flex;gap:10px;align-items:center}.form .tick input{width:24px;min-height:24px;flex:none}.bk{background:var(--soft);border-radius:10px;padding:12px 14px;margin-bottom:16px}.btn{display:inline-grid;place-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;font-weight:600}
 .list>div{border-top:1px solid var(--line);padding-block:10px}
 #toast{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:10px;display:flex;gap:12px;align-items:center;z-index:9}#toast[hidden]{display:none}#toast button{background:none;color:inherit;border-color:currentColor}
 </style>
@@ -216,13 +222,45 @@ function vSubcon(){const e=subs.find(x=>x.id===S.form),[fm,fi]=(S.form||'').spli
   if(z&&fm==='del')return`<h2>Padam ${esc(z.name)}?</h2><form class="form" id="fdel"><p class="red all">Semua pekerja, gambar dan rekod kehadiran subcon ini akan dipadam. Ia tidak boleh dikembalikan dalam app.</p><p class="all"><b>${Object.values(workers).filter(w=>w.sid===z.id).length} pekerja</b> didaftarkan di bawah subcon ini.</p><label>&nbsp;<button class="go" style="background:var(--red);border-color:var(--red);color:var(--bg)">Padam subcon</button></label>${batal}<p class="mut all">Kalau subcon ini sudah habis kerja, guna Tutup akses. Rekod gajinya kekal.</p></form>`;
   return`<h2>${e?'PIN baharu untuk '+esc(e.name):'Subcon'}</h2><form class="form" id="fsub">${e?'':'<label>Nama subcon<input id="f-sn" required maxlength="60"></label><label>Mod<select id="f-sm"><option value="1">Kira gaji</option><option value="0">Kehadiran sahaja</option></select></label>'}<label>PIN (6 angka)<input id="f-sp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" value="${rpin()}"></label><label>&nbsp;<button class="go">${e?'Tukar PIN':'Tambah subcon'}</button></label>${e?'<label>&nbsp;<button type="button" data-a="form" data-v="">Batal</button></label>':''}<p class="mut all">Catat PIN sebelum tekan butang. PIN tidak boleh dilihat semula, hanya boleh ditukar.</p></form>
   <div class="list">${subs.map(x=>`<div><b>${esc(x.name)}</b>${x.active?'':' <span class="red">akses ditutup</span>'} <span class="mut">${x.pay===false?'Kehadiran sahaja':'Kira gaji'}</span><p class="link mut">${esc(linkOf(x))}</p><div class="row" style="margin-top:8px"><button data-a="cplink" data-v="${x.id}">Salin pautan</button><a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent('Kehadiran pekerja '+x.name+'\n'+linkOf(x)+'\nPIN akan dihantar berasingan.')}">Hantar di WhatsApp</a><button data-a="form" data-v="${x.id}">Tukar PIN</button><button data-a="subact" data-v="${x.id}">${x.active?'Tutup akses':'Buka semula akses'}</button><button data-a="mode" data-v="${x.id}">${x.pay===false?'Tukar ke kira gaji':'Tukar ke kehadiran sahaja'}</button><button data-a="delph" data-v="${x.id}">Padam gambar pekerja</button><button data-a="form" data-v="ren:${x.id}">Tukar nama</button><button class="red" data-a="form" data-v="del:${x.id}">Padam subcon</button></div></div>`).join('')||'<p class="mut">Belum ada subcon.</p>'}</div>`}
-const tm=t=>{const d=new Date(t);return d.getDate()+' '+BLN[d.getMonth()].slice(0,3)+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
-async function pullLog(more){const t=token;try{const j=await rpc('kp_log',{p_token:t,p_before:more?logs.at(-1).id:null});if(t!==token)return;logs=more?logs.concat(j):j;logs.end=j.length<200;if(tab()==='sejarah')paint()}catch(e){if(e.msg==='auth')return out();toast('Sejarah tidak dapat dimuatkan.')}}
+const jam=t=>{const d=new Date(t);return p2(d.getHours())+':'+p2(d.getMinutes())};
+let HF={d:'30',c:'',r:'',q:''},logq=0;
+const logArgs=b=>({p_token:token,p_before:b||null,p_from:HF.d===''?null:add(srv||today(),-HF.d),p_cat:HF.c||null,p_role:HF.r||null,p_sub:subs.find(x=>x.name===S.sub)?.id||null,p_q:HF.q||null});
+async function pullLog(more){const k=++logq;try{const j=await rpc('kp_log',logArgs(more&&logs.at(-1).id));if(k!==logq)return;logs=more?logs.concat(j):j;logs.end=j.length<200;if(tab()==='sejarah')paint(true)}catch(e){if(k!==logq)return;if(e.msg==='auth')return out();toast('Sejarah tidak dapat dimuatkan.')}}
+const reLog=()=>{logs=null;paint(true)};
 const KN={start:'Mula',end:'Tamat',hours:'Jam sehari',ot:'OT biasa',r:'Kerja rehat',rOt:'OT rehat',p:'Kerja cuti umum',pOt:'OT cuti umum'};
 const beza=x=>{if(x.what!=='Kadar gandaan')return x;try{const a=JSON.parse(x.old),b=JSON.parse(x.new),k=Object.keys(KN).filter(k=>a[k]!==b[k]),f=o=>k.map(q=>KN[q]+' '+o[q]).join(', ');return{...x,old:f(a),new:f(b)||'Tiada perubahan nilai'}}catch{return x}};
-function vSejarah(){if(!logs){pullLog();return'<p class="mut">Memuatkan sejarah…</p>'}
-  const nm=Object.fromEntries(subs.map(x=>[x.id,x.name])),L=logs.filter(x=>!S.sub||nm[x.sid]===S.sub).map(beza);
-  return bkBox()+`<h2>Sejarah perubahan</h2><p class="mut" style="margin-block:6px 14px">Rekod ini tidak boleh dipadam dalam app.</p><div class="list">${L.map(x=>`<div><b>${esc(x.w||nm[x.sid]||'Semua')}</b> <span class="mut">${esc(tr(x.what,'what'))}${x.date?' · '+long(x.date):''}</span><br>${x.old?`<span class="mut">${esc(tr(nd(x.old),x.what))}</span> → `:''}${esc(tr(nd(x.new),x.what)||'kosong')}<br><span class="mut">${tm(x.t)}, oleh <span class="${x.role==='sub'?'red':''}">${esc(tr(x.by))}</span></span></div>`).join('')||'<p class="mut">Tiada perubahan.</p>'}</div>${logs.end?'':'<button data-a="morelog">Papar lagi</button>'}`}
+const lt=(x,k)=>tr(nd(x[k]),x.what)||(k==='new'||x.what==='Kehadiran'?'kosong':'');
+/* gabung: tindakan pukal (ramai pekerja, perubahan sama) dan perubahan berulang pada perkara sama */
+function kumpul(L){const G=[],kind=x=>x.what==='Akses subcon'?x.new.split(' ')[0]:'';
+  for(const x of L){const g=G.at(-1),y=g?.x.at(-1);
+    if(y&&y.by===x.by&&y.role===x.role&&y.what===x.what&&y.sid===x.sid&&y.date===x.date&&iso(new Date(y.t))===iso(new Date(x.t))&&kind(y)===kind(x)){
+      if(g.m!=='ulang'&&y.old===x.old&&y.new===x.new&&x.w&&!g.x.some(z=>z.w===x.w)&&y.t-x.t<6e4){g.m='pukal';g.x.push(x);continue}
+      if(g.m!=='pukal'&&y.w===x.w&&y.t-x.t<6e5){g.m='ulang';g.x.push(x);continue}}
+    G.push({m:'',x:[x]})}
+  return G}
+function vSejarah(){
+  const nm=Object.fromEntries(subs.map(x=>[x.id,x.name])),o=(v,l,c)=>`<option value="${v}"${v===c?' selected':''}>${l}</option>`;
+  let h=(bk?'':bkBox())+`<h2>Sejarah perubahan</h2><p class="mut" style="margin-top:6px">Siapa ubah, bila, dan apa yang berubah. Rekod ini tidak boleh dipadam dalam app.</p>
+  <div class="hf"><label>Masa<select id="h-d">${o('0','Hari ini',HF.d)}${o('6','7 hari lepas',HF.d)}${o('30','30 hari lepas',HF.d)}${o('','Semua masa',HF.d)}</select></label><label>Perkara<select id="h-c">${o('','Semua perkara',HF.c)}${o('hadir','Kehadiran',HF.c)}${o('sah','Sahkan dan kiraan',HF.c)}${o('pekerja','Pekerja',HF.c)}${o('gaji','Gaji dan kadar',HF.c)}${o('akses','Akses subcon',HF.c)}</select></label><label>Diubah oleh<select id="h-r">${o('','Semua orang',HF.r)}${o('sub','Subcon sahaja',HF.r)}${o('admin','Jurutera sahaja',HF.r)}</select></label><label>Cari nama<input id="h-q" type="search" maxlength="60" autocomplete="off" value="${esc(HF.q)}"></label></div>`;
+  if(!logs){pullLog();return h+'<p class="mut">Memuatkan sejarah…</p>'}
+  if(logs.length)h+='<div class="row"><button data-a="hpdf" id="b-hpdf">PDF sejarah</button><button data-a="hcsv" id="b-hcsv">CSV sejarah</button></div>';
+  let day='';const T=today();
+  for(const g of kumpul(logs.map(beza))){const x=g.x[0],y=g.x.at(-1),d=iso(new Date(x.t));if(d!==day){day=d;h+=`<h3 class="hd">${d===T?'Hari ini, ':d===add(T,-1)?'Semalam, ':''}${long(d)}</h3>`}
+    const who=g.m==='pukal'?`${g.x.length} pekerja: ${g.x.map(z=>z.w).reverse().join(', ')}`:x.w||nm[x.sid]||(x.sid?'(subcon dipadam)':['Jenis hari','Kadar gandaan'].includes(x.what)?'Semua subcon':''),ex=x.w&&x.sid?nm[x.sid]||'(subcon dipadam)':'';
+    let a=y.old||x.what==='Kehadiran'?lt(y,'old'):'';if(g.m!=='ulang'&&a===lt(x,'new'))a='';
+    h+=`<div class="ev"><time>${jam(x.t)}</time><div><p><b>${esc(tr(x.what,'what'))}</b><span class="by${x.role==='sub'?' s':''}">${esc(tr(x.by))}</span></p>${who?`<p>${esc(who)}${ex?` <span class="mut">${esc(ex)}</span>`:''}</p>`:''}${x.date?`<p class="mut">Rekod untuk ${long(x.date)}</p>`:''}
+    <dl>${a?`<dt>Asal</dt><dd class="mut">${esc(a)}</dd>`:''}<dt>${a?'Baru':'Jadi'}</dt><dd>${esc(lt(x,'new'))}</dd></dl>${g.m==='ulang'?`<details><summary>Diubah ${g.x.length} kali, lihat semua</summary><ul>${[...g.x].reverse().map(z=>`<li>${jam(z.t)} ${esc(lt(z,'new'))}</li>`).join('')}</ul></details>`:''}</div></div>`}
+  if(!logs.length)h+='<p style="margin-top:14px">Tiada perubahan untuk pilihan ini.</p>';
+  return h+(logs.end?'':'<button data-a="morelog" style="margin-top:16px">Papar lagi</button>')+(bk?'<div style="margin-top:34px">'+bkBox()+'</div>':'')}
+async function hEksport(pdf){let L=[],b=null;for(let i=0;i<25;i++){const j=await rpc('kp_log',logArgs(b));L=L.concat(j);if(j.length<200)break;b=j.at(-1).id}
+  const nm=Object.fromEntries(subs.map(x=>[x.id,x.name])),H=['Masa','Diubah oleh','Perkara','Subcon','Pekerja','Tarikh rekod','Asal','Baru'];
+  const rows=L.map(beza).map(x=>[iso(new Date(x.t))+' '+jam(x.t),tr(x.by),tr(x.what,'what'),nm[x.sid]||'',x.w,x.date||'',lt(x,'old'),lt(x,'new')]);
+  const fn='Sejarah '+(S.sub||'semua subcon').replace(/[^\p{L}\d ._-]/gu,'')+' '+today();
+  if(!pdf){const q=x=>{x=String(x??'');if(/^[=+@\t]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};return dl.save({filename:fn+'.csv',data:new Blob(['\ufeff'+[H,...rows].map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'})})}
+  await pdfLib();const d=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  d.setFont('helvetica','bold').setFontSize(15).text('SEJARAH PERUBAHAN KEHADIRAN',14,16);d.setFont('helvetica','normal').setFontSize(10).text(['Projek JPS Bukit Kemuning Batu 7 & 8','Subcon: '+(S.sub||'Semua')+'     '+rows.length+' perubahan'],14,23);
+  d.autoTable({startY:34,theme:'grid',styles:{fontSize:8,cellPadding:1.6,textColor:20,lineColor:160,overflow:'linebreak'},headStyles:{fillColor:[255,210,63],textColor:20},head:[H],body:rows,columnStyles:{0:{cellWidth:28},1:{cellWidth:28},2:{cellWidth:32},3:{cellWidth:28},4:{cellWidth:32},5:{cellWidth:22}}});
+  await dl.save({filename:fn+'.pdf',data:d.output('blob')})}
 const idb=(mode,fn)=>new Promise((r,j)=>{const o=indexedDB.open('kp',1);o.onupgradeneeded=()=>o.result.createObjectStore('h');o.onerror=()=>j(o.error);o.onsuccess=()=>{const t=o.result.transaction('h',mode),q=fn(t.objectStore('h'));t.oncomplete=()=>{o.result.close();r(q.result)};t.onerror=()=>j(t.error)}});
 let bkDir,bkState='none',bkBusy=false;const canDir=!!window.showDirectoryPicker;
 const bkAge=()=>bk?Math.floor((Date.now()-bk)/864e5):null;
@@ -261,7 +299,7 @@ function go(t){if(tab()===t)paint(true);else location.hash=t}
 addEventListener('hashchange',()=>{if(fromHash())return;S.form=null;logs=null;if(!token)return;need();paint(true)});
 
 /* ---- tindakan ---- */
-$('sub').onchange=e=>{S.sub=e.target.value;try{localStorage.setItem('kp-sub',S.sub)}catch{}paint(true)};
+$('sub').onchange=e=>{S.sub=e.target.value;logs=null;try{localStorage.setItem('kp-sub',S.sub)}catch{}paint(true)};
 main.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,w=b.dataset.w;
   if(a==='day'){S.date=add(S.date,+v);need();paint(true)}
   if(a==='now'){S.date=today();need();paint(true)}
@@ -273,6 +311,7 @@ main.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');i
   if(a==='st'){const o=rec(S.date,w);setRec(S.date,w,o?.s===v?null:{...blank(v),n:o?.n||'',...(o&&o.s===v?o:{})});paint(true)}
   if(a==='all'){const d=S.date,ids=sorted().filter(x=>x.active!==false&&!rec(d,x.id)?.s).map(x=>x.id);const r={};for(const i of ids)r[i]={...blank('P'),t:Date.now()};patchDay(d,{r},true);paint(true);toast(ids.length+' pekerja ditanda hadir',()=>{patchDay(d,{r:Object.fromEntries(ids.map(i=>[i,null]))});paint(true)})}
   if(a==='morelog'){b.disabled=true;pullLog(true)}
+  if(a==='hpdf'||a==='hcsv'){b.disabled=true;try{await hEksport(a==='hpdf')}catch(e){console.error(e);toast('Fail tidak dapat dibuat. Cuba lagi.')}b.disabled=false}
   if(a==='appr'){b.disabled=true;await save1('approve',{id:v,yes:!!b.dataset.y,seen:workers[v].pending||null,seenp:workers[v].ppv||null})}
   if(a==='unver'){b.disabled=true;await save1('unver',{sid:subs.find(x=>x.name===v).id,date:S.date})}
   if(a==='ver'){const x=subs.find(x=>x.name===v),k=S.date+x.id,hd=heads[S.date]?.[x.id],r=(why[k]||'').trim();if(hd!==here(S.date,v)&&r.length<3){toast('Kiraan tidak sama. Betulkan rekod atau tulis sebab.');$('w-'+x.id)?.focus();return}b.disabled=true;if(await save1('ver',{sid:x.id,date:S.date,reason:r}))delete why[k]}
@@ -289,9 +328,11 @@ main.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');i
 const fname=x=>`${anyPay()?'Gaji':'Kehadiran'} ${(S.sub||'semua subcon').replace(/[^\p{L}\d ._-]/gu,'')} ${S.month}${{a:'',b:' 01-15',c:' 16-akhir'}[S.half]}.${x}`;
 const save=(filename,data)=>dl.save({filename,data}).catch(e=>{console.error(e);toast('Muat turun tidak dibuat.')});
 const load=(u,h)=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.integrity=h;s.crossOrigin='anonymous';s.onload=r;s.onerror=j;document.head.append(s)});
-async function pdf(){
+async function pdfLib(){
   if(!window.jspdf)await load('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js','sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk');
-  if(!window.jspdf.jsPDF.API.autoTable)await load('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js','sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3');
+  if(!window.jspdf.jsPDF.API.autoTable)await load('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js','sha384-fCAW/rDWORTbQXSiB7mOg0QtQ5c+r0f544y6XoKjuVva0nMBlCpNUjiFeG5iMdS3');}
+async function pdf(){
+  await pdfLib();
   const P=payroll(),d=new jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),T=k=>P.rows.reduce((a,o)=>a+o[k],0),m=n=>rm(n).replace("RM\u00a0",""),py=anyPay(),cut=r=>py?r:r.filter((_,i)=>![3,7,8,9,10].includes(i));
   d.setFont('helvetica','bold').setFontSize(15).text(py?'RINGKASAN KEHADIRAN DAN GAJI PEKERJA':'LAPORAN KEHADIRAN PEKERJA',14,16);
   d.setFont('helvetica','normal').setFontSize(10).text(['Projek JPS Bukit Kemuning Batu 7 & 8','Subcon: '+(S.sub||'Semua'),'Tempoh: '+perText(P.R)+(P.unv||P.gaps||P.miss||P.wait?'     DRAF: ada rekod yang perlu disemak':'')],14,23);
@@ -306,6 +347,7 @@ async function pdf(){
 $('big').addEventListener('click',e=>{if(e.target===$('big')||e.target.closest('[data-close]'))$('big').close()});
 main.addEventListener('input',e=>{const k=e.target.dataset.why;if(k)why[k]=e.target.value});
 main.addEventListener('change',async e=>{const t=e.target;
+  if(/^h-[dcrq]$/.test(t.id)){HF[t.id[2]]=t.value.trim();return reLog()}
   if(t.id==='f-s'||t.id==='f-bs')rateVis();
   if(t.id==='f-ph'){shot=null;const x=t.files[0];if(!x)return;try{shot=await shrink(x);const m=$('shot');if(m){m.src=shot;m.hidden=false;$('f-okl').hidden=false;$('camt').textContent='Ambil semula'}}catch(e){console.error(e);t.value='';toast('Gambar tidak dapat dibaca. Cuba ambil semula.')}return}
   if(t.id==='i-date'&&t.value){S.date=t.value;need();paint(true)}

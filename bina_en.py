@@ -241,11 +241,41 @@ Tekan sekali lagi untuk padam'|Press again to delete'
 Nama tidak sama. Subcon tidak dipadam.|The name does not match. The subcon was not deleted.
 Pekerja ini sudah ada rekod. Tukar status kepada Sudah berhenti.|This worker already has records. Change the status to Left.
 Sejarah perubahan|Change history
-Rekod ini tidak boleh dipadam dalam app.|These entries cannot be deleted in the app.
-||'Semua')|||'All')
-||'kosong')|||'empty')
-, oleh <span|, by <span
-Tiada perubahan.|No changes.
+Siapa ubah, bila, dan apa yang berubah. Rekod ini tidak boleh dipadam dalam app.|Who changed what, and when. These entries cannot be deleted in the app.
+?'kosong':'')|?'empty':'')
+?'Semua subcon':'')|?'All subcons':'')
+<label>Masa<|<label>Time<
+<label>Perkara<|<label>Subject<
+<label>Diubah oleh<|<label>Changed by<
+<label>Cari nama<|<label>Search name<
+o('0','Hari ini'|o('0','Today'
+'7 hari lepas'|'Last 7 days'
+'30 hari lepas'|'Last 30 days'
+'Semua masa'|'All time'
+'Semua perkara'|'All subjects'
+o('hadir','Kehadiran'|o('hadir','Attendance'
+'Sahkan dan kiraan'|'Verification and headcount'
+o('pekerja','Pekerja'|o('pekerja','Workers'
+'Gaji dan kadar'|'Wages and rates'
+o('akses','Akses subcon'|o('akses','Subcon access'
+'Semua orang'|'Everyone'
+'Subcon sahaja'|'Subcons only'
+'Jurutera sahaja'|'Engineer only'
+>PDF sejarah<|>History PDF<
+>CSV sejarah<|>History CSV<
+?'Hari ini, ':d===add(T,-1)?'Semalam, ':''|?'Today, ':d===add(T,-1)?'Yesterday, ':''
+${g.x.length} pekerja: |${g.x.length} workers: 
+Rekod untuk ${|Record for ${
+'(subcon dipadam)'|'(deleted subcon)'
+<dt>Asal</dt>|<dt>Was</dt>
+?'Baru':'Jadi'|?'Now':'Set'
+Diubah ${g.x.length} kali, lihat semua|Changed ${g.x.length} times, see all
+Tiada perubahan untuk pilihan ini.|No changes for this selection.
+['Masa','Diubah oleh','Perkara','Subcon','Pekerja','Tarikh rekod','Asal','Baru']|['Time','Changed by','Subject','Subcon','Worker','Record date','Was','Now']
+fn='Sejarah '+(S.sub\|\|'semua subcon')|fn='History '+(S.sub\|\|'all subcons')
+SEJARAH PERUBAHAN KEHADIRAN|ATTENDANCE CHANGE HISTORY
++' perubahan'|+' changes'
+Fail tidak dapat dibuat. Cuba lagi.|The file could not be made. Try again.
 >Papar lagi<|>Show more<
 Pautan disalin.|Link copied.
 Tidak dapat disalin. Tekan lama pada pautan.|Could not copy. Press and hold the link.
