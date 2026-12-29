@@ -273,8 +273,8 @@ aria-label="Bulan berikut"|aria-label="Next month"
 (diganti hari lain)|(replaced by another day)
 (boleh berubah)|(may change)
 Tiada cuti umum bulan ini.|No public holidays this month.
-<label class="grow">Pergi ke tarikh<|<label class="grow">Go to date<
-align-self:end">Tutup<|align-self:end">Close<
+>Pergi ke tarikh lain<|>Go to another date<
+aria-label="Tarikh"|aria-label="Date"
 aria-label="Sahkan jenis hari"|aria-label="Confirm day type"
 <b>Tukar kepada ${|<b>Change to ${
 . Gaji semua pekerja, semua subcon, akan dikira ${kali(tanya.t)}x untuk hari ini.|. Wages for all workers, all subcons, will be counted ${kali(tanya.t)}x for this day.
