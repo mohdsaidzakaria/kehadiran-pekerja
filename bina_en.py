@@ -275,6 +275,7 @@ data-a="tno" id="b-tno">Batal<|data-a="tno" id="b-tno">Cancel<
 Jenis hari kembali kepada asal|Day type is back to its default
 </i>Belum disahkan<|</i>Not verified yet<
 Dikira cuti umum secara automatik dalam gaji.|Counted as public holidays automatically in wages.
+id="c-x">Tutup<|id="c-x">Close<
 Sejarah perubahan|Change history
 Siapa ubah, bila, dan apa yang berubah. Rekod ini tidak boleh dipadam dalam app.|Who changed what, and when. These entries cannot be deleted in the app.
 ?'kosong':'')|?'empty':'')
