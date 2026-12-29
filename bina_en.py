@@ -40,7 +40,6 @@ Masukkan nama pekerja dan kadar gaji sehari. Selepas itu kehadiran boleh diisi s
 data-a="tonew">Tambah pekerja<|data-a="tonew">Add worker<
 aria-label="Hari sebelum"|aria-label="Previous day"
 aria-label="Hari berikut"|aria-label="Next day"
-aria-label="Tarikh"|aria-label="Date"
 data-a="now">Hari ini<|data-a="now">Today<
 aria-label="Jenis hari"|aria-label="Day type"
 </b>hadir<|</b>present<
@@ -263,6 +262,19 @@ textContent='Tekan sekali lagi'|textContent='Press again'
 Cuti jatuh Ahad. Tambah juga cuti gantinya.|This falls on a Sunday. Add its replacement holiday too.
 Tarikh cuti ditukar. Semak juga hari kedua atau cuti gantinya.|Holiday date changed. Check its second day or replacement too.
 Tarikh itu sudah ada cuti lain.|That date already has another holiday.
+aria-label="Kalendar"|aria-label="Calendar"
+aria-label="Bulan sebelum"|aria-label="Previous month"
+aria-label="Bulan berikut"|aria-label="Next month"
+', sudah disahkan':st?', ada rekod':''|', verified':st?', has records':''
+</i>Cuti umum<|</i>Public holiday<
+</i>Hari rehat<|</i>Rest day<
+</i>Ada rekod<|</i>Has records<
+</i>Disahkan<|</i>Verified<
+(diganti hari lain)|(replaced by another day)
+(boleh berubah)|(may change)
+Tiada cuti umum bulan ini.|No public holidays this month.
+<label class="grow">Pergi ke tarikh<|<label class="grow">Go to date<
+align-self:end">Tutup<|align-self:end">Close<
 Sejarah perubahan|Change history
 Siapa ubah, bila, dan apa yang berubah. Rekod ini tidak boleh dipadam dalam app.|Who changed what, and when. These entries cannot be deleted in the app.
 ?'kosong':'')|?'empty':'')
