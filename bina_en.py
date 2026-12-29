@@ -275,6 +275,14 @@ aria-label="Bulan berikut"|aria-label="Next month"
 Tiada cuti umum bulan ini.|No public holidays this month.
 <label class="grow">Pergi ke tarikh<|<label class="grow">Go to date<
 align-self:end">Tutup<|align-self:end">Close<
+aria-label="Sahkan jenis hari"|aria-label="Confirm day type"
+<b>Tukar kepada ${|<b>Change to ${
+. Gaji semua pekerja, semua subcon, akan dikira ${kali(tanya.t)}x untuk hari ini.|. Wages for all workers, all subcons, will be counted ${kali(tanya.t)}x for this day.
+>Ya, tukar<|>Yes, change<
+data-a="tno" id="b-tno">Batal<|data-a="tno" id="b-tno">Cancel<
+<b>Jenis hari sudah ditukar</b> daripada ${DT[asal(S.date)]} kepada ${DT[t]}. Gaji hari ini dikira ${kali(t)}x.|<b>Day type has been changed</b> from ${DT[asal(S.date)]} to ${DT[t]}. Wages for this day are counted ${kali(t)}x.
+>Kembali kepada ${|>Back to ${
+Jenis hari kembali kepada asal|Day type is back to its default
 Sejarah perubahan|Change history
 Siapa ubah, bila, dan apa yang berubah. Rekod ini tidak boleh dipadam dalam app.|Who changed what, and when. These entries cannot be deleted in the app.
 ?'kosong':'')|?'empty':'')

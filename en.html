@@ -105,7 +105,8 @@ try{S.sub=localStorage.getItem('kp-sub')||''}catch{}
 
 /* ---- kiraan gaji ---- */
 const hn=h=>h.en||h.name;
-const dtype=d=>days[d]?.type||(hols[d]?.pay?'p':D(d).getDay()===0?'r':'b');
+const asal=d=>hols[d]?.pay?'p':D(d).getDay()===0?'r':'b',dtype=d=>days[d]?.type||asal(d);
+let tanya=null;const kali=t=>t==='r'?cfg.r:t==='p'?cfg.p:1;
 const rateAt=(w,d)=>{const r=[...(w.rates||[])].sort((a,b)=>a.from<b.from?-1:1);let v=r[0]?.v||0;for(const x of r)if(x.from<=d)v=x.v;return v};
 const mins=t=>{const m=/^(\d\d):(\d\d)/.exec(t||'');return m?m[1]*60+ +m[2]:null};
 function autoOt(i,o){const a=mins(i);let b=mins(o);if(b==null)return 0;if(a!=null&&b<a)b+=1440;return Math.max(0,Math.floor((b-mins(cfg.end))/30)/2)}
@@ -173,7 +174,7 @@ function calBox(){if(!calM)return'';const[y,m]=calM.split('-').map(Number),n=new
   <div class="row"><label class="grow">Go to date<input type="date" id="i-date" value="${S.date}"></label><button data-a="cal" style="align-self:end">Close</button></div></section>`}
 function vHari(){
   const ws=sorted().filter(w=>w.active!==false||rec(S.date,w.id));const t=dtype(S.date),lk=locked(S.date,subs[0]?.name);
-  let h=bkBar()+`<div class="row"><button data-a="day" data-v="-1" id="b-prev" aria-label="Previous day">‹</button><button data-a="cal" id="b-cal" aria-expanded="${!!calM}" aria-controls="cal" style="flex:1 1 150px">${D(S.date).getDate()} ${BLN[D(S.date).getMonth()]} ${S.date.slice(0,4)} ▾</button><button data-a="day" data-v="1" id="b-next" aria-label="Next day">›</button>${S.date!==today()?'<button data-a="now">Today</button>':''}<select id="i-type" aria-label="Day type"${own?"":" disabled"}>${Object.entries(DT).map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${v}</option>`).join('')}</select></div>${calBox()}<h2 style="margin-top:16px">${long(S.date)}</h2>${hols[S.date]?`<p style="margin-top:4px"><span class="by s" style="margin:0">${hols[S.date].pay?'Public holiday':'Holiday moved to another day'}</span> ${esc(hn(hols[S.date]))}</p>`:''}`;
+  let h=bkBar()+`<div class="row"><button data-a="day" data-v="-1" id="b-prev" aria-label="Previous day">‹</button><button data-a="cal" id="b-cal" aria-expanded="${!!calM}" aria-controls="cal" style="flex:1 1 150px">${D(S.date).getDate()} ${BLN[D(S.date).getMonth()]} ${S.date.slice(0,4)} ▾</button><button data-a="day" data-v="1" id="b-next" aria-label="Next day">›</button>${S.date!==today()?'<button data-a="now">Today</button>':''}<select id="i-type" aria-label="Day type"${own?"":" disabled"}>${Object.entries(DT).map(([k,v])=>`<option value="${k}"${k===t?' selected':''}>${v}</option>`).join('')}</select></div>${own&&tanya?.d===S.date?`<div class="bk" id="tanya" role="alertdialog" aria-label="Confirm day type" style="margin:12px 0 0"><b>Change to ${DT[tanya.t]}?</b><p>${long(S.date)}. Wages for all workers, all subcons, will be counted ${kali(tanya.t)}x for this day.</p><div class="row" style="margin-top:10px"><button class="go" data-a="tyes">Yes, change</button><button data-a="tno" id="b-tno">Cancel</button></div></div>`:own&&t!==asal(S.date)?`<div class="bk" style="margin:12px 0 0"><p class="red"><b>Day type has been changed</b> from ${DT[asal(S.date)]} to ${DT[t]}. Wages for this day are counted ${kali(t)}x.</p><button data-a="tasal" style="margin-top:8px">Back to ${DT[asal(S.date)]}</button></div>`:''}${calBox()}<h2 style="margin-top:16px">${long(S.date)}</h2>${hols[S.date]?`<p style="margin-top:4px"><span class="by s" style="margin:0">${hols[S.date].pay?'Public holiday':'Holiday moved to another day'}</span> ${esc(hn(hols[S.date]))}</p>`:''}`;
   if(!ws.length)return h+noWorker();if(lk)h+=`<p class="red" style="margin-top:8px">${lk}</p>`;
   const rs=ws.map(w=>rec(S.date,w.id)),c=s=>rs.filter(r=>r?.s===s).length,left=rs.filter(r=>!r?.s).length;
   h+=`<div class="stat"><div><b>${c('P')+c('H')}/${ws.length}</b>present</div><div><b>${c('A')}</b>absent</div><div><b>${rs.reduce((a,r)=>a+(r&&'PH'.includes(r.s)?num(r.ot):0),0)}</b>OT hours</div><div><b>${left}</b>not filled in</div></div>
@@ -337,6 +338,9 @@ addEventListener('hashchange',()=>{if(fromHash())return;S.form=null;logs=null;if
 $('sub').onchange=e=>{S.sub=e.target.value;logs=null;try{localStorage.setItem('kp-sub',S.sub)}catch{}paint(true)};
 main.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,w=b.dataset.w;
   if(a==='day'){S.date=add(S.date,+v);need();paint(true)}
+  if(a==='tyes'&&tanya){const{d,t}=tanya;tanya=null;patchDay(d,{type:t,tt:Date.now()});paint(true)}
+  if(a==='tno'){tanya=null;paint(true)}
+  if(a==='tasal'){patchDay(S.date,{type:asal(S.date),tt:Date.now()});paint(true);toast('Day type is back to its default')}
   if(a==='cal'){calM=calM?'':S.date.slice(0,7);need();paint(true)}
   if(a==='cprev')calGo(-1);if(a==='cnext')calGo(1);
   if(a==='cday'){S.date=v;calM='';need();paint(true);$('b-cal')?.focus({preventScroll:true})}
@@ -390,7 +394,7 @@ main.addEventListener('change',async e=>{const t=e.target;
   if(t.id==='f-s'||t.id==='f-bs')rateVis();
   if(t.id==='f-ph'){shot=null;const x=t.files[0];if(!x)return;try{shot=await shrink(x);const m=$('shot');if(m){m.src=shot;m.hidden=false;$('f-okl').hidden=false;$('camt').textContent='Take again'}}catch(e){console.error(e);t.value='';toast('The photo could not be read. Try taking it again.')}return}
   if(t.id==='i-date'&&t.value){S.date=t.value;if(calM)calM=t.value.slice(0,7);need();paint(true)}
-  if(t.id==='i-type'){patchDay(S.date,{type:t.value,tt:Date.now()});paint(true)}
+  if(t.id==='i-type'){tanya=t.value===dtype(S.date)?null:{d:S.date,t:t.value};paint(true);$('b-tno')?.focus()}
   if(t.id==='i-month'&&t.value){S.month=t.value;need();paint(true)}
   if(t.id==='i-half'){S.half=t.value;paint(true)}
   if(t.dataset.h){const n=t.value===''?null:Math.round(num(t.value));heads[S.date]={...heads[S.date],[t.dataset.h]:n};dirty=true;save1('head',{sid:t.dataset.h,date:S.date,n})}
