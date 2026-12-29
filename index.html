@@ -330,14 +330,14 @@ addEventListener('hashchange',()=>{if(fromHash())return;S.form=null;logs=null;if
 /* ---- tindakan ---- */
 $('sub').onchange=e=>{S.sub=e.target.value;logs=null;try{localStorage.setItem('kp-sub',S.sub)}catch{}paint(true)};
 main.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v,w=b.dataset.w;
-  if(a==='day'){S.date=add(S.date,+v);need();paint(true)}
+  if(a==='day'){S.date=add(S.date,+v);if(calM)calM=S.date.slice(0,7);need();paint(true)}
   if(a==='tyes'&&tanya){const{d,t}=tanya;tanya=null;patchDay(d,{type:t,tt:Date.now()});paint(true)}
   if(a==='tno'){tanya=null;paint(true)}
   if(a==='tasal'){patchDay(S.date,{type:asal(S.date),tt:Date.now()});paint(true);toast('Jenis hari kembali kepada asal')}
   if(a==='cal'){calM=calM?'':S.date.slice(0,7);need();paint(true)}
   if(a==='cprev')calGo(-1);if(a==='cnext')calGo(1);
-  if(a==='cday'){S.date=v;calM='';need();paint(true);$('b-cal')?.focus({preventScroll:true})}
-  if(a==='now'){calM='';S.date=today();need();paint(true)}
+  if(a==='cday'){S.date=v;need();paint(true);main.querySelector('.cg [aria-current]')?.focus({preventScroll:true})}
+  if(a==='now'){S.date=today();if(calM)calM=S.date.slice(0,7);need();paint(true)}
   if(a==='open'){S.date=v;need();go('hari')}
   if(a==='tonew')go('pekerja');if(a==='tosub')go('subcon');
   if(a==='cplink')navigator.clipboard.writeText(linkOf(subs.find(x=>x.id===v))).then(()=>toast('Pautan disalin.'),()=>toast('Tidak dapat disalin. Tekan lama pada pautan.'));
