@@ -243,12 +243,8 @@ const hn=h=>h.name;|const hn=h=>h.en\|\|h.name;
 ?'Cuti umum':'Cuti diganti'|?'Public holiday':'Holiday moved to another day'
 Tanda ${left} sebagai cuti gaji|Mark ${left} as paid leave
 ' pekerja ditanda cuti gaji'|' workers marked as paid leave'
-Cuti umum dalam tempoh ini|Public holidays in this period
-(jatuh hari Ahad, diganti hari lain)|(falls on Sunday, replaced by another day)
 Cuti umum Selangor|Selangor public holidays
-Cuti seterusnya: |Next holiday: 
 Tiada cuti akan datang dalam senarai. Tambah cuti tahun baru.|No upcoming holidays in the list. Add the holidays for the new year.
-Semua hari ini dikira cuti umum secara automatik dalam gaji. Cuti yang jatuh Ahad diganti hari lain. Yang bertanda "boleh berubah" bergantung pada pengumuman rasmi.|These days are counted as public holidays automatically in wages. Holidays that fall on Sunday are replaced by another day. Those marked "may change" depend on the official announcement.
 <label>Tarikh cuti<|<label>Holiday date<
 <label>Nama cuti<|<label>Holiday name<
 >Tambah cuti<|>Add holiday<
@@ -266,15 +262,9 @@ aria-label="Kalendar"|aria-label="Calendar"
 aria-label="Bulan sebelum"|aria-label="Previous month"
 aria-label="Bulan berikut"|aria-label="Next month"
 ', sudah disahkan':st?', ada rekod':''|', verified':st?', has records':''
-</i>Cuti umum<|</i>Public holiday<
-</i>Hari rehat<|</i>Rest day<
-</i>Ada rekod<|</i>Has records<
 </i>Disahkan<|</i>Verified<
 (diganti hari lain)|(replaced by another day)
 (boleh berubah)|(may change)
-Tiada cuti umum bulan ini.|No public holidays this month.
->Pergi ke tarikh lain<|>Go to another date<
-aria-label="Tarikh"|aria-label="Date"
 aria-label="Sahkan jenis hari"|aria-label="Confirm day type"
 <b>Tukar kepada ${|<b>Change to ${
 . Gaji semua pekerja, semua subcon, akan dikira ${kali(tanya.t)}x untuk hari ini.|. Wages for all workers, all subcons, will be counted ${kali(tanya.t)}x for this day.
@@ -283,6 +273,8 @@ data-a="tno" id="b-tno">Batal<|data-a="tno" id="b-tno">Cancel<
 <b>Jenis hari sudah ditukar</b> daripada ${DT[asal(S.date)]} kepada ${DT[t]}. Gaji hari ini dikira ${kali(t)}x.|<b>Day type has been changed</b> from ${DT[asal(S.date)]} to ${DT[t]}. Wages for this day are counted ${kali(t)}x.
 >Kembali kepada ${|>Back to ${
 Jenis hari kembali kepada asal|Day type is back to its default
+</i>Belum disahkan<|</i>Not verified yet<
+Dikira cuti umum secara automatik dalam gaji.|Counted as public holidays automatically in wages.
 Sejarah perubahan|Change history
 Siapa ubah, bila, dan apa yang berubah. Rekod ini tidak boleh dipadam dalam app.|Who changed what, and when. These entries cannot be deleted in the app.
 ?'kosong':'')|?'empty':'')
