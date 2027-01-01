@@ -316,6 +316,25 @@ Tiada no. IC atau pasport|No IC or passport number
 Mohon tukar pengenalan: |Requested ID change: 
 >Papar no. penuh<|>Show full no.<
 'Tiada no. pengenalan'|'No ID number'
+data-v="">‹ Semua subcon<|data-v="">‹ All subcons<
+/${q.length} hadir`|/${q.length} present`
+b=v==='ok'?'✓ Disahkan'|b=v==='ok'?'✓ Verified'
+kosong+' belum diisi'|kosong+' not filled in'
+?'Belum disahkan':''].filter|?'Not verified':''].filter
+T('day')+' hari kerja';b=`${P.rows.length} pekerja, |T('day')+' days worked';b=`${P.rows.length} workers, 
+T('day')+' hari, ':''}${T('ot')} jam OT`|T('day')+' days, ':''}${T('ot')} OT hours`
+' hari belum disahkan'|' days not verified'
+' pekerja belum diluluskan'|' workers not approved'
+'Lebih tuntut '+e+' hari'|'Over-claimed on '+e+' days'
+on.length+' pekerja'|on.length+' workers'
+' sudah berhenti'|' left'
+' menunggu kelulusan':''}|' awaiting approval':''}
+>Lihat pekerja ›<|>View workers ›<
+Laporan gabungan untuk simpanan kau. Untuk bayaran, buka subcon dan muat turun laporan dia.|Combined report for your own records. For payment, open a subcon and download their report.
+PDF semua subcon|PDF for all subcons
+CSV semua subcon|CSV for all subcons
+'<h2>Pekerja</h2>|'<h2>Workers</h2>
+Pilih subcon untuk lihat, tambah atau luluskan pekerja.|Choose a subcon to view, add or approve workers.
 Sejarah perubahan|Change history
 Siapa ubah, bila, dan apa yang berubah. Rekod ini tidak boleh dipadam dalam app.|Who changed what, and when. These entries cannot be deleted in the app.
 ?'kosong':'')|?'empty':'')
