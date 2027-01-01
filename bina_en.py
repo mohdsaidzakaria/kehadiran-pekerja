@@ -12,7 +12,8 @@ aria-label="Bahagian"|aria-label="Sections"
 #kad">Bulanan<|#kad">Monthly<
 id="tgaji">Gaji<|id="tgaji">Wages<
 #pekerja">Pekerja<|#pekerja">Workers<
-#kadar">Kadar<|#kadar">Rates<
+id="tkadar">Kadar<|id="tkadar">Rates<
+own?'Tetapan':'Kadar'|own?'Settings':'Rates'
 id="tlog">Sejarah<|id="tlog">History<
 Memuatkan rekod…|Loading records…
 Memuatkan sejarah…|Loading history…
@@ -35,7 +36,7 @@ Tambah subcon dahulu|Add a subcon first
 Setiap subcon dapat pautan dan PIN sendiri, dan nampak pekerja dia sahaja. Selepas itu kau atau subcon boleh masukkan nama pekerja.|Each subcon gets their own link and PIN, and sees only their own workers. After that, you or the subcon can enter worker names.
 data-a="tosub">Tambah subcon<|data-a="tosub">Add subcon<
 Mula dengan senarai pekerja|Start with the worker list
-Masukkan nama pekerja dan kadar gaji sehari. Selepas itu kehadiran boleh diisi setiap hari di sini.|Enter worker names and daily rates. Attendance can then be filled in here every day.
+'Masukkan nama pekerja.':'Masukkan nama pekerja dan kadar gaji sehari.'} Selepas itu kehadiran boleh diisi setiap hari di sini.|'Enter worker names.':'Enter worker names and daily rates.'} Attendance can then be filled in here every day.
 data-a="tonew">Tambah pekerja<|data-a="tonew">Add worker<
 aria-label="Hari sebelum"|aria-label="Previous day"
 aria-label="Hari berikut"|aria-label="Next day"
@@ -71,7 +72,7 @@ Tak sama: rekod ${c}, kau kira ${hd}|Mismatch: record ${c}, you counted ${hd}
 ST[r.s]:'belum diisi'|ST[r.s]:'not filled in'
 <p>Jumlah gaji ${S.sub?esc(S.sub):'semua subcon'}|<p>Total wages, ${S.sub?esc(S.sub):'all subcons'}
 ${P.rows.length} pekerja, ${T('day')} hari kerja, ${T('ot')} jam OT|${P.rows.length} workers, ${T('day')} days worked, ${T('ot')} OT hours
-${P.gaps} rekod pekerja belum diisi dan dikira tiada gaji.|${P.gaps} worker records not filled in, counted as no pay.
+${P.gaps} rekod pekerja belum diisi.|${P.gaps} worker records not filled in.
 ${P.unv} rekod harian subcon belum disahkan, jadi belum dikira.|${P.unv} daily subcon records not verified, so not counted yet.
 >Sahkan dengan sebab<|>Verify with reason<
 Subcon belum isi kehadiran.|Subcon has not filled in attendance.
@@ -87,7 +88,8 @@ ${o.tunda} hari belum disahkan|${o.tunda} days not verified
 ${P.wait} pekerja belum diluluskan dan tidak dikira.|${P.wait} workers not approved and not counted.
 ${P.miss} hari kiraan kepala tidak sama dengan rekod.|${P.miss} days where the headcount does not match the record.
 Ada pekerja tanpa kadar gaji.|Some workers have no daily rate.
-Semak sebelum bayar:|Check before paying:
+>Belum ada kadar gaji<|>No daily rate yet<
+'Semak dahulu:':'Semak sebelum bayar:'|'Check first:':'Check before paying:'
 Muat turun PDF|Download PDF
 CSV untuk Excel|CSV for Excel
 Salin untuk WhatsApp|Copy for WhatsApp
@@ -115,8 +117,8 @@ Pendahuluan, potongan dan elaun|Advances, deductions and allowances
 Tiada dalam tempoh ini.|None in this period.
 'Ubah maklumat pekerja'|'Edit worker'
 'Tampal senarai pekerja':'Pekerja'|'Paste worker list':'Workers'
-Satu pekerja satu baris: nama, jawatan, kadar sehari|One worker per line: name, trade, daily rate
-Nama pekerja, Tukang besi, 100|Worker name, Bar bender, 100
+'Satu pekerja satu baris: nama, jawatan':'Satu pekerja satu baris: nama, jawatan, kadar sehari'|'One worker per line: name, trade':'One worker per line: name, trade, daily rate'
+Nama pekerja, Tukang besi${|Worker name, Bar bender${
 >Tambah semua<|>Add all<
 >Batal<|>Cancel<
 <label>Nama<|<label>Name<
@@ -129,7 +131,7 @@ Nama pekerja, Tukang besi, 100|Worker name, Bar bender, 100
 'Simpan':'Tambah pekerja'|'Save':'Add worker'
 Kadar baru dikira dari tarikh bermula. Gaji sebelum tarikh itu tidak berubah.|The new rate applies from the start date. Wages before that date do not change.
 >Tampal senarai<|>Paste a list<
-Pekerja baru perlu gambar muka. Pekerja baru dan semua perubahan perlu diluluskan jurutera dahulu.|New workers need a face photo. The engineer must approve new workers and all changes first.
+Pekerja baru perlu gambar muka. Pekerja baru dan perubahan maklumat perlu diluluskan jurutera dahulu. Kadar gaji tidak perlu kelulusan dan tidak dipaparkan kepada jurutera.|New workers need a face photo. The engineer must approve new workers and changes to details first. Pay rates need no approval and are not shown to the engineer.
  <span class="red">berhenti</span>| <span class="red">left</span>
 Mohon ubah kepada:|Requested change to:
 Pekerja baru, belum diluluskan|New worker, not approved yet
@@ -137,7 +139,8 @@ Pekerja baru, belum diluluskan|New worker, not approved yet
 >Tolak<|>Reject<
 >Ubah</button>|>Edit</button>
 Belum ada pekerja.|No workers yet.
-Waktu kerja dan kadar gandaan|Working hours and pay multipliers
+'Waktu kerja':'Kadar gandaan gaji'|'Working hours':'Pay multipliers'
+>Simpan waktu<|>Save hours<
 'Mula kerja'|'Work starts'
 'Tamat kerja'|'Work ends'
 'Jam kerja biasa sehari'|'Normal hours per day'
@@ -147,9 +150,10 @@ Waktu kerja dan kadar gandaan|Working hours and pay multipliers
 'Kerja cuti umum (x)'|'Work, public holiday (x)'
 'OT cuti umum (x)'|'OT, public holiday (x)'
 >Simpan kadar<|>Save rates<
-Hanya jurutera boleh ubah kadar ini.|Only the engineer can change these rates.
-Gaji sejam = kadar sehari ÷ ${esc(cfg.hours)} jam. OT dikira automatik selepas ${esc(cfg.end)}, dibundarkan turun kepada setiap 30 minit, dan boleh diubah pada setiap rekod.|Hourly pay = daily rate ÷ ${esc(cfg.hours)} hours. OT is counted automatically after ${esc(cfg.end)}, rounded down to 30 minutes, and can be changed on each record.
-Ahad dikira hari rehat. Cuti umum ikut senarai cuti Selangor di bawah, dan boleh diubah untuk sesuatu hari di bahagian Harian. Pekerja yang tidak kerja pada cuti umum perlu ditanda Cuti gaji untuk dibayar. Lewat hanya ditanda, gaji tidak dipotong automatik. Subcon hanya boleh isi hari ini dan semalam, dan tidak boleh ubah hari yang sudah disahkan. Menukar gandaan di sini mengubah kiraan semua bulan, termasuk yang lepas.|Sunday counts as a rest day. Public holidays follow the Selangor list below, and a single day can be changed under Daily. Workers who do not work on a public holiday must be marked Paid leave to be paid. Lateness is only flagged; pay is not cut automatically. Subcons can only fill in today and yesterday, and cannot change verified days. Changing a multiplier here changes the calculation for every month, including past ones.
+Kadar gaji, gandaan dan elaun ditetapkan oleh subcon dalam app masing-masing.|Pay rates, multipliers and allowances are set by each subcon in their own app.
+Gaji sejam = kadar sehari ÷ ${esc(cfg.hours)} jam. Waktu kerja ${esc(cfg.start)} hingga ${esc(cfg.end)} ditetapkan jurutera. Menukar gandaan di sini mengubah kiraan semua bulan, termasuk yang lepas.|Hourly pay = daily rate ÷ ${esc(cfg.hours)} hours. Working hours ${esc(cfg.start)} to ${esc(cfg.end)} are set by the engineer. Changing multipliers here changes the calculation for all months, including past ones.
+OT dikira automatik selepas ${esc(cfg.end)}, dibundarkan turun kepada setiap 30 minit, dan boleh diubah pada setiap rekod.|OT is counted automatically after ${esc(cfg.end)}, rounded down to 30 minutes, and can be changed on each record.
+Ahad dikira hari rehat. Cuti umum ikut senarai cuti Selangor di bawah, dan jurutera boleh ubah untuk sesuatu hari di bahagian Harian. Pekerja yang tidak kerja pada cuti umum perlu ditanda Cuti gaji untuk dibayar. Lewat hanya ditanda, gaji tidak dipotong automatik. Subcon hanya boleh isi hari ini dan semalam, dan tidak boleh ubah hari yang sudah disahkan.|Sundays count as rest days. Public holidays follow the Selangor list below, and the engineer can change a day in Daily. Workers who do not work on a public holiday must be marked Paid leave to be paid. Lateness is only flagged, pay is not cut automatically. Subcons can only fill in today and yesterday, and cannot change verified days.
 'PIN baharu untuk '|'New PIN for '
 <label>Nama subcon|<label>Subcon name
 PIN (6 angka)|PIN (6 digits)
@@ -201,11 +205,6 @@ Bandingkan rekod terakhir yang subcon isi dengan rekod selepas kau sahkan.|Compa
 Lebih tuntut ${o.n} daripada ${o.v} hari, ${o.e} orang-hari|Over-claimed on ${o.n} of ${o.v} days, ${o.e} man-days
 Tiada lebihan dalam ${o.v} hari disahkan|No over-claims in ${o.v} verified days
 Belum ada hari disahkan dalam tempoh ini.|No verified days in this period yet.
-<label>Mod<|<label>Mode<
->Kira gaji<|>Calculate wages<
->Kehadiran sahaja<|>Attendance only<
-'Kehadiran sahaja':'Kira gaji'|'Attendance only':'Calculate wages'
-'Tukar ke kira gaji':'Tukar ke kehadiran sahaja'|'Switch to wages':'Switch to attendance only'
 `Backup terakhir ${bkAge()} hari lalu.`:'Backup terakhir hari ini.'|`Last backup ${bkAge()} days ago.`:'Last backup today.'
 Belum pernah backup.|Never backed up.
 >Pilih folder backup<|>Choose backup folder<
@@ -225,10 +224,10 @@ Backup gagal. Semak folder dan talian internet.|Backup failed. Check the folder 
 >Simpan nama<|>Save name<
 Pautan dan PIN tidak berubah.|The link and PIN do not change.
 <h2>Padam ${|<h2>Delete ${
-Semua pekerja, gambar dan rekod kehadiran subcon ini akan dipadam. Ia tidak boleh dikembalikan dalam app.|All of this subcon's workers, photos and attendance records will be deleted. This cannot be undone in the app.
+Semua pekerja, gambar, rekod kehadiran dan rekod gaji subcon ini akan dipadam. Ia tidak boleh dikembalikan dalam app.|All of this subcon's workers, photos, attendance and wage records will be deleted. This cannot be undone in the app.
 pekerja</b> didaftarkan di bawah subcon ini.|workers</b> registered under this subcon.
 >Padam subcon<|>Delete subcon<
-Kalau subcon ini sudah habis kerja, guna Tutup akses. Rekod gajinya kekal.|If this subcon has finished work, use Close access. Their wage records stay.
+Kalau subcon ini sudah habis kerja, guna Tutup akses. Rekodnya kekal.|If this subcon has finished work, use Close access. Their records stay.
 >Tukar nama<|>Rename<
 >Padam pekerja<|>Delete worker<
 Tekan sekali lagi untuk padam'|Press again to delete'
@@ -265,14 +264,14 @@ aria-label="Bulan berikut"|aria-label="Next month"
 (boleh berubah)|(may change)
 aria-label="Sahkan jenis hari"|aria-label="Confirm day type"
 <b>Tukar kepada ${|<b>Change to ${
-. Gaji semua pekerja, semua subcon, akan dikira ${kali(tanya.t)}x untuk hari ini.|. Wages for all workers, all subcons, will be counted ${kali(tanya.t)}x for this day.
+. Hari ini akan dikira sebagai ${DT[tanya.t]} untuk semua pekerja, semua subcon.|. This day will be counted as ${DT[tanya.t]} for all workers, all subcons.
 >Ya, tukar<|>Yes, change<
 data-a="tno" id="b-tno">Batal<|data-a="tno" id="b-tno">Cancel<
-<b>Jenis hari sudah ditukar</b> daripada ${DT[asal(S.date)]} kepada ${DT[t]}. Gaji hari ini dikira ${kali(t)}x.|<b>Day type has been changed</b> from ${DT[asal(S.date)]} to ${DT[t]}. Wages for this day are counted ${kali(t)}x.
+<b>Jenis hari sudah ditukar</b> daripada ${DT[asal(S.date)]} kepada ${DT[t]}.|<b>Day type has been changed</b> from ${DT[asal(S.date)]} to ${DT[t]}.
 >Kembali kepada ${|>Back to ${
 Jenis hari kembali kepada asal|Day type is back to its default
 </i>Belum disahkan<|</i>Not verified yet<
-Dikira cuti umum secara automatik dalam gaji.|Counted as public holidays automatically in wages.
+Dikira cuti umum secara automatik.|Counted as public holidays automatically.
 id="c-x">Tutup<|id="c-x">Close<
 <h1>Kehadiran Pekerja</h1>|<h1>Worker Attendance</h1>
 Gambar dan nombor pengenalan dipadam|Photos and ID numbers deleted
@@ -327,7 +326,7 @@ b=v==='ok'?'✓ Disahkan'|b=v==='ok'?'✓ Verified'
 kosong+' belum diisi'|kosong+' not filled in'
 ?'Belum disahkan':''].filter|?'Not verified':''].filter
 T('day')+' hari kerja';b=`${P.rows.length} pekerja, |T('day')+' days worked';b=`${P.rows.length} workers, 
-T('day')+' hari, ':''}${T('ot')} jam OT`|T('day')+' days, ':''}${T('ot')} OT hours`
+${P.rows.length} pekerja, ${T('ot')} jam OT`;|${P.rows.length} workers, ${T('ot')} OT hours`;
 ' hari belum disahkan'|' days not verified'
 ' pekerja belum diluluskan'|' workers not approved'
 'Lebih tuntut '+e+' hari'|'Over-claimed on '+e+' days'
@@ -335,7 +334,7 @@ on.length+' pekerja'|on.length+' workers'
 ' sudah berhenti'|' left'
 ' menunggu kelulusan':''}|' awaiting approval':''}
 >Lihat pekerja ›<|>View workers ›<
-Laporan gabungan untuk simpanan kau. Untuk bayaran, buka subcon dan muat turun laporan dia.|Combined report for your own records. For payment, open a subcon and download their report.
+Laporan gabungan untuk simpanan kau. Untuk satu subcon, buka subcon itu dan muat turun laporan dia.|Combined report for your own records. For one subcon, open that subcon and download their report.
 PDF semua subcon|PDF for all subcons
 CSV semua subcon|CSV for all subcons
 '<h2>Pekerja</h2>|'<h2>Workers</h2>
@@ -356,7 +355,6 @@ o('0','Hari ini'|o('0','Today'
 o('hadir','Kehadiran'|o('hadir','Attendance'
 'Sahkan dan kiraan'|'Verification and headcount'
 o('pekerja','Pekerja'|o('pekerja','Workers'
-'Gaji dan kadar'|'Wages and rates'
 o('akses','Akses subcon'|o('akses','Subcon access'
 'Semua orang'|'Everyone'
 'Subcon sahaja'|'Subcons only'
@@ -400,7 +398,7 @@ DRAF: ada rekod yang perlu disemak|DRAFT: some records need checking
 ['Nama:','Tarikh:']|['Name:','Date:']
 msg='Disimpan'|msg='Saved'
 Dihantar untuk kelulusan jurutera|Sent to the engineer for approval
-Tiada kadar sehari untuk: |No daily rate for: 
+Kadar sehari tidak betul untuk: |Daily rate is not valid for: 
 ' pekerja ditambah'|' workers added'
 'PIN ditukar':'Subcon ditambah. Hantar pautan dan PIN kepada dia.'|'PIN changed':'Subcon added. Send them the link and PIN.'
 Rekod terkini belum dapat dicapai. Semak talian internet.|The latest records could not be reached. Check your internet connection.
@@ -424,7 +422,7 @@ Pautan itu tidak lengkap. Salin semula seluruh pautan.|That link is incomplete. 
 Dua PIN itu tidak sama.|The two PINs do not match.
 Tiada sambungan. Cuba lagi.|No connection. Try again.
 '''
-TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Cuti umum':'Public holiday','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Nama subcon':'Subcon name','Padam subcon':'Delete subcon','Padam pekerja':'Delete worker','Gambar pekerja':'Worker photo','Nombor pengenalan':'ID number'};
+TR = r'''const WHAT={'Kehadiran':'Attendance','Waktu kerja':'Working hours','Jenis hari':'Day type','Cuti umum':'Public holiday','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Nama subcon':'Subcon name','Padam subcon':'Delete subcon','Padam pekerja':'Delete worker','Gambar pekerja':'Worker photo','Nombor pengenalan':'ID number'};
 const WORD={'Hari biasa':'Normal day','Hari rehat':'Rest day','Cuti umum':'Public holiday','asal':'default','Disahkan dan dikunci':'Verified and locked','Disahkan':'Verified','Dibuka semula':'Reopened','Dipadam':'Deleted','PIN ditukar':'PIN changed','Akses ditutup':'Access closed','Akses dibuka':'Access opened','Gambar dimuat naik':'Photo added','Gambar baru menunggu kelulusan':'New photo awaiting approval','Semua gambar dipadam':'All photos deleted','Semua gambar dan nombor pengenalan dipadam':'All photos and ID numbers deleted','Mod: kira gaji':'Mode: calculate wages','Mod: kehadiran sahaja':'Mode: attendance only','Jurutera tapak':'Site engineer','kosong':'empty'};
 const tr=(t,k)=>{t=t||'';if(k==='what')return WHAT[t]||t;if(WORD[t])return WORD[t];
   if(k==='Sahkan hari')return t.replace(/^kiraan (\d+), rekod (\d+)$/,'counted $1, record $2').replace(/^Disahkan dan dikunci, (\d+) hadir/,'Verified and locked, $1 present').replace(/^Disahkan dan dikunci: /,'Verified and locked: ');
