@@ -445,7 +445,7 @@ main.addEventListener('submit',async e=>{e.preventDefault();const f=e.target;if(
 
 /* ---- sambungan ---- */
 const note=t=>{$('note').innerHTML=t?`<div class="w">${esc(t)}</div>`:''};
-function apply(m,j){own=j.role==='admin';subs=j.subs;me=own?'':subs[0]?.id;cfg={...DEF,...j.cfg};const nm=Object.fromEntries(subs.map(x=>[x.id,x.name]));
+function apply(m,j){own=j.role==='admin';subs=j.subs;me=own?'':subs[0]?.id;if(!own)S.sub=subs[0]?.name||'';cfg={...DEF,...j.cfg};const nm=Object.fromEntries(subs.map(x=>[x.id,x.name]));
   workers=Object.fromEntries(j.workers.map(w=>[w.id,{...w,sub:nm[w.sid]}]));
   srv=j.today;hols=Object.fromEntries(j.hol.map(x=>[x.date,x]));if(own)bk=j.bk;for(const o of[days,vers,heads,claims])for(const d in o)if(d.startsWith(m))delete o[d];for(const k in adjs)if(adjs[k].date.startsWith(m))delete adjs[k];
   for(const x of j.days)days[x.date]={type:x.type,tt:x.tt,r:{}};
@@ -460,7 +460,7 @@ const refresh=()=>Promise.all(months().map(pull));
 function need(){for(const m of months())if(!got[m])pull(m)}
 setInterval(()=>{if(token&&!document.hidden&&!N)refresh()},30000);
 document.addEventListener('visibilitychange',()=>{if(token&&!document.hidden&&!N)refresh()});
-function wipe(){workers={};days={};vers={};adjs={};heads={};claims={};imgs={};why={};shot=null;bk=null;logs=null;subs=[];ready=false;own=false;for(const k in got)delete got[k];for(const k in last)delete last[k];seq++;S.form=null;$('who').textContent=''}
+function wipe(){if(!own)S.sub=ls.get('kp-sub')||'';workers={};days={};vers={};adjs={};heads={};claims={};imgs={};why={};shot=null;bk=null;logs=null;subs=[];ready=false;own=false;for(const k in got)delete got[k];for(const k in last)delete last[k];seq++;S.form=null;$('who').textContent=''}
 function out(){token=null;if(code)ls.set('kp-t-'+code,null);wipe();paint();gate()}
 $('lang').onclick=e=>{e.preventDefault();ls.set('kp-lang',e.target.lang);location.href=e.target.getAttribute('href')+location.hash};
 $('out').onclick=()=>{const t=token;out();rpc('kp_save',{p_token:t,p_op:'logout',p:{}}).catch(()=>{})};
