@@ -25,13 +25,13 @@ Memuatkan sejarah…|Loading history…
 textContent='Urungkan'|textContent='Undo'
 Tidak disimpan. Semak talian internet dan cuba lagi.|Not saved. Check your internet connection and try again.
 Tidak disimpan. Hari ini sudah disahkan dan dikunci.|Not saved. This day is verified and locked.
-Tidak disimpan. Hanya hari ini dan semalam boleh diisi.|Not saved. Only today and yesterday can be filled in.
+Tidak disimpan. Hanya hari ini dan 3 hari sebelumnya boleh diisi.|Not saved. Only today and the 3 days before can be filled in.
 Permohonan ini baru berubah. Semak semula.|This request has just changed. Please check it again.
 Tidak disimpan. Akaun ini tiada kebenaran.|Not saved. This account has no permission.
 Nama ini sudah ada.|This name already exists.
 Tidak disimpan. Semak maklumat dan cuba lagi.|Not saved. Check the details and try again.
 Hari ini sudah disahkan dan dikunci. Hubungi jurutera untuk pembetulan.|This day is verified and locked. Contact the engineer for corrections.
-Hanya rekod hari ini dan semalam boleh diisi. Hubungi jurutera untuk tarikh lain.|Only today and yesterday can be filled in. Contact the engineer for other dates.
+Hanya rekod hari ini dan 3 hari sebelumnya boleh diisi. Hubungi jurutera untuk tarikh lain.|Only today and the 3 days before can be filled in. Contact the engineer for other dates.
 Tambah subcon dahulu|Add a subcon first
 Setiap subcon dapat pautan dan PIN sendiri, dan nampak pekerja dia sahaja. Selepas itu kau atau subcon boleh masukkan nama pekerja.|Each subcon gets their own link and PIN, and sees only their own workers. After that, you or the subcon can enter worker names.
 data-a="tosub">Tambah subcon<|data-a="tosub">Add subcon<
@@ -78,6 +78,30 @@ ${P.unv} rekod harian subcon belum disahkan, jadi belum dikira.|${P.unv} daily s
 Subcon belum isi kehadiran.|Subcon has not filled in attendance.
 ✓ Disahkan, ${c} hadir|✓ Verified, ${c} present
 Bilangan tak sama?|Count is different?
+Bulan ini sudah ditutup selepas gaji dibayar. Buka semula bulan untuk buat pembetulan.|This month was closed after wages were paid. Reopen the month to make corrections.
+Tidak disimpan. Bulan ini sudah ditutup.|Not saved. This month is closed.
+Masih ada hari belum disahkan atau pekerja belum diluluskan.|Some days are not verified or some workers are not approved yet.
+Bulan ini belum habis.|This month has not ended yet.
+Tiada rekod untuk ditutup.|There are no records to close.
+'Tiada rekod':`|'No record':`
+. Bulan ditutup.<|. Month closed.<
+Belum disahkan, jadi belum dikira dalam gaji:|Not verified, so not counted in wages yet:
+Subcon belum isi kehadiran:|Subcon has not filled in attendance:
+Kehadiran belum diisi:|Attendance not filled in:
+>dan ${L.length-6} lagi<|>and ${L.length-6} more<
+Kalau tiada kerja pada hari itu, tanda Tak hadir atau Cuti gaji.|If there was no work that day, mark Absent or Paid leave.
+Tekan sekali lagi untuk tutup bulan|Press again to close the month
+Tekan sekali lagi untuk buka semula|Press again to reopen
+Bulan ditutup. Gaji bulan ini dibekukan.|Month closed. Wages for this month are frozen.
+'Bulan dibuka semula'|'Month reopened'
+✓ Bulan ini ditutup pada|✓ This month was closed on
+Subcon tutup bulan ini selepas gaji dibayar. Kehadiran tidak boleh diubah.|The subcon closed this month after paying wages. Attendance cannot be changed.
+Gaji bulan ini dibekukan. Perubahan kadar atau gandaan tidak mengubahnya.|Wages for this month are frozen. Changes to rates or multipliers do not affect it.
+>Buka semula bulan<|>Reopen month<
+<b>Tutup bulan</b>|<b>Close month</b>
+Tutup selepas gaji dibayar, supaya jumlah bulan ini tidak berubah lagi. Semua hari perlu disahkan jurutera dahulu.|Close after wages are paid, so the total for this month no longer changes. The engineer must verify all days first.
+Boleh ditutup selepas bulan ini habis dan semua hari disahkan jurutera.|Can be closed after the month ends and the engineer has verified all days.
+>Tutup bulan ini<|>Close this month<
 ${kos(x)} pekerja belum diisi. Tekan Buka kunci supaya subcon boleh isi.|${kos(x)} workers not filled in. Press Unlock so the subcon can fill them in.
 Sahkan selepas kerja habis, supaya jam keluar dan OT sudah lengkap.|Verify after work ends, so time out and OT are complete.
 'Sahkan semula':'Sahkan'} ${here(S.date,x.name)} hadir|'Verify again:':'Verify'} ${here(S.date,x.name)} present
@@ -152,9 +176,9 @@ Belum ada pekerja.|No workers yet.
 'OT cuti umum (x)'|'OT, public holiday (x)'
 >Simpan kadar<|>Save rates<
 Kadar gaji, gandaan dan elaun ditetapkan oleh subcon dalam app masing-masing.|Pay rates, multipliers and allowances are set by each subcon in their own app.
-Gaji sejam = kadar sehari ÷ ${esc(cfg.hours)} jam. Waktu kerja ${esc(cfg.start)} hingga ${esc(cfg.end)} ditetapkan jurutera. Menukar gandaan di sini mengubah kiraan semua bulan, termasuk yang lepas.|Hourly pay = daily rate ÷ ${esc(cfg.hours)} hours. Working hours ${esc(cfg.start)} to ${esc(cfg.end)} are set by the engineer. Changing multipliers here changes the calculation for all months, including past ones.
+Gaji sejam = kadar sehari ÷ ${esc(cfg.hours)} jam. Waktu kerja ${esc(cfg.start)} hingga ${esc(cfg.end)} ditetapkan jurutera. Menukar gandaan di sini mengubah kiraan semua bulan yang belum ditutup.|Hourly pay = daily rate ÷ ${esc(cfg.hours)} hours. Working hours ${esc(cfg.start)} to ${esc(cfg.end)} are set by the engineer. Changing multipliers here changes the calculation for all months that are not closed.
 OT dikira automatik selepas ${esc(cfg.end)}, dibundarkan turun kepada setiap 30 minit, dan boleh diubah pada setiap rekod.|OT is counted automatically after ${esc(cfg.end)}, rounded down to 30 minutes, and can be changed on each record.
-Ahad dikira hari rehat. Cuti umum ikut senarai cuti Selangor di bawah, dan jurutera boleh ubah untuk sesuatu hari di bahagian Harian. Pekerja yang tidak kerja pada cuti umum perlu ditanda Cuti gaji untuk dibayar. Lewat hanya ditanda, gaji tidak dipotong automatik. Subcon hanya boleh isi hari ini dan semalam, dan tidak boleh ubah hari yang sudah disahkan.|Sundays count as rest days. Public holidays follow the Selangor list below, and the engineer can change a day in Daily. Workers who do not work on a public holiday must be marked Paid leave to be paid. Lateness is only flagged, pay is not cut automatically. Subcons can only fill in today and yesterday, and cannot change verified days.
+Ahad dikira hari rehat. Cuti umum ikut senarai cuti Selangor di bawah, dan jurutera boleh ubah untuk sesuatu hari di bahagian Harian. Pekerja yang tidak kerja pada cuti umum perlu ditanda Cuti gaji untuk dibayar. Lewat hanya ditanda, gaji tidak dipotong automatik. Subcon hanya boleh isi hari ini dan 3 hari sebelumnya, dan tidak boleh ubah hari yang sudah disahkan.|Sundays count as rest days. Public holidays follow the Selangor list below, and the engineer can change a day in Daily. Workers who do not work on a public holiday must be marked Paid leave to be paid. Lateness is only flagged, pay is not cut automatically. Subcons can only fill in today and the 3 days before, and cannot change verified days.
 'PIN baharu untuk '|'New PIN for '
 <label>Nama subcon|<label>Subcon name
 PIN (6 angka)|PIN (6 digits)
@@ -423,9 +447,10 @@ Pautan itu tidak lengkap. Salin semula seluruh pautan.|That link is incomplete. 
 Dua PIN itu tidak sama.|The two PINs do not match.
 Tiada sambungan. Cuba lagi.|No connection. Try again.
 '''
-TR = r'''const WHAT={'Kehadiran':'Attendance','Waktu kerja':'Working hours','Jenis hari':'Day type','Cuti umum':'Public holiday','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Nama subcon':'Subcon name','Padam subcon':'Delete subcon','Padam pekerja':'Delete worker','Gambar pekerja':'Worker photo','Nombor pengenalan':'ID number'};
+TR = r'''const WHAT={'Kehadiran':'Attendance','Tutup bulan':'Close month','Buka bulan':'Reopen month','Waktu kerja':'Working hours','Jenis hari':'Day type','Cuti umum':'Public holiday','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Nama subcon':'Subcon name','Padam subcon':'Delete subcon','Padam pekerja':'Delete worker','Gambar pekerja':'Worker photo','Nombor pengenalan':'ID number'};
 const WORD={'Hari biasa':'Normal day','Hari rehat':'Rest day','Cuti umum':'Public holiday','asal':'default','Disahkan dan dikunci':'Verified and locked','Disahkan':'Verified','Dibuka semula':'Reopened','Dipadam':'Deleted','PIN ditukar':'PIN changed','Akses ditutup':'Access closed','Akses dibuka':'Access opened','Gambar dimuat naik':'Photo added','Gambar baru menunggu kelulusan':'New photo awaiting approval','Semua gambar dipadam':'All photos deleted','Semua gambar dan nombor pengenalan dipadam':'All photos and ID numbers deleted','Mod: kira gaji':'Mode: calculate wages','Mod: kehadiran sahaja':'Mode: attendance only','Jurutera tapak':'Site engineer','kosong':'empty'};
 const tr=(t,k)=>{t=t||'';if(k==='what')return WHAT[t]||t;if(WORD[t])return WORD[t];
+  if(/ bulan$/.test(k))return t.replace(/ ditutup$/,' closed').replace('Dibuka semula','Reopened');
   if(k==='Sahkan hari')return t.replace(/^kiraan (\d+), rekod (\d+)$/,'counted $1, record $2').replace(/^Disahkan dan dikunci, (\d+) hadir/,'Verified and locked, $1 present').replace(/^Disahkan dan dikunci: /,'Verified and locked: ');
   if(k==='Padam subcon')return t.replace(/^(\d+) pekerja, (\d+) rekod kehadiran$/,'$1 workers, $2 attendance records');
   if(k==='Nombor pengenalan')return t.replace(/^Pasport /,'Passport ').replace('(menunggu kelulusan)','(awaiting approval)').replace(/^Nombor penuh dilihat \((\d+) pekerja\)$/,'Full number viewed ($1 workers)');
