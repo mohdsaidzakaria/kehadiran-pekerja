@@ -78,6 +78,7 @@ ${P.unv} rekod harian subcon belum disahkan, jadi belum dikira.|${P.unv} daily s
 Subcon belum isi kehadiran.|Subcon has not filled in attendance.
 ✓ Disahkan, ${c} hadir|✓ Verified, ${c} present
 Bilangan tak sama?|Count is different?
+${kos(x)} pekerja belum diisi. Tekan Buka kunci supaya subcon boleh isi.|${kos(x)} workers not filled in. Press Unlock so the subcon can fill them in.
 Sahkan selepas kerja habis, supaya jam keluar dan OT sudah lengkap.|Verify after work ends, so time out and OT are complete.
 'Sahkan semula':'Sahkan'} ${here(S.date,x.name)} hadir|'Verify again:':'Verify'} ${here(S.date,x.name)} present
 Disahkan. Kehadiran sudah dikira.|Verified. Attendance is now counted.

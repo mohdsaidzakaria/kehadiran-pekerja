@@ -134,7 +134,7 @@ const range=()=>{const[y,m]=S.month.split('-').map(Number),L=new Date(y,m,0).get
 const subOf=w=>w.sub||'—',inSub=w=>!S.sub||subOf(w)===S.sub;
 const sorted=()=>Object.values(workers).filter(inSub).sort((a,b)=>subOf(a).localeCompare(subOf(b))||a.name.localeCompare(b.name));
 const rec=(d,w)=>days[d]?.r?.[w]||null;
-function vstate(d,sub){const list=Object.values(workers).filter(w=>subOf(w)===sub&&rec(d,w.id));if(!list.length)return'none';const v=vers[d]?.subs?.[sub];if(!v)return'no';return list.some(w=>(rec(d,w.id).t||0)>v)||(days[d].tt||0)>v?'changed':'ok'}
+function vstate(d,sub){const list=Object.values(workers).filter(w=>subOf(w)===sub&&rec(d,w.id));if(!list.some(w=>rec(d,w.id).s))return'none';const v=vers[d]?.subs?.[sub];if(!v)return'no';return list.some(w=>(rec(d,w.id).t||0)>v)||(days[d].tt||0)>v?'changed':'ok'}
 function payroll(){
   const R=range(),all=sorted(),ws=all.filter(w=>w.ok),out=[];let gaps=0,miss=0;const wait=all.filter(w=>!w.ok&&R.some(d=>rec(d,w.id)?.s)).length;
   for(const w of ws){const o={w,pay:payOf(w),day:0,leave:0,ot:0,base:0,otPay:0,adj:0,n:0,tunda:0};
@@ -219,11 +219,12 @@ function verBtns(ws){return[...new Set(ws.map(subOf))].map(s=>{const v=vstate(S.
   if(!own)return v==='none'?'':`<p class="mut" style="margin-top:10px">${v==='ok'?'✓ Verified by engineer':v==='changed'?'Changed by engineer after verification':'Not verified by engineer yet'}</p>`;
   const x=subs.find(q=>q.name===s),c=here(S.date,s),{hd,bad}=kira(x),k=S.date+x.id,kn=(vers[S.date]?.subs?.[s]?`<button data-a="unver" data-v="${n}">Unlock</button>`:'');
   if(v==='none')return`<div class="chk"><b class="grow">${n}</b><span class="mut">Subcon has not filled in attendance.</span></div>`;
-  if(v==='ok')return`<div class="chk"><b class="grow">${n}</b><span>✓ Verified, ${c} present${vers[S.date].why?.[s]?': '+esc(vers[S.date].why[s]):''}</span>${kn}</div>`;
+  if(v==='ok')return`<div class="chk"><b class="grow">${n}</b><span>✓ Verified, ${c} present${vers[S.date].why?.[s]?': '+esc(vers[S.date].why[s]):''}</span>${kn}${kos(x)?`<span class="red" style="flex-basis:100%">${kos(x)} workers not filled in. Press Unlock so the subcon can fill them in.</span>`:''}</div>`;
   const buka=bad||lain===k;
   return`<div class="chk"><b class="grow">${n}</b>${bad?'':sahBtn(x,v)}${buka?`<label>My headcount<input type="number" inputmode="numeric" min="0" max="2000" step="1" id="h-${x.id}" data-h="${x.id}" value="${hd??''}"></label>`:`<button data-a="beza" data-v="${k}">Count is different?</button>`}${bad?`<span class="red">Mismatch: record ${c}, you counted ${hd}</span><label>Correct the record, or write a reason<input id="w-${x.id}" data-why="${k}" maxlength="200" style="width:min(260px,100%)" value="${esc(why[k])}"></label><button class="go" id="v-${x.id}" data-a="ver" data-v="${n}">Verify with reason</button>`:''}${kn}${S.date===(srv||today())?`<span class="mut" style="flex-basis:100%">Verify after work ends, so time out and OT are complete.</span>`:''}</div>`}).join('')}
 let lain='';
 const kira=x=>{const hd=heads[S.date]?.[x.id];return{hd,bad:hd!=null&&hd!==here(S.date,x.name)&&vstate(S.date,x.name)!=='changed'}};
+const kos=x=>Object.values(workers).filter(w=>w.sid===x.id&&w.active!==false&&!rec(S.date,w.id)?.s).length;
 const sahBtn=(x,v)=>`<button class="go" id="v-${x.id}" data-a="ver" data-n="${here(S.date,x.name)}" data-v="${esc(x.name)}">${v==='changed'?'Verify again:':'Verify'} ${here(S.date,x.name)} present</button>`;
 const perPick=()=>`<div class="row"><label>Month<input type="month" id="i-month" value="${S.month}"></label><label>Period<select id="i-half"><option value="a">Full month</option><option value="b">1 to 15</option><option value="c">16 to month end</option></select></label></div>`;
 const perText=R=>`${D(R[0]).getDate()} to ${D(R.at(-1)).getDate()} ${BLN[D(R[0]).getMonth()]} ${R[0].slice(0,4)}`;
