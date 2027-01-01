@@ -57,11 +57,7 @@ Lewat ${late} min|${late} min late
 Diubah jurutera selepas disahkan|Changed by engineer after verification
 Belum disahkan jurutera|Not verified by engineer yet
 Kiraan kepala aku|My headcount
-Rekod: ${c} hadir|Record: ${c} present
 Tak sama: rekod ${c}, kau kira ${hd}|Mismatch: record ${c}, you counted ${hd}
-Sama: ${c} hadir|Match: ${c} present
-<span>✓ Disahkan${|<span>✓ Verified${
-'Sahkan semula':'Sahkan dan kunci'|'Verify again':'Verify and lock'
 >Buka kunci<|>Unlock<
 <label>Bulan<|<label>Month<
 <label>Tempoh<|<label>Period<
@@ -69,14 +65,25 @@ Sama: ${c} hadir|Match: ${c} present
 >1 hingga 15<|>1 to 15<
 >16 hingga akhir bulan<|>16 to month end<
 .getDate()} hingga ${D|.getDate()} to ${D
-1 = sehari, ½ = separuh hari, C = cuti bergaji, X = tak hadir. Angka kecil ialah jam OT. Tekan petak untuk buka hari itu.|1 = full day, ½ = half day, C = paid leave, X = absent. Small numbers are OT hours. Tap a box to open that day.
+1 = sehari, ½ = separuh hari, C = cuti bergaji, X = tak hadir. Angka kecil ialah jam OT. Tekan petak untuk buka hari itu. Petak pudar belum disahkan dan belum dikira.|1 = full day, ½ = half day, C = paid leave, X = absent. Small numbers are OT hours. Tap a box to open that day. Faded boxes are not verified and not counted yet.
 <th class="name">Pekerja</th>|<th class="name">Worker</th>
 <th>Hari</th>|<th>Days</th>
 ST[r.s]:'belum diisi'|ST[r.s]:'not filled in'
 <p>Jumlah gaji ${S.sub?esc(S.sub):'semua subcon'}|<p>Total wages, ${S.sub?esc(S.sub):'all subcons'}
 ${P.rows.length} pekerja, ${T('day')} hari kerja, ${T('ot')} jam OT|${P.rows.length} workers, ${T('day')} days worked, ${T('ot')} OT hours
 ${P.gaps} rekod pekerja belum diisi dan dikira tiada gaji.|${P.gaps} worker records not filled in, counted as no pay.
-${P.unv} rekod harian subcon belum disahkan jurutera.|${P.unv} daily subcon records not verified by the engineer.
+${P.unv} rekod harian subcon belum disahkan, jadi belum dikira.|${P.unv} daily subcon records not verified, so not counted yet.
+>Sahkan dengan sebab<|>Verify with reason<
+Subcon belum isi kehadiran.|Subcon has not filled in attendance.
+✓ Disahkan, ${c} hadir|✓ Verified, ${c} present
+Bilangan tak sama?|Count is different?
+Sahkan selepas kerja habis, supaya jam keluar dan OT sudah lengkap.|Verify after work ends, so time out and OT are complete.
+'Sahkan semula':'Sahkan'} ${here(S.date,x.name)} hadir|'Verify again:':'Verify'} ${here(S.date,x.name)} present
+Disahkan. Kehadiran sudah dikira.|Verified. Attendance is now counted.
+Rekod baru berubah. Semak semula bilangan hadir.|The record just changed. Check the number present again.
+${o.tunda} hari belum disahkan|${o.tunda} days not verified
+', belum disahkan':''|', not verified':''
+['Belum disahkan',julat|['Not verified',julat
 ${P.wait} pekerja belum diluluskan dan tidak dikira.|${P.wait} workers not approved and not counted.
 ${P.miss} hari kiraan kepala tidak sama dengan rekod.|${P.miss} days where the headcount does not match the record.
 Ada pekerja tanpa kadar gaji.|Some workers have no daily rate.
@@ -174,9 +181,7 @@ Isi kiraan kepala dahulu.|Enter the headcount first.
 Kiraan tidak sama. Betulkan rekod atau tulis sebab.|The counts do not match. Correct the record or write a reason.
 Perlu gambar muka sebelum diluluskan.|A face photo is needed before approval.
 aria-label="Gambar ${|aria-label="Photo of ${
-Isi kiraan kepala untuk sahkan.|Enter your headcount to verify.
 Betulkan rekod, atau tulis sebab|Correct the record, or write a reason
-'Sahkan dengan sebab'|'Verify with reason'
 >Tutup</button>|>Close</button>
 Gambar tidak dapat dibaca. Cuba ambil semula.|The photo could not be read. Try taking it again.
 >Gambar muka<|>Face photo<
@@ -278,8 +283,8 @@ Pekerja setuju gambar dan nombor pengenalannya disimpan untuk semakan kehadiran 
 'Sejarah Perubahan Kehadiran'|'Attendance Change History'
 >Padam gambar dan no. IC<|>Delete photos and ID numbers<
 Gambar, no. IC atau pasport dan PIN tidak termasuk.|Photos, IC or passport numbers and PINs are not included.
-'Subcon','Pekerja','Jawatan','No. kad','Kadar sehari','Hari kerja','Cuti bergaji','OT jam','Gaji hari','Gaji OT','Elaun/tolakan','Gaji bersih','Tarikh hadir','Tarikh ½ hari','Tarikh cuti bergaji','Tarikh tidak hadir','Tiada rekod','Tarikh OT'|'Subcon','Worker','Trade','Card no.','Daily rate','Days worked','Paid leave','OT hours','Day pay','OT pay','Allowance/deduction','Net pay','Dates present','½ day dates','Paid leave dates','Dates absent','No record','OT dates'
-'Bil','Pekerja','Tarikh hadir','Tarikh ½ hari','Cuti bergaji','Tarikh tidak hadir','Tiada rekod','OT mengikut tarikh','Jumlah hari'|'No.','Worker','Dates present','½ day dates','Paid leave','Dates absent','No record','OT by date','Total days'
+'Subcon','Pekerja','Jawatan','No. kad','Kadar sehari','Hari kerja','Cuti bergaji','OT jam','Gaji hari','Gaji OT','Elaun/tolakan','Gaji bersih','Tarikh hadir','Tarikh ½ hari','Tarikh cuti bergaji','Tarikh tidak hadir','Tiada rekod','Belum disahkan','Tarikh OT'|'Subcon','Worker','Trade','Card no.','Daily rate','Days worked','Paid leave','OT hours','Day pay','OT pay','Allowance/deduction','Net pay','Dates present','½ day dates','Paid leave dates','Dates absent','No record','Not verified','OT dates'
+'Bil','Pekerja','Tarikh hadir','Tarikh ½ hari','Cuti bergaji','Tarikh tidak hadir','Tiada rekod','Belum disahkan','OT mengikut tarikh','Jumlah hari'|'No.','Worker','Dates present','½ day dates','Paid leave','Dates absent','No record','Not verified','OT by date','Total days'
 ['Hadir',julat|['Present',julat
 ['½ hari',julat|['½ day',julat
 ['Cuti bergaji',julat|['Paid leave',julat
@@ -422,7 +427,7 @@ Tiada sambungan. Cuba lagi.|No connection. Try again.
 TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Cuti umum':'Public holiday','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Nama subcon':'Subcon name','Padam subcon':'Delete subcon','Padam pekerja':'Delete worker','Gambar pekerja':'Worker photo','Nombor pengenalan':'ID number'};
 const WORD={'Hari biasa':'Normal day','Hari rehat':'Rest day','Cuti umum':'Public holiday','asal':'default','Disahkan dan dikunci':'Verified and locked','Disahkan':'Verified','Dibuka semula':'Reopened','Dipadam':'Deleted','PIN ditukar':'PIN changed','Akses ditutup':'Access closed','Akses dibuka':'Access opened','Gambar dimuat naik':'Photo added','Gambar baru menunggu kelulusan':'New photo awaiting approval','Semua gambar dipadam':'All photos deleted','Semua gambar dan nombor pengenalan dipadam':'All photos and ID numbers deleted','Mod: kira gaji':'Mode: calculate wages','Mod: kehadiran sahaja':'Mode: attendance only','Jurutera tapak':'Site engineer','kosong':'empty'};
 const tr=(t,k)=>{t=t||'';if(k==='what')return WHAT[t]||t;if(WORD[t])return WORD[t];
-  if(k==='Sahkan hari')return t.replace(/^kiraan (\d+), rekod (\d+)$/,'counted $1, record $2').replace(/^Disahkan dan dikunci: /,'Verified and locked: ');
+  if(k==='Sahkan hari')return t.replace(/^kiraan (\d+), rekod (\d+)$/,'counted $1, record $2').replace(/^Disahkan dan dikunci, (\d+) hadir/,'Verified and locked, $1 present').replace(/^Disahkan dan dikunci: /,'Verified and locked: ');
   if(k==='Padam subcon')return t.replace(/^(\d+) pekerja, (\d+) rekod kehadiran$/,'$1 workers, $2 attendance records');
   if(k==='Nombor pengenalan')return t.replace(/^Pasport /,'Passport ').replace('(menunggu kelulusan)','(awaiting approval)').replace(/^Nombor penuh dilihat \((\d+) pekerja\)$/,'Full number viewed ($1 workers)');
   if(k==='Kehadiran')return t.replace(/^(Hadir|½ hari|Cuti gaji|Tak hadir)/,m=>({Hadir:'Present','½ hari':'½ day','Cuti gaji':'Paid leave','Tak hadir':'Absent'})[m]).replace(/, OT ([\d.]+) jam/,', OT $1 hours');
