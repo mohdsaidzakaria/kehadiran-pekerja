@@ -3,7 +3,6 @@
 P = r'''
 <html lang="ms">|<html lang="en">
 <title>Kehadiran pekerja subcon</title>|<title>Subcon worker attendance</title>
-<h1>Kehadiran pekerja</h1>|<h1>Worker attendance</h1>
 <p>Projek JPS|<p>JPS Project
 <a id="lang" href="en.html" lang="en">English</a>|<a id="lang" href="index.html" lang="ms">Bahasa Malaysia</a>
 <option value="">Semua subcon</option>|<option value="">All subcons</option>
@@ -179,14 +178,11 @@ Isi kiraan kepala untuk sahkan.|Enter your headcount to verify.
 Betulkan rekod, atau tulis sebab|Correct the record, or write a reason
 'Sahkan dengan sebab'|'Verify with reason'
 >Tutup</button>|>Close</button>
-Tekan sekali lagi untuk padam semua gambar|Press again to delete all photos
-Gambar dipadam|Photos deleted
 Gambar tidak dapat dibaca. Cuba ambil semula.|The photo could not be read. Try taking it again.
 >Gambar muka<|>Face photo<
 >Buka kamera<|>Open camera<
 'Ambil semula'|'Take again'
 alt="Gambar yang baru diambil"|alt="The photo you just took"
-Pekerja setuju gambarnya diambil dan disimpan untuk semakan kehadiran|The worker agrees to their photo being taken and kept for attendance checks
 Mohon tukar gambar|Requested a new photo
 Tiada gambar muka. Tekan Ubah untuk ambil gambar.|No face photo. Press Edit to take one.
 Tandakan persetujuan pekerja dahulu.|Tick the consent box first.
@@ -200,13 +196,11 @@ Bandingkan rekod terakhir yang subcon isi dengan rekod selepas kau sahkan.|Compa
 Lebih tuntut ${o.n} daripada ${o.v} hari, ${o.e} orang-hari|Over-claimed on ${o.n} of ${o.v} days, ${o.e} man-days
 Tiada lebihan dalam ${o.v} hari disahkan|No over-claims in ${o.v} verified days
 Belum ada hari disahkan dalam tempoh ini.|No verified days in this period yet.
-LAPORAN KEHADIRAN PEKERJA|WORKER ATTENDANCE REPORT
 <label>Mod<|<label>Mode<
 >Kira gaji<|>Calculate wages<
 >Kehadiran sahaja<|>Attendance only<
 'Kehadiran sahaja':'Kira gaji'|'Attendance only':'Calculate wages'
 'Tukar ke kira gaji':'Tukar ke kehadiran sahaja'|'Switch to wages':'Switch to attendance only'
->Padam gambar pekerja<|>Delete worker photos<
 `Backup terakhir ${bkAge()} hari lalu.`:'Backup terakhir hari ini.'|`Last backup ${bkAge()} days ago.`:'Last backup today.'
 Belum pernah backup.|Never backed up.
 >Pilih folder backup<|>Choose backup folder<
@@ -215,7 +209,6 @@ Belum pernah backup.|Never backed up.
 >Muat turun backup<|>Download backup<
 Pilih folder sekali di laptop. Selepas itu backup dibuat sendiri sekali sehari bila app dibuka di laptop itu.|Choose a folder once on your laptop. After that, a backup is made once a day when the app is opened on that laptop.
 Backup automatik ke folder perlu Chrome atau Edge di laptop. Di sini, backup dimuat turun sebagai fail.|Automatic backup to a folder needs Chrome or Edge on a laptop. Here, the backup downloads as a file.
-Gambar dan PIN tidak termasuk.|Photos and PINs are not included.
 ?'Ya':'Tidak'|?'Yes':'No'
 `Kehadiran ${m}.csv`|`Attendance ${m}.csv`
 ['Tarikh','Subcon','Pekerja','Jawatan','Status','Masuk','Keluar','OT (jam)','Catatan','Disahkan']|['Date','Subcon','Worker','Trade','Status','In','Out','OT (hours)','Note','Verified']
@@ -276,6 +269,53 @@ Jenis hari kembali kepada asal|Day type is back to its default
 </i>Belum disahkan<|</i>Not verified yet<
 Dikira cuti umum secara automatik dalam gaji.|Counted as public holidays automatically in wages.
 id="c-x">Tutup<|id="c-x">Close<
+<h1>Kehadiran Pekerja</h1>|<h1>Worker Attendance</h1>
+Gambar dan nombor pengenalan dipadam|Photos and ID numbers deleted
+Pekerja setuju gambar dan nombor pengenalannya disimpan untuk semakan kehadiran dan gaji|The worker agrees to their photo and ID number being kept for attendance and wage checks
+'Laporan Kehadiran Pekerja'|'Worker Attendance Report'
+'Ringkasan Kehadiran dan Gaji Pekerja'|'Worker Attendance and Wages Summary'
+'Butiran Tarikh Kehadiran'|'Attendance Dates in Detail'
+'Sejarah Perubahan Kehadiran'|'Attendance Change History'
+>Padam gambar dan no. IC<|>Delete photos and ID numbers<
+Gambar, no. IC atau pasport dan PIN tidak termasuk.|Photos, IC or passport numbers and PINs are not included.
+'Subcon','Pekerja','Jawatan','No. kad','Kadar sehari','Hari kerja','Cuti bergaji','OT jam','Gaji hari','Gaji OT','Elaun/tolakan','Gaji bersih','Tarikh hadir','Tarikh ½ hari','Tarikh cuti bergaji','Tarikh tidak hadir','Tiada rekod','Tarikh OT'|'Subcon','Worker','Trade','Card no.','Daily rate','Days worked','Paid leave','OT hours','Day pay','OT pay','Allowance/deduction','Net pay','Dates present','½ day dates','Paid leave dates','Dates absent','No record','OT dates'
+'Bil','Pekerja','Tarikh hadir','Tarikh ½ hari','Cuti bergaji','Tarikh tidak hadir','Tiada rekod','OT mengikut tarikh','Jumlah hari'|'No.','Worker','Dates present','½ day dates','Paid leave','Dates absent','No record','OT by date','Total days'
+['Hadir',julat|['Present',julat
+['½ hari',julat|['½ day',julat
+['Cuti bergaji',julat|['Paid leave',julat
+['Tidak hadir',julat|['Absent',julat
+['Tiada rekod',julat|['No record',julat
++num(r.ot)+' jam)'|+num(r.ot)+' hours)'
+x[0]==='Tidak hadir'|x[0]==='Absent'
+x[1]\|\|'Tiada'}|x[1]\|\|'None'}
+>Tarikh hadir dan tidak hadir<|>Dates present and absent<
+Tunjuk no. IC atau pasport penuh dalam PDF|Show full IC or passport numbers in the PDF
+'Dijana '|'Generated '
+'Muka surat '|'Page '
+Nombor dalam jadual ialah tarikh dalam bulan |Numbers in the table are dates in 
+'. Disahkan jurutera: '|'. Verified by engineer: '
+'. Belum disahkan: '|'. Not verified: '
+(julat(ok)\|\|'tiada')|(julat(ok)\|\|'none')
+(julat(no)\|\|'tiada')|(julat(no)\|\|'none')
+(own?'Semua':|(own?'All':
+'IC':'Pasport')+' ••••'|'IC':'Passport')+' ••••'
+:'Pasport '+n|:'Passport '+n
+<label>Pengenalan<|<label>Identification<
+>Kad pengenalan (IC)<|>Identity card (IC)<
+>Pasport</option>|>Passport</option>
+<label>No. IC atau pasport<|<label>IC or passport no.<
+'Tersimpan: ••••'|'Saved: ••••'
+No. IC mesti 12 angka yang betul.|The IC number must be a valid 12 digits.
+'No. pasport tidak betul.'|'The passport number is not valid.'
+Maklumat lain disimpan. No. IC atau pasport ini sudah didaftarkan untuk pekerja lain.|Other details were saved. This IC or passport number is already registered to another worker.
+No. IC atau pasport tidak betul.|The IC or passport number is not valid.
+Mohon tukar kepada: |Requested change to: 
+Paparan nombor penuh direkod dalam Sejarah.|Viewing the full number is recorded in History.
+Nombor tidak dapat dipaparkan. Cuba lagi.|The number could not be shown. Try again.
+Tiada no. IC atau pasport|No IC or passport number
+Mohon tukar pengenalan: |Requested ID change: 
+>Papar no. penuh<|>Show full no.<
+'Tiada no. pengenalan'|'No ID number'
 Sejarah perubahan|Change history
 Siapa ubah, bila, dan apa yang berubah. Rekod ini tidak boleh dipadam dalam app.|Who changed what, and when. These entries cannot be deleted in the app.
 ?'kosong':'')|?'empty':'')
@@ -309,7 +349,6 @@ Diubah ${g.x.length} kali, lihat semua|Changed ${g.x.length} times, see all
 Tiada perubahan untuk pilihan ini.|No changes for this selection.
 ['Masa','Diubah oleh','Perkara','Subcon','Pekerja','Tarikh rekod','Asal','Baru']|['Time','Changed by','Subject','Subcon','Worker','Record date','Was','Now']
 fn='Sejarah '+(S.sub\|\|'semua subcon')|fn='History '+(S.sub\|\|'all subcons')
-SEJARAH PERUBAHAN KEHADIRAN|ATTENDANCE CHANGE HISTORY
 +' perubahan'|+' changes'
 Fail tidak dapat dibuat. Cuba lagi.|The file could not be made. Try again.
 >Papar lagi<|>Show more<
@@ -322,13 +361,11 @@ ${o.day} hari, OT ${o.ot} jam$|${o.day} days, OT ${o.ot} hours$
 *Jumlah: |*Total: 
 Disalin. Tampal dalam WhatsApp.|Copied. Paste it into WhatsApp.
 Tidak dapat disalin pada peranti ini.|Could not copy on this device.
-['Subcon','Pekerja','Jawatan','No. kad','Kadar sehari','Hari kerja','Cuti bergaji','OT jam','Gaji hari','Gaji OT','Elaun/tolakan','Gaji bersih']|['Subcon','Worker','Trade','Card no.','Daily rate','Days worked','Paid leave','OT hours','Day pay','OT pay','Allowance/deduction','Net pay']
 Menyediakan PDF…|Preparing PDF…
 PDF tidak dapat dibuat. Cuba lagi.|The PDF could not be made. Try again.
 anyPay()?'Gaji':'Kehadiran'} ${(S.sub\|\|'semua subcon')|anyPay()?'Wages':'Attendance'} ${(S.sub\|\|'all subcons')
 c:' 16-akhir'|c:' 16-end'
 Muat turun tidak dibuat.|The download was not made.
-RINGKASAN KEHADIRAN DAN GAJI PEKERJA|WORKER ATTENDANCE AND WAGES SUMMARY
 'Projek JPS Bukit|'JPS Project Bukit
 (S.sub\|\|'Semua')|(S.sub\|\|'All')
 'Tempoh: '|'Period: '
@@ -363,11 +400,12 @@ Pautan itu tidak lengkap. Salin semula seluruh pautan.|That link is incomplete. 
 Dua PIN itu tidak sama.|The two PINs do not match.
 Tiada sambungan. Cuba lagi.|No connection. Try again.
 '''
-TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Cuti umum':'Public holiday','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Nama subcon':'Subcon name','Padam subcon':'Delete subcon','Padam pekerja':'Delete worker','Gambar pekerja':'Worker photo'};
-const WORD={'Hari biasa':'Normal day','Hari rehat':'Rest day','Cuti umum':'Public holiday','asal':'default','Disahkan dan dikunci':'Verified and locked','Disahkan':'Verified','Dibuka semula':'Reopened','Dipadam':'Deleted','PIN ditukar':'PIN changed','Akses ditutup':'Access closed','Akses dibuka':'Access opened','Gambar dimuat naik':'Photo added','Gambar baru menunggu kelulusan':'New photo awaiting approval','Semua gambar dipadam':'All photos deleted','Mod: kira gaji':'Mode: calculate wages','Mod: kehadiran sahaja':'Mode: attendance only','Jurutera tapak':'Site engineer','kosong':'empty'};
+TR = r'''const WHAT={'Kehadiran':'Attendance','Jenis hari':'Day type','Cuti umum':'Public holiday','Sahkan hari':'Verify day','Buka kunci':'Unlock','Kiraan kepala':'Headcount','Pekerja baru':'New worker','Pekerja baru (menunggu kelulusan)':'New worker (awaiting approval)','Ubah pekerja':'Edit worker','Mohon ubah pekerja':'Worker change request','Luluskan pekerja':'Approve worker','Tolak permohonan':'Reject request','Pendahuluan/potongan/elaun':'Advance/deduction/allowance','Kadar gandaan':'Pay multipliers','Subcon baru':'New subcon','Akses subcon':'Subcon access','PIN jurutera':'Engineer PIN','Nama subcon':'Subcon name','Padam subcon':'Delete subcon','Padam pekerja':'Delete worker','Gambar pekerja':'Worker photo','Nombor pengenalan':'ID number'};
+const WORD={'Hari biasa':'Normal day','Hari rehat':'Rest day','Cuti umum':'Public holiday','asal':'default','Disahkan dan dikunci':'Verified and locked','Disahkan':'Verified','Dibuka semula':'Reopened','Dipadam':'Deleted','PIN ditukar':'PIN changed','Akses ditutup':'Access closed','Akses dibuka':'Access opened','Gambar dimuat naik':'Photo added','Gambar baru menunggu kelulusan':'New photo awaiting approval','Semua gambar dipadam':'All photos deleted','Semua gambar dan nombor pengenalan dipadam':'All photos and ID numbers deleted','Mod: kira gaji':'Mode: calculate wages','Mod: kehadiran sahaja':'Mode: attendance only','Jurutera tapak':'Site engineer','kosong':'empty'};
 const tr=(t,k)=>{t=t||'';if(k==='what')return WHAT[t]||t;if(WORD[t])return WORD[t];
   if(k==='Sahkan hari')return t.replace(/^kiraan (\d+), rekod (\d+)$/,'counted $1, record $2').replace(/^Disahkan dan dikunci: /,'Verified and locked: ');
   if(k==='Padam subcon')return t.replace(/^(\d+) pekerja, (\d+) rekod kehadiran$/,'$1 workers, $2 attendance records');
+  if(k==='Nombor pengenalan')return t.replace(/^Pasport /,'Passport ').replace('(menunggu kelulusan)','(awaiting approval)').replace(/^Nombor penuh dilihat \((\d+) pekerja\)$/,'Full number viewed ($1 workers)');
   if(k==='Kehadiran')return t.replace(/^(Hadir|½ hari|Cuti gaji|Tak hadir)/,m=>({Hadir:'Present','½ hari':'½ day','Cuti gaji':'Paid leave','Tak hadir':'Absent'})[m]).replace(/, OT ([\d.]+) jam/,', OT $1 hours');
   if(k==='Pendahuluan/potongan/elaun')return t.replace(/^(Pendahuluan|Potongan|Elaun|adv|cut|plus)/,m=>({Pendahuluan:'Advance',Potongan:'Deduction',Elaun:'Allowance',adv:'Advance',cut:'Deduction',plus:'Allowance'})[m]);
   if(/pekerja|permohonan/i.test(k||''))return t.replace(/(RM[\d.]+) dari (\d{4}-)/g,'$1 from $2').replace(/, kad /,', card ').replace(/, berhenti$/,', left');return t};'''
